@@ -104,7 +104,9 @@ check(
   'El monitor abre el catálogo en un navegador real',
   fs.existsSync(path.join(root, 'scripts/auditar-catalogo-navegador-produccion.mjs')) &&
     productionWorkflow.includes('auditar-catalogo-navegador-produccion.mjs') &&
-    productionWorkflow.includes('playwright install --with-deps chromium'),
+    productionWorkflow.includes('bash scripts/preparar-chromium-salud.sh') &&
+    read('scripts/preparar-chromium-salud.sh').includes('playwright/cli.js install chromium') &&
+    read('scripts/preparar-chromium-salud.sh').includes('chromium.launch('),
   'La API puede responder aun cuando la grilla no pinta; el monitor consolidado debe comprobar ambas capas.'
 );
 check('Origen se sincroniza antes de CSP', read('scripts/generar-csp-cloudflare.js').includes('scripts/sincronizar-origen-publico.js') && read('scripts/generar-csp-cloudflare.js').includes('config/public-site.json'), 'El build debe aplicar una sola fuente de dominio antes de generar hashes y CSP.');
