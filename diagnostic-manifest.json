@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "b53be5f2ef8cc17eb5ee140bf5ba70b143c23c161bf3d81199ad69c904b0b539",
+  "sourceFingerprint": "9b5f26a244afdbe9945a699f1fd5984cc5164967dd14befd19e80d1ba9358e49",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1869,
     "textFiles": 1716,
-    "totalBytes": 63100910,
+    "totalBytes": 63101018,
     "pages": 19,
     "modules": 1227
   },
@@ -55201,8 +55201,8 @@
     },
     {
       "path": "tests/operations/ci-immutable-checkout.test.mjs",
-      "bytes": 600,
-      "sha256": "ba4a3633ee4c7bb41ae338767dff503aaa7c6d3f6c3ce37bad45efab2bd25c85",
+      "bytes": 708,
+      "sha256": "06c8ad30aa28aaa04d70c42ec67090b5c004979bb3d0512cd6bffe8369a3bcba",
       "syntax": {
         "ok": true,
         "error": ""
@@ -74116,8 +74116,8 @@
     {
       "path": "tests/operations/ci-immutable-checkout.test.mjs",
       "extension": ".mjs",
-      "bytes": 600,
-      "sha256": "ba4a3633ee4c7bb41ae338767dff503aaa7c6d3f6c3ce37bad45efab2bd25c85"
+      "bytes": 708,
+      "sha256": "06c8ad30aa28aaa04d70c42ec67090b5c004979bb3d0512cd6bffe8369a3bcba"
     },
     {
       "path": "tests/operations/content-security-boundaries.test.mjs",
