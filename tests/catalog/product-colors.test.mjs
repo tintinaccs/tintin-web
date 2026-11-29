@@ -83,7 +83,8 @@ test('inicio, catálogo y colecciones cargan la paleta antes de dibujar tarjetas
   for (const page of ['index.html', 'catalogo.html', 'collections.html', 'product.html']) {
     const html = fs.readFileSync(new URL(`../../${page}`, import.meta.url), 'utf8');
     const gallery = html.indexOf('<script src="js/components/images/galeria-producto.js');
-    const store = html.indexOf('<script src="tienda.js');
+    const runtime = page === 'index.html' ? 'tienda-inicio.min.js' : 'tienda.js';
+    const store = html.indexOf(`<script src="${runtime}?`);
     assert.ok(gallery >= 0 && gallery < store, `${page}: falta la paleta antes del renderer`);
     assert.equal((html.match(/<script[^>]+src="js\/components\/images\/galeria-producto\.js/g) || []).length, 1);
   }

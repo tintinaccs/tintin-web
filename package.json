@@ -150,12 +150,14 @@
     "@firebase/rules-unit-testing": "6.0.0",
     "@playwright/test": "^1.65.1",
     "acorn": "^8.19.0",
+    "csso": "5.0.5",
     "firebase": "^13.4.0",
     "firebase-tools": "^15.37.0",
     "lightningcss": "1.33.0",
     "monaco-editor": "0.57.0",
     "parse5": "8.1.1",
-    "playwright": "^1.62.1"
+    "playwright": "^1.62.1",
+    "terser": "5.51.4"
   },
   "overrides": {
     "@grpc/grpc-js": "^1.14.5",

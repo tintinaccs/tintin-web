@@ -56,7 +56,11 @@ for (const page of PUBLIC_PAGES) {
   check(/<script\b[^>]*src=["']\/?js\/inicio-navegacion-publica\.js[^>]*\bdefer\b/i.test(html), `${page}: inicio-navegacion-publica.js debe ser defer`);
   check(controllerScripts.length === 1, `${page}: debe cargar inicio-control-paneles.js exactamente una vez`);
   check(/<script\b[^>]*src=["']\/?js\/components\/navigation\/compatibilidad\/inicio-control-paneles\.js[^>]*\bdefer\b/i.test(html), `${page}: inicio-control-paneles.js debe ser defer`);
-  check(classicScripts.length === 1, `${page}: debe cargar tienda.js exactamente una vez`);
+  const homeScripts = html.match(/<script\b[^>]*src=["']\/?tienda-inicio\.min\.js\?v=tintin-home-[0-9a-f]{16}["'][^>]*><\/script>/gi) || [];
+  check(page === 'index.html'
+    ? homeScripts.length === 1 && classicScripts.length === 0
+    : classicScripts.length === 1 && homeScripts.length === 0,
+  `${page}: debe cargar una sola variante del script de tienda`);
   check(loaderScripts.length === 1, `${page}: debe cargar cargador-pagina.js exactamente una vez`);
   check(/href=["']\/?styles(?:\.min)?\.css\?v=tintin-[^"']+["']/i.test(html), `${page}: falta hoja compartida versionada`);
   check(!/src=["']js\/(?:auth-nav|nav-collections|products-store|cart-sync)\.js/i.test(html), `${page}: conserva un runtime de navegación duplicado`);

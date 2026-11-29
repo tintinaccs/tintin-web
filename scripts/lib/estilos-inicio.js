@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { parse } = require('parse5');
-const { transform } = require('lightningcss');
+const { Features, transform } = require('lightningcss');
+const { minify: minifyCss } = require('csso');
 
 const BUNDLE_ID = 'tt-home-css-bundle';
 const BUNDLE_FILE = 'css/generated/inicio.css';
@@ -76,7 +77,20 @@ function bundleHomeStyles(markup, readStyle, options = {}) {
       const source = rebaseCss(readStyle(entry.file), entry.file);
       return `/* ${entry.file} */\n${entry.media ? `@media ${entry.media} {\n${source}\n}` : source}`;
     }).join('\n\n').trimEnd() + '\n';
-    if (options.minify) css = transform({ filename: file, code: Buffer.from(css), minify: true }).code.toString() + '\n';
+    if (options.minify || options.homeScope) {
+      // Convertir rangos antes de CSSO evita perder reglas como (width <= 767px).
+      const include = options.homeScope ? Features.MediaRangeSyntax | Features.MediaIntervalSyntax : 0;
+      css = transform({ filename: file, code: Buffer.from(css), minify: true, include }).code.toString() + '\n';
+    }
+    if (options.homeScope) {
+      // Las superficies de estas rutas tienen sus propias hojas compiladas.
+      // CSSO conserva las negaciones y las alternativas aplicables a Inicio.
+      const classes = [...new Set(Array.from(
+        css.matchAll(/\.((?:adm|ck|perfil|login|cat|tt-about|tt-coll-page)-[\w-]+|tt-(?:admin-control|catalog-maintenance|product-maintenance|collections-page))\b/g),
+        match => match[1]
+      ))];
+      css = minifyCss(css, { usage: { blacklist: { classes } } }).css + '\n';
+    }
     const version = `${versionPrefix}-${crypto.createHash('sha256').update(css).digest('hex').slice(0, 16)}`;
     return { id, file, css, version, entries };
   });
