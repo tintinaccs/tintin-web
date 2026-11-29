@@ -5,6 +5,7 @@ export const GITHUB_INCIDENT_WORKFLOW = 'Mantenimiento — dependencias y flujos
 export const GITHUB_INCIDENT_WORKFLOW_REF = `${GITHUB_INCIDENT_REPOSITORY}/.github/workflows/auditoria-dependencias.yml@refs/heads/main`;
 
 const CONCLUSIONS = new Map([
+  ['success', 'terminó correctamente'],
   ['failure', 'falló'],
   ['timed_out', 'agotó el tiempo de ejecución'],
   ['startup_failure', 'no pudo iniciar'],
@@ -25,12 +26,12 @@ export function githubIncident(run) {
   return { runId, attempt, workflow, conclusion };
 }
 
-export function githubIncidentFromEvent({ eventName, event, runId, attempt, jobResults = [] }) {
+export function githubIncidentFromEvent({ eventName, event, runId, attempt, jobResults = [], auditResult }) {
   const run = event?.workflow_run;
   if (eventName === 'workflow_run' && run?.name !== GITHUB_INCIDENT_WORKFLOW
     && event?.repository?.full_name === GITHUB_INCIDENT_REPOSITORY
     && run?.head_repository?.full_name === GITHUB_INCIDENT_REPOSITORY
-    && (run.head_branch === 'main' || (run.event === 'pull_request' && run.conclusion !== 'cancelled'))) {
+    && (run.head_branch === 'main' || (run.event === 'pull_request' && run.conclusion !== 'cancelled' && run.conclusion !== 'success'))) {
     const upstream = githubIncident({
       runId: run.id, attempt: run.run_attempt, workflow: run.name, conclusion: run.conclusion,
     });
@@ -38,6 +39,9 @@ export function githubIncidentFromEvent({ eventName, event, runId, attempt, jobR
   }
   if (['workflow_run', 'schedule', 'workflow_dispatch'].includes(eventName) && jobResults.includes('failure')) {
     return githubIncident({ runId, attempt, workflow: GITHUB_INCIDENT_WORKFLOW, conclusion: 'failure' });
+  }
+  if (['schedule', 'workflow_dispatch'].includes(eventName) && auditResult === 'success') {
+    return githubIncident({ runId, attempt, workflow: GITHUB_INCIDENT_WORKFLOW, conclusion: 'success' });
   }
   return null;
 }

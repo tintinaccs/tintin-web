@@ -127,7 +127,11 @@ const checkNames = [config.checkName, 'Protected flow integrity'];
 const details = `https://github.com/${config.repository}/actions/runs/${runId}`;
 const report = async (conclusion, message) => {
   for (const check of checks) await api(`check-runs/${check.id}`, {
-    status: 'completed', conclusion, output: { title: conclusion === 'success' ? 'Validación automática aprobada' : 'Publicación bloqueada', summary: message },
+    status: 'completed', conclusion, output: { title: {
+      success: 'Validación automática aprobada',
+      cancelled: 'Candidato reemplazado o cerrado',
+      failure: 'Publicación bloqueada',
+    }[conclusion], summary: message },
   }, 'PATCH');
 };
 try {
@@ -180,6 +184,15 @@ try {
       `PR #${prNumber}: ${headSha} → ${merged.sha}. CI y plan verificados; auditoría de main y verificación de producción iniciadas.\n`);
   }
 } catch (error) {
-  if (checks.length) await report('failure', error.message);
-  console.error(error.message); process.exitCode = 1;
+  if (error.code === 'STALE_PULL_REQUEST' && process.env.GITHUB_EVENT_NAME === 'workflow_run') {
+    if (checks.length) await report('cancelled', error.message);
+    console.log(error.message);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `PR #${prNumber}, SHA ${headSha}: ${error.message} Esta ejecución no publicó cambios.\n`);
+    }
+  } else {
+    if (checks.length) await report('failure', error.message);
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

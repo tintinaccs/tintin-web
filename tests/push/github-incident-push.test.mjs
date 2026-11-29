@@ -39,7 +39,7 @@ test('distingue fallos reales, intentos, forks y cancelaciones obsoletas', () =>
   assert.ok(upstream({ head_branch: 'pr', event: 'pull_request', conclusion: 'timed_out' }));
   assert.ok(upstream({ conclusion: 'cancelled' }));
   for (const change of [
-    { conclusion: 'success' },
+    { conclusion: 'success', head_branch: 'pr', event: 'pull_request' },
     { name: GITHUB_INCIDENT_WORKFLOW },
     { head_repository: { full_name: 'fork/tintin-web' } },
     { head_branch: 'pr', event: 'pull_request', conclusion: 'cancelled' },
@@ -47,6 +47,17 @@ test('distingue fallos reales, intentos, forks y cancelaciones obsoletas', () =>
   ]) {
     assert.equal(upstream(change), null);
   }
+});
+
+test('avisa las comprobaciones correctas de main y la auditoría npm real', () => {
+  const passed = upstream({ conclusion: 'success' });
+  assert.equal(passed.conclusion, 'success');
+  assert.match(githubIncidentPush(passed).body, /Salud de producción terminó correctamente/);
+  const ownAudit = githubIncidentFromEvent({
+    eventName: 'schedule', runId, attempt: 1, auditResult: 'success',
+  });
+  assert.equal(ownAudit.workflow, GITHUB_INCIDENT_WORKFLOW);
+  assert.equal(ownAudit.conclusion, 'success');
 });
 
 test('un fallo propio de protección usa la identidad de la ejecución del mantenedor', () => {

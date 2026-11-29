@@ -1,28 +1,43 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "b9d3572064799755278b3287153748b4f8e51068",
-  "reason": "Mostrar todas las colecciones del admin sin recorte y versionar el módulo comercial",
+  "baseCommit": "d899d3e09b96987339fbd96a838dcd3a5d68c5b2",
+  "reason": "Estabilizar Chromium y salud de producción, descartar candidatos obsoletos y notificar resultados de CI.",
   "files": [
     {
-      "path": "admin.html",
-      "oldHash": "08e109c34ad39ca8bfb8fd8f332045f4aed325567ff3f212a5cd41940969d801",
-      "newHash": "3d4ec145dc5959335702802227a79624a6a8535a36fc8e130790d872f30407b8"
+      "path": ".github/workflows/auditar-tintin.yml",
+      "oldHash": "3d8c91d59ce93211d0f5560bbbfa5c7587ca3287abefda7ee97e5e82a3168f80",
+      "newHash": "b24ad14eda354f542c6432dca5d1402744197b16f90d6f8dbf4e5ee3b6ee06b0"
     },
     {
-      "path": "css/admin/shopify-commerce-admin.css",
-      "oldHash": "d878a0335427911804c6d02e0cc8dc9cc89500ed34fca3c633a8a0c4d4624bcf",
-      "newHash": "3323f0f8ab730ca4c4d020ccf789b074ddcee03f1dd9d428e3ef4e1e4be3c65e"
+      "path": ".github/workflows/auditoria-dependencias.yml",
+      "oldHash": "c0d0bf6d580d75cb443f03208e192d3f2c1f1e9559b72145a674b3973556dc9e",
+      "newHash": "a661c929d8a762b08e18a0bc3ef062833dd4aa838fbeb6e360228efcbabc8184"
     },
     {
-      "path": "js/admin/shopify-commerce-admin.js",
-      "oldHash": "a327324811bf4f25819670bdb72e2dcb301894e02e218e7423a59be1ed36ac4b",
-      "newHash": "a24129a31ce96a5d1675981c1a2ee4e2073a368ab1275d9ab43f83e5315a5659"
+      "path": ".github/workflows/diagnostico-maestro.yml",
+      "oldHash": "49d0d5280724817375697f19902fc33b2ddc9f8a51454f24af42ab7e92240d2e",
+      "newHash": "ffe233b8e42ba233d7a79b8a093ea026f3214e91329652ff9aaee2b2f7a6b9f5"
     },
     {
-      "path": "scripts/cache-version-baseline.json",
-      "oldHash": "7e58fce960d2c06052b44f5cc33116455ea355f71a1feb8a37fcf3f55e7889c7",
-      "newHash": "1355428437768b77e41cadd2d64c3620f408fa1cdd5b1fae2ba790bd69b3d22e"
+      "path": ".github/workflows/monitor-produccion.yml",
+      "oldHash": "b94d183bc614e2a1e20ed264cfbfd706e6ee4280d69563fbd838fc7df7f22f33",
+      "newHash": "da8294cfa0be57be623e9d5f2e1d8d8c1b93bc31907cc84b99867d49225f0865"
+    },
+    {
+      "path": "scripts/mantenimiento-flujos-core.mjs",
+      "oldHash": "44a51a1c2db6c837f6787335c228364b90afeca552b114813a89b3fbe81eea09",
+      "newHash": "ceddde3cbba224cd9e2ee16515950627a852aeba0a13e5ad8d0226f5b924f0af"
+    },
+    {
+      "path": "scripts/mantenimiento-flujos-github.mjs",
+      "oldHash": "1bf8b814debad1947c7a977bfe33c51ba77b290a3193149b75c1fb5d93ca7d7e",
+      "newHash": "1b15ca919eff4b8f1954333338359a89d70467e0afec417018a822930c123150"
     }
   ],
-  "affectedRecords": []
+  "affectedRecords": [
+    "github-actions",
+    "github-actions__deployments__30",
+    "github-actions__pruebas-automatizadas__31",
+    "pruebas-automatizadas"
+  ]
 }

@@ -73,7 +73,11 @@ export function validateChecks(checks, config, headSha) {
 export function validateSnapshot(pr, mainSha, baseSha, headSha, config) {
   if (pr.state !== 'open' || pr.base?.repo?.full_name !== config.repository ||
       pr.base?.ref !== config.branch || pr.base?.sha !== baseSha || mainSha !== baseSha ||
-      pr.head?.sha !== headSha) fail('El PR o main cambiaron: se requiere actualizar la rama y volver a verificar.');
+      pr.head?.sha !== headSha) {
+    const error = new Error('El PR o main cambiaron: se requiere actualizar la rama y volver a verificar.');
+    error.code = 'STALE_PULL_REQUEST';
+    throw error;
+  }
 }
 
 /** GitHub can briefly return 405 while propagating the results of required checks. */

@@ -7,6 +7,7 @@ const source = readFileSync(new URL('../../.github/workflows/auditar-tintin.yml'
 test('CI valida el checkout sin escribir la rama ni invalidar su propio SHA', () => {
   assert.doesNotMatch(source, /contents:\s*write|persist-credentials:\s*true/);
   assert.doesNotMatch(source, /git\s+(?:push|commit|pull)/);
-  assert.match(source, /Reject generated artifact drift\n\s+run: git diff --exit-code -- \./);
+  const driftStep = source.split('      - name: Reject generated artifact drift\n')[1]?.split('      - name: ')[0] || '';
+  assert.match(driftStep, /if ! git diff --quiet -- \.\s*; then[\s\S]*?exit 1/);
   assert.match(source, /run: npm run build:pages/);
 });

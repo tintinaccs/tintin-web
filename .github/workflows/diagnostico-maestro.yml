@@ -31,7 +31,7 @@ env:
 jobs:
   static:
     name: 1 · Integridad y diagnóstico estructural
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
       - name: Descargar versión exacta
@@ -116,7 +116,7 @@ jobs:
 
   commerce:
     name: 2 · Comercio, pedidos, carrito y datos
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -183,7 +183,7 @@ jobs:
 
   public-ui:
     name: 3 · Cliente, visual, responsive y accesibilidad
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -249,7 +249,7 @@ jobs:
 
   admin-ui:
     name: 4 · Super Admin, visual y operación
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -315,7 +315,7 @@ jobs:
 
   performance:
     name: 5 · Performance, fluidez, carga y caché
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -381,7 +381,7 @@ jobs:
 
   security:
     name: 6 · Seguridad, CSP, App Check y dependencias
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -427,7 +427,7 @@ jobs:
 
   rules:
     name: 7 · Firestore Rules e identidad
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
@@ -474,7 +474,7 @@ jobs:
   production:
     name: 8 · Producción real
     if: ${{ inputs.include_production }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
@@ -523,7 +523,7 @@ jobs:
       - security
       - rules
       - production
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Descargar versión exacta

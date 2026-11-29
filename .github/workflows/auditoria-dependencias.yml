@@ -128,18 +128,19 @@ jobs:
         run: node scripts/notificar-resultados-github.mjs
 
   incident:
-    name: Enviar alerta push del incidente
+    name: Enviar aviso push del resultado
     needs: [audit, automatic]
     if: >-
       always() && github.ref == 'refs/heads/main' &&
       ((github.event_name == 'workflow_dispatch' && inputs.verify_push && !inputs.maintenance) ||
-       needs.audit.result == 'failure' || needs.automatic.result == 'failure' ||
+       contains(fromJSON('["success","failure"]'), needs.audit.result) || needs.automatic.result == 'failure' ||
         (github.event_name == 'workflow_run' &&
          github.event.workflow_run.name != 'Mantenimiento — dependencias y flujos protegidos' &&
          github.event.workflow_run.head_repository.full_name == github.repository &&
-         (github.event.workflow_run.head_branch == 'main' ||
-          (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled')) &&
-         contains(fromJSON('["failure","timed_out","startup_failure","action_required","stale","cancelled"]'), github.event.workflow_run.conclusion)))
+         ((github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion == 'success') ||
+          ((github.event.workflow_run.head_branch == 'main' ||
+            (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled')) &&
+           contains(fromJSON('["failure","timed_out","startup_failure","action_required","stale","cancelled"]'), github.event.workflow_run.conclusion)))))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

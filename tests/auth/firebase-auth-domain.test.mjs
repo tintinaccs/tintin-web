@@ -97,6 +97,28 @@ test('el monitor exige los helpers reales y falla ante Shopify404, redirect o HT
   assert.deepEqual(helpers.map(item => item.status), [200, 200]);
 });
 
+test('reintenta un 503 pasajero de Firebase y conserva el error si persiste', async () => {
+  const response = (body, status) => new Response(body, { status, headers: { 'content-type': 'text/html' } });
+  let calls = 0;
+  const waits = [];
+  const options = { authDomain: technical, expectedAuthDomain: technical, wait: async ms => { waits.push(ms); } };
+  const recovered = await inspectFirebaseAuthHelpers({ ...options, fetchImpl: async (url) => {
+    if (++calls === 1) return response('Servicio temporalmente no disponible', 503);
+    return response(url.endsWith('/iframe') ? 'fireauth.iframe.AuthRelay.initialize' : 'fireauth.oauthhelper.widget.initialize', 200);
+  } });
+  assert.deepEqual(recovered.map(item => item.status), [200, 200]);
+  assert.deepEqual(waits, [2000]);
+
+  calls = 0;
+  waits.length = 0;
+  await assert.rejects(inspectFirebaseAuthHelpers({ ...options, fetchImpl: async () => {
+    calls++;
+    return response('Servicio indisponible', 503);
+  } }), /HTTP 503/);
+  assert.equal(calls, 3);
+  assert.deepEqual(waits, [2000, 5000]);
+});
+
 test('el proxy conserva ruta/query y redirects same-origin para Pages y el dominio posterior al corte', async () => {
   const proxySource = fs.readFileSync(resolve(root, 'functions/__/auth/[[path]].js'), 'utf8').replace('export async function ', 'async function ');
   for (const incomingHost of [technical, config.firebaseAuthDomain]) {

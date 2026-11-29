@@ -35,7 +35,7 @@ async function deliver(incident, { verifyOnly }) {
       const { status, accepted } = await response.json();
       console.log(JSON.stringify({ runId: incident.runId, attempt: incident.attempt, status, accepted }));
       if (['no_devices', 'disabled', 'paused_by_superadmin', 'partial'].includes(status)) {
-        console.warn(`::warning::La alerta de GitHub tiene entrega push limitada: ${status}`);
+        console.warn(`::warning::El aviso de GitHub tiene entrega push limitada: ${status}`);
       }
       return;
     }
@@ -54,6 +54,7 @@ try {
     runId: process.env.GITHUB_RUN_ID,
     attempt: process.env.GITHUB_RUN_ATTEMPT,
     jobResults: [process.env.AUDIT_RESULT, process.env.AUTOMATIC_RESULT],
+    auditResult: process.env.AUDIT_RESULT,
   });
   const verifyOnly = process.env.VERIFY_PUSH === 'true';
   if (incident || verifyOnly) await deliver(incident, { verifyOnly });
