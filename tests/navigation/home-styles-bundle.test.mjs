@@ -50,3 +50,17 @@ test('corta el empaquetado en estilos en línea y hojas con integridad para cons
   assert.deepEqual(bundleHomeStyles(result.html, file => files[file], options), result);
   assert.equal(restoreStyleSources(result.html, options.id), html);
 });
+
+test('Inicio descarta estilos de otras rutas y conserva selectores públicos y negaciones', () => {
+  const html = '<html><head><link rel="stylesheet" href="css/a.css"></head><body></body></html>';
+  const css = '.ck-body .field{display:block}.tt-about-card{color:red}.tt-tablet-cat-card{color:blue}body:not(:has(.adm-main)) .shared{display:flex}.tt-visual-block{padding:10px}@media (width<=767px){.tt-watch-feature{display:block}}';
+  const home = bundleHomeStyles(html, () => css, { minify: true, homeScope: true });
+  const other = bundleHomeStyles(html, () => css, { minify: true });
+  assert.doesNotMatch(home.css, /\.ck-body|\.tt-about-card/);
+  assert.match(home.css, /\.tt-tablet-cat-card/);
+  assert.match(home.css, /:not\(:has\(\.adm-main\)\)/);
+  assert.match(home.css, /\.tt-visual-block/);
+  assert.match(home.css, /@media\s*\(max-width:767px\)[^{]*\{\.tt-watch-feature/);
+  assert.match(other.css, /\.ck-body/);
+  assert.deepEqual(bundleHomeStyles(home.html, () => css, { minify: true, homeScope: true }), home);
+});

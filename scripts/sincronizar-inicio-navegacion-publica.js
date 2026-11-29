@@ -3,6 +3,8 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('node:crypto');
+const { minify_sync: minifyScript } = require('terser');
 const { parse } = require('parse5');
 const { LOGO_VERSION } = require('../js/components/navigation/compartido/configuracion.js');
 const { CATEGORIES } = require('../js/components/navigation/compartido/iconos.js');
@@ -13,7 +15,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ABOUT_STYLES = { id: 'tt-about-css-bundle', file: 'css/generated/nosotros.css', versionPrefix: 'tintin-about-e9f78c18973f8f56' };
 // Cada página pública descarga sus hojas en uno o pocos paquetes en lugar de decenas de archivos bloqueantes.
 function pageStyles(page) {
-  if (page === 'index.html') return {};
+  if (page === 'index.html') return { homeScope: true };
   if (page === 'about.html') return ABOUT_STYLES;
   const slug = page.replace(/\.html$/, '');
   return { id: `tt-${slug}-css-bundle`, file: `css/generated/${slug}.css`, versionPrefix: `tintin-${slug}` };
@@ -594,6 +596,20 @@ function normalizeWhitespace(html) {
     .replace(/>\s+<script src="tienda\.js/g, '>\n<script src="tienda.js');
 }
 
+// Archivo clásico en la raíz para conservar la resolución de sus import() relativos.
+const homeRuntimeFile = 'tienda-inicio.min.js';
+const homeRuntimePath = path.join(ROOT, homeRuntimeFile);
+const homeRuntimeSource = fs.readFileSync(path.join(ROOT, 'tienda.js'), 'utf8').replace(/\r\n?/g, '\n');
+const homeRuntime = minifyScript(homeRuntimeSource, {
+  compress: false,
+  mangle: { toplevel: false },
+  keep_fnames: true,
+}).code + '\n';
+const homeRuntimeVersion = `tintin-home-${crypto.createHash('sha256').update(homeRuntime).digest('hex').slice(0, 16)}`;
+if (!fs.existsSync(homeRuntimePath) || fs.readFileSync(homeRuntimePath, 'utf8') !== homeRuntime) {
+  fs.writeFileSync(homeRuntimePath, homeRuntime, 'utf8');
+}
+
 let changed = 0;
 for (const page of PUBLIC_PAGES) {
   const file = path.join(ROOT, page);
@@ -611,6 +627,9 @@ for (const page of PUBLIC_PAGES) {
   html = ensureStyles(html);
   html = ensureNavigationPreloads(html);
   html = ensureShellScript(html);
+  if (page === 'index.html') {
+    html = html.replace(/src="tienda-inicio\.min\.js\?v=[^"]+"/g, `src="tienda.js?v=${TIENDA_VERSION}"`);
+  }
   html = centralizeRuntime(html, page);
   html = versionFirstPaint(html);
   html = versionRuntimeLoader(html);
@@ -626,6 +645,9 @@ for (const page of PUBLIC_PAGES) {
   html = normalizeWhitespace(html);
   html = ensureNovakStyles(html);
   if (page === 'login.html') html = ensureStandaloneCredit(html, page);
+  if (page === 'index.html') {
+    html = html.replace(`src="tienda.js?v=${TIENDA_VERSION}"`, `src="${homeRuntimeFile}?v=${homeRuntimeVersion}"`);
+  }
   html = writeHomeStyles(html, ROOT, styles);
 
   if (html !== before) {

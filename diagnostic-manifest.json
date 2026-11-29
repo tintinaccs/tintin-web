@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "e9911aebd108cf5301bca13517ad406b73b7bf0470803d95f513d0677bb54604",
+  "sourceFingerprint": "b5c402872db0dd6497b7bb907d4f36ed2c6c2cfad0e1232371a816dcd22b029b",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,11 +9,11 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1869,
-    "textFiles": 1716,
-    "totalBytes": 63101002,
+    "files": 1870,
+    "textFiles": 1717,
+    "totalBytes": 63165764,
     "pages": 19,
-    "modules": 1227
+    "modules": 1228
   },
   "viewports": [
     {
@@ -16502,8 +16502,8 @@
         "guest",
         "client"
       ],
-      "bytes": 48351,
-      "sha256": "f5f3c3b1da6313a2947b617be70f43663e4694fc907b6079a24775f155080208",
+      "bytes": 48364,
+      "sha256": "81957d5687f67f411108cc90445ef15799fe7236fda0860a90590be87b56a785",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -16584,8 +16584,8 @@
           "line": 446
         },
         {
-          "raw": "tienda.js?v=tintin-20261117-activity-2",
-          "target": "tienda.js",
+          "raw": "tienda-inicio.min.js?v=tintin-home-8c1cc71cc4eb67ba",
+          "target": "tienda-inicio.min.js",
           "line": 447
         },
         {
@@ -16651,7 +16651,7 @@
       ],
       "styles": [
         {
-          "raw": "css/generated/inicio.css?v=tintin-home-cdde418bdd9ec8dc",
+          "raw": "css/generated/inicio.css?v=tintin-home-fd47e7e4c6ae6602",
           "target": "css/generated/inicio.css",
           "line": 76
         },
@@ -17558,8 +17558,8 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261117-activity-2",
-          "target": "tienda.js",
+          "raw": "tienda-inicio.min.js?v=tintin-home-8c1cc71cc4eb67ba",
+          "target": "tienda-inicio.min.js",
           "line": 447,
           "exists": true
         },
@@ -17636,7 +17636,7 @@
           "exists": true
         },
         {
-          "raw": "css/generated/inicio.css?v=tintin-home-cdde418bdd9ec8dc",
+          "raw": "css/generated/inicio.css?v=tintin-home-fd47e7e4c6ae6602",
           "target": "css/generated/inicio.css",
           "line": 76,
           "exists": true
@@ -40970,8 +40970,8 @@
     },
     {
       "path": "scripts/auditar-inicio-navegacion-publica.js",
-      "bytes": 11298,
-      "sha256": "6759ec27a0bd9993ab3c8276d9963c573b92a98b87fea142fdf21fbb4cc816b3",
+      "bytes": 11568,
+      "sha256": "97301a00e21126b8157c4a1a599275b774e75a380c3ec49c1745d9cba88057c9",
       "syntax": {
         "ok": true,
         "error": ""
@@ -40981,7 +40981,7 @@
           "raw": "./control-busqueda.js?v=",
           "target": "scripts/control-busqueda.js",
           "dynamic": true,
-          "line": 109
+          "line": 113
         }
       ],
       "endpoints": []
@@ -43255,8 +43255,8 @@
     },
     {
       "path": "scripts/lib/estilos-inicio.js",
-      "bytes": 5751,
-      "sha256": "23a42665311808e860cc39b874d039e7fab4a9426b4a5fba63833b41515fc0e0",
+      "bytes": 6557,
+      "sha256": "2d7d066f6ed2ff6e0bf89e18aa275f920055c21eca62e01a1035e07a687b0a0f",
       "syntax": {
         "ok": true,
         "error": ""
@@ -43265,11 +43265,11 @@
       "endpoints": [
         {
           "url": "https://tintin-build.invalid/$%7Bfile%7D",
-          "line": 29
+          "line": 30
         },
         {
           "url": "https://tintin-build.invalid/",
-          "line": 55
+          "line": 56
         }
       ]
     },
@@ -44455,8 +44455,8 @@
     },
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
-      "bytes": 29955,
-      "sha256": "516d960d8ed3e542c341833ff694684ed8ce9a07983a4e14b95c4abf943a588f",
+      "bytes": 31081,
+      "sha256": "71e6954ff81caf23bc942c7ce96559cf95e2cae9fc90c074af76bf9b408eb243",
       "syntax": {
         "ok": true,
         "error": ""
@@ -44465,11 +44465,11 @@
       "endpoints": [
         {
           "url": "https://wa.me/595981299331",
-          "line": 374
+          "line": 376
         },
         {
           "url": "https://instagram.com/tintinaccs",
-          "line": 405
+          "line": 407
         }
       ]
     },
@@ -49181,8 +49181,8 @@
     },
     {
       "path": "tests/catalog/product-colors.test.mjs",
-      "bytes": 6656,
-      "sha256": "859cc48de733a66776772b57bba2b684f05b26bd800d080a5831e70e43cf4902",
+      "bytes": 6740,
+      "sha256": "b129606914ee0b1c3226f930165e490f23e6bbae46bc680b975e77a1d8f8124a",
       "syntax": {
         "ok": true,
         "error": ""
@@ -54690,8 +54690,8 @@
     },
     {
       "path": "tests/navigation/home-styles-bundle.test.mjs",
-      "bytes": 3927,
-      "sha256": "f671158e62e3a25f9989d14a0365158bd82a23ee361dbb1b8302ff50dd02ee24",
+      "bytes": 4959,
+      "sha256": "82782ab156c1f61a4bff923f524dadcbed759521e8e9edff3cfc9f2f2fe40e69",
       "syntax": {
         "ok": true,
         "error": ""
@@ -64505,6 +64505,63 @@
       "endpoints": []
     },
     {
+      "path": "tienda-inicio.min.js",
+      "bytes": 93644,
+      "sha256": "8c1cc71cc4eb67ba06b3d52f3f62c6be5046ee5eef626017c3ae4069b473045c",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "./js/components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2",
+          "target": "js/components/cart/sincronizacion-carrito.js",
+          "dynamic": true,
+          "line": 1
+        },
+        {
+          "raw": "./js/components/navigation/compartido/control-busqueda.js?v=tintin-20261117-activity-2",
+          "target": "js/components/navigation/compartido/control-busqueda.js",
+          "dynamic": true,
+          "line": 1
+        },
+        {
+          "raw": "./js/components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2",
+          "target": "js/components/cart/sincronizacion-carrito.js",
+          "dynamic": true,
+          "line": 1
+        },
+        {
+          "raw": "./js/components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2",
+          "target": "js/components/cart/sincronizacion-carrito.js",
+          "dynamic": true,
+          "line": 1
+        }
+      ],
+      "endpoints": [
+        {
+          "url": "https://tintinaccs.com/",
+          "line": 1
+        },
+        {
+          "url": "https://wa.me/$%7BWA_NUMBER%7D",
+          "line": 1
+        },
+        {
+          "url": "https://tintinaccs.com/assets/og-cover.jpg",
+          "line": 1
+        },
+        {
+          "url": "http://www.w3.org/2000/svg",
+          "line": 1
+        },
+        {
+          "url": "https://wa.me/",
+          "line": 1
+        }
+      ]
+    },
+    {
       "path": "tienda.js",
       "bytes": 144820,
       "sha256": "a4d3c3ea7c98b99412ec1cd11045504a4a4752dabd52affb2b610a022128bb88",
@@ -65956,8 +66013,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 1826,
-      "sha256": "f779ee65c37ce18f63a2532a1d9d9d0191ad85b1a8a144bf7f324acdaa101afe"
+      "bytes": 1372,
+      "sha256": "7f817184b8333f0d2539d5c7f0ab572d6b94b2fed42d389324390aa04c1d4d47"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -65969,7 +66026,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "fc2b86957a9ee8d19ae4dad711a537f39b60f63a5e33cf0ee624a715ccde4551"
+      "sha256": "19793d8c3e70666f8f5dec4d4437828c206ce5d3f56e87add57a0f71eef70ae0"
     },
     {
       "path": "config/public-site.json",
@@ -66346,8 +66403,8 @@
     {
       "path": "css/generated/inicio.css",
       "extension": ".css",
-      "bytes": 374493,
-      "sha256": "cdde418bdd9ec8dc7abf0121edf5e903e6253a37437eef4239b1efeb9aa17973"
+      "bytes": 336640,
+      "sha256": "fd47e7e4c6ae66025fbe9070eaf6ee0d79897c6c5826b144cfee138df68f3f7e"
     },
     {
       "path": "css/generated/login-2.css",
@@ -68872,8 +68929,8 @@
     {
       "path": "index.html",
       "extension": ".html",
-      "bytes": 48351,
-      "sha256": "f5f3c3b1da6313a2947b617be70f43663e4694fc907b6079a24775f155080208"
+      "bytes": 48364,
+      "sha256": "81957d5687f67f411108cc90445ef15799fe7236fda0860a90590be87b56a785"
     },
     {
       "path": "js/admin/admin-app.js",
@@ -71158,14 +71215,14 @@
     {
       "path": "package-lock.json",
       "extension": ".json",
-      "bytes": 332970,
-      "sha256": "670ef5520ff705fd475d976b47088661e40c045961100024b99063154cc4f998"
+      "bytes": 338858,
+      "sha256": "7f44f6a980a87852d1647ff052e9754d653179411f3d8e830267c6f4fdc6fc26"
     },
     {
       "path": "package.json",
       "extension": ".json",
-      "bytes": 19586,
-      "sha256": "2e429a17e7714211ed23f92d5405681ad312feb1f847f6a21e8a30a7b86709c6"
+      "bytes": 19631,
+      "sha256": "533d6499785f2d72894ff3adbf4cb49c9e86d3b7666dc0c14bd9866cf5015c5b"
     },
     {
       "path": "perfil.html",
@@ -71674,8 +71731,8 @@
     {
       "path": "scripts/auditar-inicio-navegacion-publica.js",
       "extension": ".js",
-      "bytes": 11298,
-      "sha256": "6759ec27a0bd9993ab3c8276d9963c573b92a98b87fea142fdf21fbb4cc816b3"
+      "bytes": 11568,
+      "sha256": "97301a00e21126b8157c4a1a599275b774e75a380c3ec49c1745d9cba88057c9"
     },
     {
       "path": "scripts/auditar-inicio-pagina.js",
@@ -72046,8 +72103,8 @@
     {
       "path": "scripts/cache-version-baseline.json",
       "extension": ".json",
-      "bytes": 84090,
-      "sha256": "1355428437768b77e41cadd2d64c3620f408fa1cdd5b1fae2ba790bd69b3d22e"
+      "bytes": 84251,
+      "sha256": "c9aa6e8b9c7cab34d02c9113c0932e536e633491bcc26225c6bb33fdc3a1f283"
     },
     {
       "path": "scripts/ci-commands.js",
@@ -72214,8 +72271,8 @@
     {
       "path": "scripts/lib/estilos-inicio.js",
       "extension": ".js",
-      "bytes": 5751,
-      "sha256": "23a42665311808e860cc39b874d039e7fab4a9426b4a5fba63833b41515fc0e0"
+      "bytes": 6557,
+      "sha256": "2d7d066f6ed2ff6e0bf89e18aa275f920055c21eca62e01a1035e07a687b0a0f"
     },
     {
       "path": "scripts/lib/firma-novak.js",
@@ -72448,8 +72505,8 @@
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
       "extension": ".js",
-      "bytes": 29955,
-      "sha256": "516d960d8ed3e542c341833ff694684ed8ce9a07983a4e14b95c4abf943a588f"
+      "bytes": 31081,
+      "sha256": "71e6954ff81caf23bc942c7ce96559cf95e2cae9fc90c074af76bf9b408eb243"
     },
     {
       "path": "scripts/sincronizar-monaco-local.mjs",
@@ -73180,8 +73237,8 @@
     {
       "path": "tests/catalog/product-colors.test.mjs",
       "extension": ".mjs",
-      "bytes": 6656,
-      "sha256": "859cc48de733a66776772b57bba2b684f05b26bd800d080a5831e70e43cf4902"
+      "bytes": 6740,
+      "sha256": "b129606914ee0b1c3226f930165e490f23e6bbae46bc680b975e77a1d8f8124a"
     },
     {
       "path": "tests/catalog/product-search.test.mjs",
@@ -74014,8 +74071,8 @@
     {
       "path": "tests/navigation/home-styles-bundle.test.mjs",
       "extension": ".mjs",
-      "bytes": 3927,
-      "sha256": "f671158e62e3a25f9989d14a0365158bd82a23ee361dbb1b8302ff50dd02ee24"
+      "bytes": 4959,
+      "sha256": "82782ab156c1f61a4bff923f524dadcbed759521e8e9edff3cfc9f2f2fe40e69"
     },
     {
       "path": "tests/navigation/initial-logo-reveal.test.mjs",
@@ -75794,6 +75851,12 @@
       "sha256": "f8b20fdabfe69b04030166d5a46ee37921af7ad1c4eb3d6383b61398947a79f3"
     },
     {
+      "path": "tienda-inicio.min.js",
+      "extension": ".js",
+      "bytes": 93644,
+      "sha256": "8c1cc71cc4eb67ba06b3d52f3f62c6be5046ee5eef626017c3ae4069b473045c"
+    },
+    {
       "path": "tienda.js",
       "extension": ".js",
       "bytes": 144820,
@@ -77394,6 +77457,13 @@
       "line": 833,
       "raw": "index.html",
       "target": "index.html",
+      "exists": true
+    },
+    {
+      "file": "tienda-inicio.min.js",
+      "line": 1,
+      "raw": "product.html",
+      "target": "product.html",
       "exists": true
     },
     {

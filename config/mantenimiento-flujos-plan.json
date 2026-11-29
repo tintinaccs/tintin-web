@@ -1,43 +1,33 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "d899d3e09b96987339fbd96a838dcd3a5d68c5b2",
-  "reason": "Estabilizar Chromium y salud de producción, descartar candidatos obsoletos y notificar resultados de CI.",
+  "baseCommit": "2c77374b41f462d48de6b4e1ccc8d68723fc776a",
+  "reason": "Reducir los bytes de CSS y JavaScript de Inicio conservando la cascada responsive y el runtime de comercio.",
   "files": [
     {
-      "path": ".github/workflows/auditar-tintin.yml",
-      "oldHash": "3d8c91d59ce93211d0f5560bbbfa5c7587ca3287abefda7ee97e5e82a3168f80",
-      "newHash": "b24ad14eda354f542c6432dca5d1402744197b16f90d6f8dbf4e5ee3b6ee06b0"
+      "path": "index.html",
+      "oldHash": "f5f3c3b1da6313a2947b617be70f43663e4694fc907b6079a24775f155080208",
+      "newHash": "81957d5687f67f411108cc90445ef15799fe7236fda0860a90590be87b56a785"
     },
     {
-      "path": ".github/workflows/auditoria-dependencias.yml",
-      "oldHash": "c0d0bf6d580d75cb443f03208e192d3f2c1f1e9559b72145a674b3973556dc9e",
-      "newHash": "a661c929d8a762b08e18a0bc3ef062833dd4aa838fbeb6e360228efcbabc8184"
+      "path": "package-lock.json",
+      "oldHash": "670ef5520ff705fd475d976b47088661e40c045961100024b99063154cc4f998",
+      "newHash": "7f44f6a980a87852d1647ff052e9754d653179411f3d8e830267c6f4fdc6fc26"
     },
     {
-      "path": ".github/workflows/diagnostico-maestro.yml",
-      "oldHash": "49d0d5280724817375697f19902fc33b2ddc9f8a51454f24af42ab7e92240d2e",
-      "newHash": "ffe233b8e42ba233d7a79b8a093ea026f3214e91329652ff9aaee2b2f7a6b9f5"
+      "path": "package.json",
+      "oldHash": "2e429a17e7714211ed23f92d5405681ad312feb1f847f6a21e8a30a7b86709c6",
+      "newHash": "533d6499785f2d72894ff3adbf4cb49c9e86d3b7666dc0c14bd9866cf5015c5b"
     },
     {
-      "path": ".github/workflows/monitor-produccion.yml",
-      "oldHash": "b94d183bc614e2a1e20ed264cfbfd706e6ee4280d69563fbd838fc7df7f22f33",
-      "newHash": "da8294cfa0be57be623e9d5f2e1d8d8c1b93bc31907cc84b99867d49225f0865"
+      "path": "scripts/cache-version-baseline.json",
+      "oldHash": "1355428437768b77e41cadd2d64c3620f408fa1cdd5b1fae2ba790bd69b3d22e",
+      "newHash": "c9aa6e8b9c7cab34d02c9113c0932e536e633491bcc26225c6bb33fdc3a1f283"
     },
     {
-      "path": "scripts/mantenimiento-flujos-core.mjs",
-      "oldHash": "44a51a1c2db6c837f6787335c228364b90afeca552b114813a89b3fbe81eea09",
-      "newHash": "ceddde3cbba224cd9e2ee16515950627a852aeba0a13e5ad8d0226f5b924f0af"
-    },
-    {
-      "path": "scripts/mantenimiento-flujos-github.mjs",
-      "oldHash": "1bf8b814debad1947c7a977bfe33c51ba77b290a3193149b75c1fb5d93ca7d7e",
-      "newHash": "1b15ca919eff4b8f1954333338359a89d70467e0afec417018a822930c123150"
+      "path": "scripts/sincronizar-inicio-navegacion-publica.js",
+      "oldHash": "516d960d8ed3e542c341833ff694684ed8ce9a07983a4e14b95c4abf943a588f",
+      "newHash": "71e6954ff81caf23bc942c7ce96559cf95e2cae9fc90c074af76bf9b408eb243"
     }
   ],
-  "affectedRecords": [
-    "github-actions",
-    "github-actions__deployments__30",
-    "github-actions__pruebas-automatizadas__31",
-    "pruebas-automatizadas"
-  ]
+  "affectedRecords": []
 }
