@@ -58,7 +58,7 @@ jobs:
           PY
   health:
     name: Producción real
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       issues: write
@@ -72,24 +72,14 @@ jobs:
           node-version-file: 'package.json'
           cache: npm
       - run: npm ci --engine-strict
-      - run: |
-          bash scripts/preparar-red-apt-ci.sh
-          npx playwright install --with-deps chromium
       - name: Artefacto de producción corresponde al commit auditado
         id: deployed_artifact
+        continue-on-error: true
         run: npm run audit:production-artifact
       - name: Monitor operativo
         id: monitor
         continue-on-error: true
         run: npm run monitor:production
-      - name: Catálogo visible en navegador
-        id: catalog
-        continue-on-error: true
-        run: node scripts/auditar-catalogo-navegador-produccion.mjs
-      - name: Login y perfil en navegador
-        id: auth_browser
-        continue-on-error: true
-        run: npm run test:auth-browser-production
       - name: Smoke de entrega final
         id: smoke
         continue-on-error: true
@@ -98,6 +88,21 @@ jobs:
         id: headers
         continue-on-error: true
         run: npm run audit:headers:production
+      - name: Preparar Chromium para las comprobaciones de navegador
+        id: browser_setup
+        continue-on-error: true
+        timeout-minutes: 6
+        run: bash scripts/preparar-chromium-salud.sh
+      - name: Catálogo visible en navegador
+        id: catalog
+        if: steps.browser_setup.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/auditar-catalogo-navegador-produccion.mjs
+      - name: Login y perfil en navegador
+        id: auth_browser
+        if: steps.browser_setup.outcome == 'success'
+        continue-on-error: true
+        run: npm run test:auth-browser-production
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -134,7 +139,7 @@ jobs:
           body="$(printf 'Fallaron estas comprobaciones de producción.\n\n'; printf -- '- %s\n' "${failed[@]}"; printf '\nEjecución: %s\n' "$RUN_URL")"
           if [ -n "$issue" ]; then gh issue comment "$issue" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
       - name: Cerrar alerta al recuperar
-        if: steps.deployed_artifact.outcome == 'success' && steps.monitor.outcome == 'success' && steps.catalog.outcome == 'success' && steps.auth_browser.outcome == 'success' && steps.smoke.outcome == 'success' && steps.headers.outcome == 'success'
+        if: steps.browser_setup.outcome == 'success' && steps.deployed_artifact.outcome == 'success' && steps.monitor.outcome == 'success' && steps.catalog.outcome == 'success' && steps.auth_browser.outcome == 'success' && steps.smoke.outcome == 'success' && steps.headers.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -142,7 +147,13 @@ jobs:
           issue="$(gh issue list --state open --limit 100 --json number,title --jq '.[] | select(.title == "[Producción] Monitor en rojo") | .number' | head -n 1)"
           if [ -n "$issue" ]; then gh issue comment "$issue" --body 'Producción volvió a estado saludable.'; gh issue close "$issue" --reason completed; fi
       - name: Enforce production health
+        if: '!cancelled()'
         run: |
+          if [ "${{ steps.browser_setup.outcome }}" != success ]; then
+            echo '::error::Chromium no estuvo disponible en el runner. Consultar las comprobaciones HTTP y el paso de preparación del navegador.'
+            exit 1
+          fi
+          test "${{ steps.deployed_artifact.outcome }}" = success
           test "${{ steps.monitor.outcome }}" = success
           test "${{ steps.catalog.outcome }}" = success
           test "${{ steps.auth_browser.outcome }}" = success
