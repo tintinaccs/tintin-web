@@ -164,8 +164,8 @@ try {
         mobile:visible(document.getElementById('tt-tabbar')),
         duplicates:[...new Set(duplicates)],
         overflow:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth) - document.documentElement.clientWidth,
-        activeDesktop:document.querySelector('#tt-header-desktop-tablet [aria-current="page"]')?.textContent.trim() || '',
-        activeTablet:document.querySelector('#tt-tablet-menu [aria-current="page"]')?.textContent.trim() || '',
+        activeDesktop:document.querySelector('#tt-header-desktop-tablet [aria-current="page"]')?.dataset.shellRoute || '',
+        activeTablet:document.querySelector('#tt-tablet-menu [aria-current="page"]')?.dataset.shellRoute || '',
         activeMobile:document.querySelector('#tt-tabbar [aria-current="page"]')?.getAttribute('aria-label') || '',
         haloReady:document.getElementById('tt-tabbar')?.classList.contains('tt-mobile-nav-ready') || false,
         pillWidth:document.querySelector('.tt-desktop-active-pill')?.getBoundingClientRect().width || 0,
@@ -183,8 +183,8 @@ try {
     check(state.duplicates.length === 0, `${width}px contiene IDs duplicados: ${state.duplicates.join(', ')}`);
     check(state.overflow <= 1, `${width}px desborda horizontalmente ${state.overflow}px`);
     if (width < 768) { check(state.activeMobile === 'Inicio', `${width}px no marca Inicio en mobile`); check(state.haloReady, `${width}px no posicionó el halo mobile`); }
-    else if (width <= 1024) check(state.activeTablet.includes('INICIO'), `${width}px no marca Inicio en tablet`);
-    else { check(state.activeDesktop.includes('INICIO'), `${width}px no marca Inicio en desktop`); check(state.pillWidth > 20, `${width}px no calculó el pill desktop`); }
+    else if (width <= 1024) check(state.activeTablet === 'home', `${width}px no marca Inicio en tablet`);
+    else { check(state.activeDesktop === 'home', `${width}px no marca Inicio en desktop`); check(state.pillWidth > 20, `${width}px no calculó el pill desktop`); }
   }
 
   console.log('Responsive audit: validando menú tablet...');
