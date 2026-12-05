@@ -377,3 +377,18 @@ html body.tt-product-maintenance #tinsel-root .tinsel-box{
 .tt-product-specifications>div{display:grid;grid-template-columns:minmax(90px,130px) 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--border,#F8AACA)}
 .tt-product-specifications dt{font-size:12px;font-weight:800;color:var(--text-muted,#222222)}
 .tt-product-specifications dd{margin:0;font-size:13px;line-height:1.5;color:var(--text,#222222)}
+
+/* Galería y compra ganan espacio en escritorio. La descripción y los
+   controles más cortos no ocupan el ancho de la pantalla completa. */
+@media (min-width: 1200px) {
+  html body.tt-product-maintenance :is(.tt-product-page, .tt-related-section) > .container {
+    width: min(100%, 1580px);
+    max-width: none;
+    padding-inline: clamp(24px, 2.5vw, 42px) !important;
+  }
+  /* No aumentar la foto en la misma medida que el panel de compra. */
+  html:root body.tt-product-maintenance #product-grid {
+    grid-template-columns: minmax(0, min(640px, 46%)) minmax(0, 1fr) !important;
+  }
+  body.tt-product-maintenance .tt-product-detail-desc { max-inline-size: 68ch; }
+}

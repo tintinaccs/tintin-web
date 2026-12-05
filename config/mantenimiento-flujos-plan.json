@@ -1,127 +1,112 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "7da82a459028ab06ba86bf8b5fc46f076d4b2180",
-  "reason": "Renovar únicamente la URL inmutable del controlador de navegación ya publicado y de su adaptador para descartar una copia anterior guardada en caché.",
+  "baseCommit": "3e20f9bb710783cbc1225e8de0be885297edfb0a",
+  "reason": "Ampliar los rieles existentes de Tintín sin duplicar hojas y separar lectura de edición explícita en los datos del perfil.",
   "files": [
     {
-      "path": "404.html",
-      "oldHash": "e7f7aefccaa5021aa209887cf92d4225ac5cee79d6f04711a0f33b95dee639ae",
-      "newHash": "daaa059f8da93f0f5696687ba30bf87d8580e47fff2727240f3aa1936a4c818c"
+      "path": "_headers",
+      "oldHash": "c240b09bc838c1d7a3cbee50d02e17029e56f8fb4551eff0b1939946becf514b",
+      "newHash": "34fd32937f960ab0709f77341081f9f44ca0e5c22ecf44b596e12c496fce62c3"
     },
     {
       "path": "about.html",
-      "oldHash": "52c063bba9f2e873a10e50e0b2acab122689ceaf12c0a52d8e8ba524963136fc",
-      "newHash": "8700114f842edb84724914707bceb76802688e7e2883f43e37a4c36243eac5e2"
+      "oldHash": "8700114f842edb84724914707bceb76802688e7e2883f43e37a4c36243eac5e2",
+      "newHash": "bd2156bcc3f49b11881492fe12efadea6c84d3915ce1e4be7b4336f4573c5734"
     },
     {
-      "path": "cambios-devoluciones.html",
-      "oldHash": "1df56c8a316e5a1ec055d6722b9381f3d7ad74c695189d4ef9a91298d75d0ad3",
-      "newHash": "affcac1d6e819d5968e24a76b1be54d70cc3cfb9ed90bc24cc122ee45fddea51"
+      "path": "admin-images.html",
+      "oldHash": "d75905749396e88334aa5b2a25965de80378cddc1aecfc1ad6232f605a14a3a4",
+      "newHash": "01eaafd35441acc465886f574c4065206d5b131db29e0e635b1dc1b5aced56c9"
+    },
+    {
+      "path": "admin.html",
+      "oldHash": "19f55398191796bebf826deb41efb53116bdde14eb29df32a4682da611af6000",
+      "newHash": "79fc0513b16f41bc6c2ea8a12fedbcb362f2771a0387f1fd9c925e14c7820d92"
     },
     {
       "path": "catalogo.html",
-      "oldHash": "da9629797c615cd7a010763946e029af1a97a391c105e24c70a1e6e69b849dab",
-      "newHash": "25b97c50ddc90bb64d8e39a178800b266faf1feee3bcf7015498ee86d5d2442b"
+      "oldHash": "25b97c50ddc90bb64d8e39a178800b266faf1feee3bcf7015498ee86d5d2442b",
+      "newHash": "55c01d99d487c19820c1151c1d199f923ba8c034d53a66e0e08261f372d34067"
     },
     {
       "path": "checkout.html",
-      "oldHash": "ae83f2d50438a4e26e4458cfb147047b8b91187a7ec62f859878a9802e30806d",
-      "newHash": "42786bd66d49293e118453a150c4fd528f593dcb3894341c9287d43192c0b775"
+      "oldHash": "42786bd66d49293e118453a150c4fd528f593dcb3894341c9287d43192c0b775",
+      "newHash": "0386f0bead0113ff53c15ffa61e17bcfc2223deabcf757830bb9389fe8cfd58b"
     },
     {
       "path": "collections.html",
-      "oldHash": "0419fa51bc05cbf5560cb157d9d148e9345c499a32a65dbd9346f6f1391f8f6e",
-      "newHash": "53d011fcd6b3008125841443778e4cbc62fb67adcb737c01bf753e2c677b2439"
+      "oldHash": "53d011fcd6b3008125841443778e4cbc62fb67adcb737c01bf753e2c677b2439",
+      "newHash": "1478c788f14e00690b42ce4b1f7fa967f65599daf261247c597012781c762177"
+    },
+    {
+      "path": "config/csp-runtime.js",
+      "oldHash": "464ac5d15bc09563464d73d9b0108380394a91d9fbf727486440d896a7ea30a0",
+      "newHash": "8bb5733c0f2aac8b3a168265edec040590d6440381f487b7eaca265fafb91005"
+    },
+    {
+      "path": "config/csp-runtime.json",
+      "oldHash": "ef7c15edb3e67ecb233857a3271bb82ed967551512a650ab3caf44839cc9ab13",
+      "newHash": "4c305750fc6adb5ff546c31923aea0a85dd9c72030a25b3a0f7385d157869180"
     },
     {
       "path": "contact.html",
-      "oldHash": "75906c35dd001d3ef7023fb2a8676af26f0eac213216fd2cc5b9350320b70d36",
-      "newHash": "d64a85f9df0673460e0859c365c26a812facafebb4b5e29ab39afd851573c302"
+      "oldHash": "d64a85f9df0673460e0859c365c26a812facafebb4b5e29ab39afd851573c302",
+      "newHash": "632fc020815fc31994c889a75b1cb763140f61dafab7a7719901b0d643ddadde"
     },
     {
-      "path": "envios.html",
-      "oldHash": "bfa1eab542379b32fad0bffb10b1525f61e1a684ac8ffc6f13098d24ff3d334f",
-      "newHash": "e134b5c7c0df8d5ba18da717c591be0ad2f852d4e807e4bf7327f03beac16430"
+      "path": "css/pages/checkout/checkout.css",
+      "oldHash": "adfe8112edef388bc08a369ce0c6ec030ee1a2aa79d0be09670a6a20e24e309b",
+      "newHash": "ba4011d6aac8a636d2283c6310b3d6d1c173de89676d1ead909ebd51279aa094"
+    },
+    {
+      "path": "css/pages/collections/collections-page.css",
+      "oldHash": "0cde6a8f7b471817ffdfdfbe35589695c05006dbc608b0f0f35eebe1e37a17d9",
+      "newHash": "c577d25fd7a9f5848013214495df30863f9e94863f93947c940eeb37dcd13418"
+    },
+    {
+      "path": "css/pages/home/edicion-editorial-inicio.css",
+      "oldHash": "35c5dfd07afff952fa25d370337a8239eaad3326c3d67e5c68c9d0f1db7b855a",
+      "newHash": "bcf73779fddc00aea223f3a4a83a0177ea560cfef54186e7586a8505b7e25752"
+    },
+    {
+      "path": "css/pages/product/product-extras.css",
+      "oldHash": "0fc1b8360df91a4be1c969580bcb6d5a70ae3b3bc71e14eb215658bb5b514d4c",
+      "newHash": "da88e5fdce121aec742f1c917c1f20be57dcf00ebcc47c21531c21f6a65e5d82"
     },
     {
       "path": "index.html",
-      "oldHash": "738c9bf900d9e62a2bb00ae30a10f684216b3cca575da04152eea100dcb805bc",
-      "newHash": "6a6647f255ae687152ac0717310281cdbf2877ae55c42b9557d522fe6f933d3d"
-    },
-    {
-      "path": "js/components/navigation/compatibilidad/inicio-control-paneles.js",
-      "oldHash": "6c564adfff565b6c62ac97eba65f5e7b1da74620ea19f66df98a86f90d149b5b",
-      "newHash": "5bb8fc63439e40a7dca5dc6bc578c44b68478de137f5f2362d91e7b2f120201c"
-    },
-    {
-      "path": "login.html",
-      "oldHash": "e3550096488034f9a1bca3d0cbd3126708f6ff53aeea8067a04253a9d667669e",
-      "newHash": "0f6a9091f6ce6ef01950881838ed2676dcdaf16bf35ac95c5376c348b65a3e1b"
+      "oldHash": "6a6647f255ae687152ac0717310281cdbf2877ae55c42b9557d522fe6f933d3d",
+      "newHash": "3c33676764f1689e2c8a6f8bfc04b8f3b0a711fd30f86b529e76b68f25b44c31"
     },
     {
       "path": "perfil.html",
-      "oldHash": "491c1318fb77dcce1b1c3123377d23b9575e31d0801e7a13e686b264c0e286bf",
-      "newHash": "625ec161663a36465160ba26d36936f7f615e221d9211c9e4c10f9a45f7ee305"
-    },
-    {
-      "path": "preguntas-frecuentes.html",
-      "oldHash": "fd442e42382ff978aeb9a95573b0bf8ce94fec6e2c5406554fe7f0f233611e2d",
-      "newHash": "2cb146b96c551d62e25d2a6fa854108fa7119ec2feef60810483cbb0838594e7"
-    },
-    {
-      "path": "privacidad.html",
-      "oldHash": "70e249c1544b724c25b4df63772087f1926b37aec3eeb1b951a444a06aedb209",
-      "newHash": "a368db5c20c0bcef5cd6cee4bd63a8f53471bf10651a6221b1560a3dda7dc888"
+      "oldHash": "625ec161663a36465160ba26d36936f7f615e221d9211c9e4c10f9a45f7ee305",
+      "newHash": "5d183f1a05c5c2fc9ddebbfe590fcb72bb6f36c34324470441395a82f14841eb"
     },
     {
       "path": "product.html",
-      "oldHash": "91459b94ba48d5a357e4166c142c0598e447ee509be32c8208f3fd3deb1b74a7",
-      "newHash": "844355c1a40cce253e6aaafab647ecb0e5fd1172e79e7b11cd74a36c71a22a7f"
+      "oldHash": "844355c1a40cce253e6aaafab647ecb0e5fd1172e79e7b11cd74a36c71a22a7f",
+      "newHash": "56c9e2cfaa35d184b7bc498f6cc0478880db2858c1235710bc109e0091643374"
     },
     {
       "path": "scripts/cache-version-baseline.json",
-      "oldHash": "c0e144f3745f96744603ec4c52aceba6231f66d0e9db465a953c8d650c6d29f9",
-      "newHash": "31b9fab126fb91f69f790ae757291ffca0122a13e55f83c03785351cdd8b74d8"
+      "oldHash": "31b9fab126fb91f69f790ae757291ffca0122a13e55f83c03785351cdd8b74d8",
+      "newHash": "7ca0b0c3a4fcd01fc9f0c7e6ab596ad879d835ab2b65e3865bdd40abd5dd2fe1"
     },
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
-      "oldHash": "fd00293533c770d5d8505b000b737c855132ca7c08272845c1d66ba48422a583",
-      "newHash": "ccd83c5f2f4528680639004916b572715659d64430a7271310ebb4946aaed61d"
-    },
-    {
-      "path": "terminos.html",
-      "oldHash": "8b613433fe301b7d08f62c711178aa1f800fac85ce24482bf858d21811322319",
-      "newHash": "3ca714e0c535a054a7f2e6d0c44d6d8f22a16fe36028ee224a7f76e1d7df7d37"
+      "oldHash": "ccd83c5f2f4528680639004916b572715659d64430a7271310ebb4946aaed61d",
+      "newHash": "9655f1ff102a716d63d9975270d6ee9366162a4769440bee5f897b661515835a"
     }
   ],
   "affectedRecords": [
-    "cuenta-bloqueada",
-    "entrada-login",
-    "entrada-login__google-btn__1",
-    "entrada-login__login-codigo__2",
-    "firebase-auth__redirect-result__5",
-    "firestore__users-uid__8",
-    "google-btn",
-    "google-btn__firebase-auth__3",
-    "login-codigo",
-    "login-codigo__firebase-auth__4",
-    "pagina-principal",
-    "perfil",
-    "perfil__ultimos-datos__11",
+    "cf-functions",
+    "cf-functions__apis-internas__20",
+    "cf-functions__csp__29",
+    "cf-functions__reglas-firestore__28",
+    "cf-pages__cf-functions__19",
+    "csp",
     "productos",
-    "redirect-result",
-    "redirect-result__sesion-estado__6",
-    "roles__pagina-principal__17",
-    "roles__perfil__10",
-    "roles__super-panel__14",
-    "super-panel",
-    "super-panel__admin-guard__15",
-    "super-panel__pedidos__35",
-    "super-panel__productos__34",
-    "ultimos-datos",
-    "ultimos-datos__perfil__13",
-    "users-uid",
-    "users-uid__cuenta-bloqueada__12",
-    "users-uid__roles__9"
+    "super-panel__productos__34"
   ]
 }

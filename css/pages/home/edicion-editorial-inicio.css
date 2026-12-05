@@ -252,3 +252,13 @@ body.tt-home-premium .tt-watch-feature-img .tt-img-placeholder { height: auto; }
 @media (max-width: 767px) {
   body.tt-home-premium .tt-watch-feature { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Ampliar los módulos comerciales sin cambiar el hero, los carruseles ni
+   cómo se recortan o cargan las imágenes. */
+@media (min-width: 1200px) {
+  html:root body.tt-home-premium:not(:has(.adm-main)) :is(.tt-best-sellers-section, .tt-home-random-products) > .container {
+    width: min(100%, 1500px);
+    max-width: none;
+    padding-inline: clamp(24px, 2.5vw, 44px);
+  }
+}

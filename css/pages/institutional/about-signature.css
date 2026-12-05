@@ -49,3 +49,12 @@
   .tt-about-maintained .tt-about-section { padding-bottom: 18px; }
   .tt-about-maintained .tt-about-mission-section { padding-top: 18px; }
 }
+
+@media (min-width: 1100px) {
+  html:root body.tt-about-maintained:has(.tt-about-section) :is(.tt-page-hero, .tt-about-section, .tt-about-mission-section) > .container {
+    width: min(100%, 1500px);
+    max-width: none;
+    padding-inline: clamp(24px, 2.5vw, 44px);
+  }
+  .tt-about-text p { max-inline-size: 68ch; }
+}
