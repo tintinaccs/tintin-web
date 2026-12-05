@@ -67,3 +67,31 @@ for (const deviceScaleFactor of [1, 2, 3, 4]) {
     } finally { await context.close(); }
   });
 }
+
+test('la firma liviana conserva los píxeles y la transparencia del SVG aprobado', async ({ page, baseURL }) => {
+  const compactFile = path.join(__dirname, '../../assets-tintin/novak-signature/novak-mark-compact.svg');
+  expect(fs.statSync(compactFile).size).toBeLessThan(Buffer.byteLength(mark) * 0.2);
+  await page.goto(new URL('/about', baseURL).href);
+  const image = page.locator('footer .novak-credit img');
+  await image.scrollIntoViewIfNeeded();
+  await expect(image).toHaveAttribute('src', /novak-mark-compact\.svg$/);
+  const results = await page.evaluate(async () => {
+    const root = '/assets-tintin/novak-signature/';
+    const get = async name => {
+      const image = new Image(); image.src = root + name; await image.decode(); return image;
+    };
+    const [original, compact] = await Promise.all([get('novak-mark.svg'), get('novak-mark-compact.svg')]);
+    const rgba = (image, width, height) => {
+      const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+      const context = canvas.getContext('2d'); context.drawImage(image, 0, 0, width, height);
+      return context.getImageData(0, 0, width, height).data;
+    };
+    return [[42,40], [45,42], [84,80], [168,160], [310,290], [620,580]].map(([width,height]) => {
+      const oldPixels = rgba(original, width, height);
+      const newPixels = rgba(compact, width, height);
+      const different = oldPixels.reduce((count, value, i) => count + Number(value !== newPixels[i]), 0);
+      return { width, height, different };
+    });
+  });
+  for (const { width, height, different } of results) expect(different, 'RGBA en '+width+'×'+height).toBe(0);
+});

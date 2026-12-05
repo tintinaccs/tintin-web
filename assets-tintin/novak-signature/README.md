@@ -19,3 +19,7 @@ Presentación solicitada: todo el pie se muestra en mayúsculas desde la hoja de
 Nitidez: el SVG encapsula píxeles originales, no un vector maestro. Se conserva sin redibujar ni ampliar artificialmente. `tests/navigation/footer-image-density.spec.js` comprueba ambas marcas en ocho tamaños, incluidas orientaciones de tablet/móvil y1920×1080, con densidades2×/3×, carga completa, resolución suficiente al tamaño mostrado, opacidad plena y ausencia de blur CSS. Son pruebas de Chromium emulado, no certificación de todos los dispositivos físicos.
 
 El mismo script común mantiene el año automático del copyright (UTC), en la carga, al restaurar la página y tras actualizar el contenido/editor. Solo actualiza el intervalo inicial2024-año y conserva el resto del texto editable. Los scripts de cada página no escriben el copyright. La prueba «año automático» cubre2032/2033 y contenido personalizado.
+
+## Entrega compacta sin cambio visible
+
+El original novak-mark.svg sigue intacto. El pie de Tintin sirve novak-mark-compact.svg. Conserva el filtro, las dimensiones internas, el área visible y los píxeles de esa región con un margen de 64 píxeles. Solo se comprime el exterior que nunca se ve. El recurso pasa de 634 112 a 81 992 bytes (87 % menos antes de transferir). Chromium verifica igualdad RGBA en tamaños de firma y alta densidad en tests/navigation/footer-image-density.spec.js.

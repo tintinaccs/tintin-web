@@ -10,8 +10,8 @@ function renderNovakCredit() {
   return `<div class="novak-credit-row">
     <a class="novak-credit" href="${NOVAK_URL}" target="_blank" rel="noopener" aria-label="Desarrollado por NOVAK, visitar su sitio">
       <span>Desarrollado por</span>
-      <img id="novak-credit-mark" data-novak-src="/assets-tintin/novak-signature/novak-mark.svg" data-dynamic-src="true" alt="NOVAK" width="42" height="40" decoding="async">
-      <noscript><img src="/assets-tintin/novak-signature/novak-mark.svg" alt="NOVAK" width="42" height="40" loading="lazy" decoding="async"></noscript>
+      <img id="novak-credit-mark" data-novak-src="/assets-tintin/novak-signature/novak-mark-compact.svg" data-dynamic-src="true" alt="NOVAK" width="42" height="40" decoding="async">
+      <noscript><img src="/assets-tintin/novak-signature/novak-mark-compact.svg" alt="NOVAK" width="42" height="40" loading="lazy" decoding="async"></noscript>
     </a>
   </div>`;
 }
