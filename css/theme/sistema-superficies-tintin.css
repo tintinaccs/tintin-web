@@ -38,10 +38,13 @@
   --tt-ui-radius-lg: 20px;
   --tt-ui-radius-md: 14px;
   --tt-ui-radius-card: clamp(16px, 2vw, 20px);
-  --tt-ui-gutter: clamp(16px, 3vw, 32px);
+  --tt-ui-gutter: clamp(16px, 1.25vw, 24px);
+  --tt-ui-gutter-left: max(var(--tt-ui-gutter), env(safe-area-inset-left));
+  --tt-ui-gutter-right: max(var(--tt-ui-gutter), env(safe-area-inset-right));
+  --tt-ui-page-start: var(--tt-ui-section-space);
   --tt-ui-inset: clamp(16px, 2vw, 24px);
   --tt-ui-gap: clamp(12px, 2vw, 24px);
-  --tt-ui-section-space: clamp(20px, 2.5vw, 32px);
+  --tt-ui-section-space: clamp(12px, 1.25vw, 24px);
 }
 
 /* Una misma voz visual en tienda, cuenta, compra y panel. Los tamaños de
@@ -540,10 +543,86 @@ html body:not(:has(.adm-main)) :is(.tt-colls-page-grid, .tt-products-grid):not(:
   html body:not(:has(.adm-main)) .cat-top { gap: 12px; }
 }
 
-/* Ritmo de contenido común: una sola reserva de navegación en body y una
-   escala corta entre bloques. No modifica alturas de fotos, mapas, controles
-   ni la pantalla independiente de acceso. El ancho de lectura de textos
-   legales y los gutters específicos de Catálogo se conservan. */
+/* Shared page spacing. Tablet navigation already reserves its height on body. */
+@media (min-width: 1025px) {
+  :root { --tt-ui-page-start: calc(var(--header-h, 88px) + var(--tt-ui-section-space)); }
+}
+
+html:root body:not(:has(.adm-main, .login-page)) :is(
+  .tt-page-hero > .container, .section > .container, .section-sm > .container,
+  .tt-colls-page-section > .container, .tt-products-section > .container,
+  .tt-look-section > .container,
+  .tt-home-random-products > .container, .tt-best-sellers-section > .container,
+  .tt-reviews-section > .container, .tt-instagram-section > .container,
+  .tt-trust-bar > .container
+) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: var(--tt-ui-gutter-left) var(--tt-ui-gutter-right);
+}
+
+html:root body.tt-home-premium :is(.tt-editorial, .tt-watch-feature),
+html:root body.tt-product-maintenance :is(.tinsel-wrap, .tt-reviews-shell) {
+  width: calc(100% - var(--tt-ui-gutter-left) - var(--tt-ui-gutter-right));
+  max-width: none;
+}
+
+html:root body.tt-product-maintenance :is(.tt-product-page, .tt-related-section) > .container {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--tt-ui-gutter-left) var(--tt-ui-gutter-right) !important;
+}
+
+html:root body :is(.ck-body, .ck-back-row) {
+  box-sizing: border-box;
+  width: 100% !important;
+  padding-inline: var(--tt-ui-gutter-left) var(--tt-ui-gutter-right) !important;
+}
+
+html:root body:has(.ck-body) .ck-back-row {
+  padding-block: var(--tt-ui-page-start) 8px !important;
+}
+
+html:root body:has(.ck-body) #panel-4.ck-receipt { max-width: none; }
+
+html:root body.tt-catalog-maintenance .cat-wrap {
+  max-width: none;
+  padding-block: var(--tt-ui-page-start) var(--tt-ui-section-space);
+  padding-inline: var(--tt-ui-gutter-left) var(--tt-ui-gutter-right);
+}
+
+html:root body.tt-catalog-maintenance .cat-hero { margin-block-start: 0; }
+
+html:root body .section > .container.tt-legal-content { max-width: none !important; }
+
+@media (min-width: 1121px) {
+  html:root body .tt-header-desktop .tt-header-inner {
+    padding-inline: var(--tt-ui-gutter-left) var(--tt-ui-gutter-right);
+  }
+}
+
+@media (min-width: 1440px) {
+  html:root body.tt-catalog-maintenance .cat-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+  html:root body.tt-product-maintenance #product-grid {
+    grid-template-columns: minmax(0, min(46%, 720px)) minmax(0, 1fr) !important;
+  }
+  html:root body :is(.tt-products-grid, .tt-best-sellers-grid) {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  html:root body .tt-colls-page-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+html:root body .tt-footer[data-tt-footer="unified"] .tt-footer-shell {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--tt-ui-gutter-left) var(--tt-ui-gutter-right);
+}
 html:root body:not(:has(.adm-main)) :is(.section, .section-sm,
   .tt-collection-carousel, .tt-look-section, .tt-home-random-products,
   .tt-best-sellers-section, .tt-reviews-section, .tt-instagram-section,
@@ -551,14 +630,7 @@ html:root body:not(:has(.adm-main)) :is(.section, .section-sm,
   padding-block: var(--tt-ui-section-space) !important;
 }
 html:root body:not(:has(.adm-main)) .tt-page-hero {
-  padding-block-end: 16px !important;
-}
-/* Las páginas secundarias restaban dos gutters al ancho y además aplicaban
-   padding al contenedor. El margen exterior se cuenta una sola vez. */
-html:root body:not(:has(.adm-main)) :is(.tt-page-hero, .section) > .container {
-  width: min(100%, 1180px);
-  margin-inline: auto;
-  padding-inline: var(--tt-ui-gutter);
+  padding-block: var(--tt-ui-page-start) var(--tt-ui-section-space) !important;
 }
 html:root body:not(:has(.adm-main)) :is(.tt-collection-carousel__heading,
   .tt-look-header, .tt-products-header, .tt-related-header, .tt-products-intro,
@@ -778,6 +850,9 @@ html:root body :is(#tt-header-desktop-tablet, #tt-header-tablet,
 html:root body :is(#tt-header-desktop-tablet, #tt-header-tablet) {
   --tt-header-fade-depth: clamp(32px, 4vw, 56px);
   overflow: visible !important;
+}
+html:root body:not(.tt-home-premium) :is(#tt-header-desktop-tablet, #tt-header-tablet) {
+  --tt-header-fade-depth: var(--tt-ui-section-space);
 }
 html:root body :is(#tt-header-desktop-tablet, #tt-header-tablet)::before {
   bottom: calc(-1 * var(--tt-header-fade-depth));

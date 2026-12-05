@@ -91,7 +91,7 @@ function ensurePublicStructuralStyles(html, absolute = false, page = '') {
   const links = PUBLIC_STRUCTURAL_STYLES.map(([id, href, version]) =>
     `  <link id="${id}" rel="stylesheet" href="${absolute ? '/' : ''}${href}?v=${version}">`
   ).concat((PUBLIC_PAGE_STYLES[page] || []).map(href =>
-    `  <link data-tt-page-structure="initial" rel="stylesheet" href="${href}?v=${href === 'css/pages/legal.css' ? 'tintin-20261117-editorial-1' : 'tintin-20261010-first-render-merge-1-palette-20261014-1-p1106'}">`
+    `  <link data-tt-page-structure="initial" rel="stylesheet" href="${href}?v=${href === 'css/pages/legal.css' ? 'tintin-20261205-compact-layout-1' : 'tintin-20261010-first-render-merge-1-palette-20261014-1-p1106'}">`
   )).join('\n');
   return out.replace('</head>', `  <!-- Estructura pública disponible desde el primer render -->\n${links}\n</head>`);
 }

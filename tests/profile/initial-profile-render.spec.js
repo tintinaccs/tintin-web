@@ -30,7 +30,7 @@ test('el resumen muestra la dirección principal sin copiar controles ni direcci
 });
 
 async function fixture(page, width, securityReady = true) {
-  const height = { 320: 568, 390: 844, 768: 1024, 1024: 768, 1280: 720, 1440: 900, 1920: 1080 }[width];
+  const height = { 320: 568, 390: 844, 768: 1024, 1024: 768, 1280: 720, 1440: 900, 1920: 1080, 3840: 2160 }[width];
   await page.setViewportSize({ width, height });
   await page.route('**/*.js*', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   await page.route('**/perfil.html', route => route.fulfill({
@@ -78,7 +78,7 @@ test('username sólo se muestra al superadmin confirmado y se oculta al cambiar 
   await expect(field).toBeHidden();
 });
 
-for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
+for (const width of [320, 390, 768, 1024, 1280, 1440, 1920, 3840]) {
   test(`perfil conserva geometría y datos disponibles mientras actualiza · ${width}`, async ({ page }) => {
     await fixture(page, width);
     const initial = await page.locator('.perfil-wrap').boundingBox();
@@ -109,9 +109,28 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
     const final = await page.locator('.perfil-wrap').boundingBox();
     expect(final.x).toBeCloseTo(initial.x, 0);
     expect(final.width).toBeCloseTo(initial.width, 0);
-    const geometry = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth > innerWidth, top: document.querySelector('.perfil-back').getBoundingClientRect().top + window.scrollY }));
+    const geometry = await page.evaluate(() => {
+      const wrap = document.querySelector('.perfil-wrap');
+      const back = document.querySelector('.perfil-back');
+      const wrapBounds = wrap.getBoundingClientRect();
+      const profile = document.querySelector('.tt-profile-hero').getBoundingClientRect();
+      return {
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        topGap: back.getBoundingClientRect().top - wrapBounds.top,
+        headerHeight: parseFloat(getComputedStyle(wrap).getPropertyValue('--header-h')) || 88,
+        gutters: [profile.left - wrapBounds.left, wrapBounds.right - profile.right],
+        pageWidth: wrapBounds.width
+      };
+    });
     expect(geometry.overflow).toBe(false);
-    expect(geometry.top).toBeGreaterThanOrEqual(width >= 768 ? 112 : 32);
+    expect(geometry.pageWidth).toBeGreaterThanOrEqual(width - 24);
+    const reservedHeader = width >= 1025 ? geometry.headerHeight : 0;
+    expect(geometry.topGap - reservedHeader).toBeGreaterThanOrEqual(12);
+    expect(geometry.topGap - reservedHeader).toBeLessThanOrEqual(24);
+    for (const gutter of geometry.gutters) {
+      expect(gutter).toBeGreaterThanOrEqual(15);
+      expect(gutter).toBeLessThanOrEqual(26);
+    }
     // La navegación pertenece al inicio del perfil, no flota sobre sus formularios.
     const tabsTop = await page.locator('.tt-profile-tabs').evaluate(el => el.getBoundingClientRect().top);
     await page.evaluate(() => {

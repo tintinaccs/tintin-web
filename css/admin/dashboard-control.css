@@ -202,14 +202,14 @@ html:root body.tt-admin-control :is(.adm-nav-item,.adm-nav-btn) { border-radius:
 }
 
 /* Composición fluida para escritorio, laptop y ambas orientaciones de tablet. */
-html:root body.tt-admin-control { --tt-control-gutter: clamp(16px,2vw,32px); }
+html:root body.tt-admin-control { --tt-control-gutter: var(--tt-ui-gutter, 16px); }
 html:root body.tt-admin-control .adm-content {
-  width: 100% !important; max-width: 1680px !important; min-width: 0;
+  width: 100% !important; max-width: none !important; min-width: 0;
   margin-inline: auto !important; padding: var(--tt-control-gutter) var(--tt-control-gutter) var(--tt-ui-section-space,32px) !important;
 }
 html:root body.tt-admin-control .adm-topbar {
   min-height: 68px; padding-block: 12px;
-  padding-inline: max(var(--tt-control-gutter),calc((100% - 1680px)/2 + var(--tt-control-gutter))) !important;
+  padding-inline: var(--tt-control-gutter) !important;
 }
 html:root body.tt-admin-control .adm-topbar-title { text-align: left !important; min-width: 0; }
 html:root body.tt-admin-control .adm-topbar-actions { flex-shrink: 0; }
@@ -266,7 +266,7 @@ html:root body.tt-admin-control #dash-stats :is(#stat-sales-month,#stat-delivery
 }
 html:root body.tt-admin-control #dash-stats .adm-stat-icon { display: grid; place-items: center; }
 html:root body.tt-admin-control #dash-stats .adm-stat-icon svg { width: 22px; height: 22px; }
-html:root body.tt-admin-control [data-admin-workspace="imagenes"] { max-width: 1680px; min-width: 0; padding: var(--tt-control-gutter); }
+html:root body.tt-admin-control [data-admin-workspace="imagenes"] { max-width: none; min-width: 0; padding: var(--tt-control-gutter); }
 html:root body.tt-admin-control [data-admin-workspace="imagenes"] .adm-cards-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 16px; }
 html:root body.tt-admin-control [data-admin-workspace="imagenes"] > :is(.adm-section-header,.adm-cards-grid,.adm-bulk-toolbar) { width: 100% !important; margin-inline: 0 !important; }
 html:root body.tt-admin-control .adm-header { padding-inline: var(--tt-control-gutter); }
