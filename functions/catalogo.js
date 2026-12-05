@@ -10,10 +10,14 @@ export async function onRequest(context) {
   const assetHeaders = new Headers(request.headers);
   assetHeaders.delete('if-none-match');
   assetHeaders.delete('if-modified-since');
+  // Leer plantilla y catálogo en paralelo, sin esperar una segunda ida a la red.
+  const catalogResult = resolveProductMetadataWithin(loadPublicCatalog(context), CATALOG_METADATA_CEILING_MS)
+    .then(catalog => ({catalog}), error => ({error}));
   const asset = await env.ASSETS.fetch(new Request(request.url,{method:'GET',headers:assetHeaders}));
   if (!asset.ok || !asset.headers.get('content-type')?.includes('text/html')) return asset;
   try {
-    const catalog = await resolveProductMetadataWithin(loadPublicCatalog(context), CATALOG_METADATA_CEILING_MS);
+    const {catalog, error} = await catalogResult;
+    if (error) throw error;
     const result = renderCatalogHtml(await asset.text(), new URL(request.url), catalog);
     const headers = new Headers(asset.headers);
     for (const name of ['content-length','content-encoding','etag','last-modified']) headers.delete(name);

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "c0cad00e36fa527d1ff8b82e983139ccbf7b16e2ecc7b710ad5420782b8dffce",
+  "sourceFingerprint": "d03f0585e551a1e333dae3556245c9f553f69b0f1b50e93c0acabb5774a55665",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,9 +9,9 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1871,
-    "textFiles": 1718,
-    "totalBytes": 63183310,
+    "files": 1872,
+    "textFiles": 1719,
+    "totalBytes": 63273362,
     "pages": 19,
     "modules": 1229
   },
@@ -81,8 +81,8 @@
         "guest",
         "client"
       ],
-      "bytes": 17796,
-      "sha256": "bf7cfe935f63e8c23dad7a9be3f0e9b6a1d4e7b8deee65d768011c8411180010",
+      "bytes": 17808,
+      "sha256": "08d9311b012b4394c8632483a17a1754cef338130a8666dc218c9afc4b6f0d3f",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -109,7 +109,7 @@
           "line": 8
         },
         {
-          "raw": "/js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "/js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -352,8 +352,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 258
@@ -705,7 +705,7 @@
           "exists": true
         },
         {
-          "raw": "/js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "/js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -987,8 +987,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 258,
           "exists": true
         },
@@ -1170,8 +1170,8 @@
         "guest",
         "client"
       ],
-      "bytes": 31024,
-      "sha256": "4ddd9322f6fb31df7dfa3a3491086e0b7cd8d1b7f6a8d7395ba0960dc7f1cd07",
+      "bytes": 31032,
+      "sha256": "9dbe5a720e96000cbf6faf4b75683f941dc175c1fc3627297777a35acc201164",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -1211,7 +1211,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -1271,7 +1271,7 @@
           "line": 340
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261112-instagram-precarga-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 341
         }
@@ -1508,8 +1508,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 274
@@ -1801,7 +1801,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -1873,7 +1873,7 @@
           "exists": true
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261112-instagram-precarga-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 341,
           "exists": true
@@ -2137,8 +2137,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 274,
           "exists": true
         },
@@ -2280,8 +2280,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 48316,
-      "sha256": "11cdcac3b3f5374b948c3e4a833971eb69d104ecb0ae77c0a6fa1abb3ce3fff5",
+      "bytes": 48328,
+      "sha256": "63106abd0ca8a012ba32a57fd2c25211bb59e54d33b5a3e00d7710d1d5548868",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -2316,7 +2316,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -2441,8 +2441,8 @@
       "images": [
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 447
@@ -2498,7 +2498,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -2642,8 +2642,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 447,
           "exists": true
         },
@@ -2973,8 +2973,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 194896,
-      "sha256": "8cf15ae245cd9a952e9264ec00ade95ae34a83e0c07924fa30ef6db3a51f3874",
+      "bytes": 194908,
+      "sha256": "16e3379cae395d1d7605832e7dfe65d4038cf0c089ff627b51146517c7c11213",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -3003,7 +3003,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -3304,8 +3304,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 2125
@@ -3491,7 +3491,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -3839,8 +3839,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 2125,
           "exists": true
         },
@@ -9326,8 +9326,8 @@
         "guest",
         "client"
       ],
-      "bytes": 21689,
-      "sha256": "e2b85caff8f337661041727defbf2e06fe64d1ad4dcc3b45853a95efdabc03f7",
+      "bytes": 21701,
+      "sha256": "6e2fd1a894b35dfb9247ec8ec443c55c04cd10f5fbaa09e310c32579470faf08",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -9361,7 +9361,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -9614,8 +9614,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 196
@@ -9897,7 +9897,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -10191,8 +10191,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 196,
           "exists": true
         },
@@ -10332,8 +10332,8 @@
         "guest",
         "client"
       ],
-      "bytes": 77882,
-      "sha256": "27d64e8315b3422d896d9507d3606e7825955d437dc33bd2b0792eade250dcb9",
+      "bytes": 77894,
+      "sha256": "937d46a45809fbc2fda62cd56b61ae1bcf3b369f034736a39b96659ebbc91fe2",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -10379,7 +10379,7 @@
           "line": 9
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10
         },
@@ -10647,8 +10647,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 614
@@ -10930,7 +10930,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10,
           "exists": true
@@ -11242,8 +11242,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 614,
           "exists": true
         },
@@ -11667,8 +11667,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 138104,
-      "sha256": "ed890ff7492bccb1044491dc140289172440a5d302527f764eaf45f1c75b1a56",
+      "bytes": 138116,
+      "sha256": "b228f50ad60c0e5a1778f9e8562cb74b93882f586039e4c51c5db491b7f69a54",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -11708,7 +11708,7 @@
           "line": 9
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10
         },
@@ -11991,8 +11991,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 2142
@@ -12304,7 +12304,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10,
           "exists": true
@@ -12634,8 +12634,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 2142,
           "exists": true
         },
@@ -13255,8 +13255,8 @@
         "guest",
         "client"
       ],
-      "bytes": 23557,
-      "sha256": "121becd2fd9c563276f8eaa7845d3414bc677e06c3373b38f1d83ef236f85e62",
+      "bytes": 23569,
+      "sha256": "6b636082013474aec6945ff4eb995636baa55e2a6b81b39970d17b53cc3b3d70",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -13296,7 +13296,7 @@
           "line": 9
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10
         },
@@ -13559,8 +13559,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 220
@@ -13852,7 +13852,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10,
           "exists": true
@@ -14158,8 +14158,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 220,
           "exists": true
         },
@@ -14305,8 +14305,8 @@
         "guest",
         "client"
       ],
-      "bytes": 29057,
-      "sha256": "fd441b0ff36b2037c588173526d5c0df2fb860c5562a8dc515c710fb6a0b0bd7",
+      "bytes": 29069,
+      "sha256": "c2617ddab1b545c1b59655e49656a0e4055e41350490c5b84bdc56fa344d71f7",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -14346,7 +14346,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -14604,8 +14604,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 244
@@ -14937,7 +14937,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -15237,8 +15237,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 244,
           "exists": true
         },
@@ -15439,8 +15439,8 @@
         "guest",
         "client"
       ],
-      "bytes": 25370,
-      "sha256": "81740864e715cfce1e50c0c9f85cb59d66125e801c1da229d2a49300dc61effc",
+      "bytes": 25382,
+      "sha256": "7e12901539438a29ae0ad2819249d7e7f9621e8019b5c21fec719f2dcbd45182",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -15480,7 +15480,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -15738,8 +15738,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 196
@@ -16021,7 +16021,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -16321,8 +16321,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 196,
           "exists": true
         },
@@ -16502,8 +16502,8 @@
         "guest",
         "client"
       ],
-      "bytes": 48307,
-      "sha256": "04ccb5abe1bf27c5a13845f507db55896fccb8e7bb96d3d0dd18a83d9c4a3dca",
+      "bytes": 48315,
+      "sha256": "d55359458d9454cff90a15dc03f4dde076a8e272570060309d70adc1d953b9e5",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -16554,7 +16554,7 @@
           "line": 25
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 26
         },
@@ -16644,7 +16644,7 @@
           "line": 528
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261112-instagram-precarga-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 529
         }
@@ -16989,8 +16989,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 387
@@ -17522,7 +17522,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 26,
           "exists": true
@@ -17630,7 +17630,7 @@
           "exists": true
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261112-instagram-precarga-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 529,
           "exists": true
@@ -17984,8 +17984,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 387,
           "exists": true
         },
@@ -18368,8 +18368,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 80171,
-      "sha256": "36388ebf90423dc38c15c7b5131f2e65183bf8cdc0afd08ac78e98e4dbc8a599",
+      "bytes": 80183,
+      "sha256": "4ee87c9475f54a2d3bf1e09376f801259a671a488476921f4558270e39c979da",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -18415,7 +18415,7 @@
           "line": 9
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10
         },
@@ -18698,8 +18698,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 1383
@@ -18751,7 +18751,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10,
           "exists": true
@@ -19081,8 +19081,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 1383,
           "exists": true
         }
@@ -19288,8 +19288,8 @@
         "guest",
         "client"
       ],
-      "bytes": 1958,
-      "sha256": "c6ccb6698feb301f059454d08ea83e03c2c7408e83211bb6b5f0909372c11510",
+      "bytes": 1954,
+      "sha256": "30a38fb8fed4a87e9d098cece549984974208457f029ecb84d1fec21de3b516a",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -19306,7 +19306,7 @@
       "ids": 0,
       "scripts": [
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 2
         }
@@ -19353,7 +19353,7 @@
       ],
       "references": [
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 2,
           "exists": true
@@ -19419,8 +19419,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 63481,
-      "sha256": "0344e17dbe0600d08f47cab064ca12596a15b7986d7174896961dabf4116b590",
+      "bytes": 63493,
+      "sha256": "09b086fe0738019add26a36fd7c80dd0d08784ddc223a2efd7251b67124b18fa",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -19466,7 +19466,7 @@
           "line": 9
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10
         },
@@ -19744,8 +19744,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 917
@@ -20077,7 +20077,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10,
           "exists": true
@@ -20401,8 +20401,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 917,
           "exists": true
         },
@@ -20922,8 +20922,8 @@
         "guest",
         "client"
       ],
-      "bytes": 25572,
-      "sha256": "b2dea30a1b9913ec65acc167fa3285ee140b3f470efffa470dcad79e259e87d4",
+      "bytes": 25584,
+      "sha256": "7724e701e2b8ecb1e9101e3dae30889bc87b72beb869cba22a7c42ad14baf366",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -20957,7 +20957,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -21210,8 +21210,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 221
@@ -21493,7 +21493,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -21787,8 +21787,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 221,
           "exists": true
         },
@@ -21928,8 +21928,8 @@
         "guest",
         "client"
       ],
-      "bytes": 27707,
-      "sha256": "8c0393d9c6e89087935a8996fd6e0a3f360fb7a0fb3d0d454ccaab681c3fd06a",
+      "bytes": 27719,
+      "sha256": "fac64cc58aa4ccd7dd546a0ad0de2415900d45c4476131086ce73af8b1691a55",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -21963,7 +21963,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -22226,8 +22226,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 237
@@ -22629,7 +22629,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -22935,8 +22935,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 237,
           "exists": true
         },
@@ -23093,8 +23093,8 @@
         "guest",
         "client"
       ],
-      "bytes": 29279,
-      "sha256": "37dd6bdd0c02a80b62441ca347e7f48196ae74e26026b7c744240aec8ae516de",
+      "bytes": 29291,
+      "sha256": "dc9e63b479afa12d25ecbd5ea8c5eb0cc4d9b11bc31e7e5fa0c50502df963722",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -23128,7 +23128,7 @@
           "line": 9
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10
         },
@@ -23436,8 +23436,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 325
@@ -23749,7 +23749,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 10,
           "exists": true
@@ -24109,8 +24109,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 325,
           "exists": true
         },
@@ -24423,8 +24423,8 @@
         "guest",
         "client"
       ],
-      "bytes": 25040,
-      "sha256": "9de76ebe3f459ba9f0bf073455942fe88ee5582d837857c992dec2d0a1c90947",
+      "bytes": 25052,
+      "sha256": "a6144798a9536acc6f3f68905533330b0b3a3306a7346dea9a278008524e6c18",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -24451,7 +24451,7 @@
           "line": 8
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9
         },
@@ -24714,8 +24714,8 @@
         },
         {
           "tag": "img",
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
           "line": 218
@@ -25137,7 +25137,7 @@
           "exists": true
         },
         {
-          "raw": "js/cargador-pagina.js?v=tintin-20261205-loader-connection-1",
+          "raw": "js/cargador-pagina.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/cargador-pagina.js",
           "line": 9,
           "exists": true
@@ -25443,8 +25443,8 @@
           "exists": true
         },
         {
-          "raw": "/assets-tintin/novak-signature/novak-mark.svg",
-          "target": "assets-tintin/novak-signature/novak-mark.svg",
+          "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
+          "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "line": 218,
           "exists": true
         },
@@ -29606,8 +29606,8 @@
     },
     {
       "path": "functions/catalogo.js",
-      "bytes": 1956,
-      "sha256": "5f79724ea3cf7f9d11497cd71d2c989c28beefcc7069564af6bdccebd9ea0fe1",
+      "bytes": 2169,
+      "sha256": "8e3df5663f271794f4d80edf712cae04e459ca5d2fe2f28f45e5ac9965fc674a",
       "syntax": {
         "ok": true,
         "error": ""
@@ -29709,8 +29709,8 @@
     },
     {
       "path": "functions/pages/[slug].js",
-      "bytes": 6114,
-      "sha256": "460ac754aa9fe0e4c17dd1db6b3b5cc30766627d83d44f6293cc3ddeb6d2491c",
+      "bytes": 6107,
+      "sha256": "47d9fcb234599dce0c2cef12c4690950987c3aab234818f6393200fc13db0bbe",
       "syntax": {
         "ok": true,
         "error": ""
@@ -33480,8 +33480,8 @@
     },
     {
       "path": "js/cargador-pagina.js",
-      "bytes": 51873,
-      "sha256": "eafcfcb3f9b61e4ed94cf7734c06092b52cda85d93f0ec519eb01f605f8236c8",
+      "bytes": 51862,
+      "sha256": "17c3164185229e3b043bab032e0f4931b2ca786c09fb9de63bb23e8f1e8d74a1",
       "syntax": {
         "ok": true,
         "error": ""
@@ -35181,8 +35181,8 @@
     },
     {
       "path": "js/components/social/instagram-tintin.js",
-      "bytes": 8809,
-      "sha256": "19787cf29a88ce357bd5dc0cb2ea017e32c7e5b068e464423b1bb67512b7beba",
+      "bytes": 8923,
+      "sha256": "c10aa47de47e5f196d78a9bcade4274a3c33a245183fd4d3913bf380d5527d7f",
       "syntax": {
         "ok": true,
         "error": ""
@@ -38728,8 +38728,8 @@
     },
     {
       "path": "js/quality/cambios-tienda.js",
-      "bytes": 2325,
-      "sha256": "3fcf665f0c7e883c78459773760b5350cff2b85baabc293b2703c40cd5bf4cdc",
+      "bytes": 2318,
+      "sha256": "605201c9e8cfeeeb67d7e4ecc4fec571c56509ee9b112ac917afcb11a467e51e",
       "syntax": {
         "ok": true,
         "error": ""
@@ -38754,7 +38754,7 @@
           "line": 3
         },
         {
-          "raw": "./vigilancia-version.js?v=tintin-20261027-global-fluidez-3-p1112",
+          "raw": "./vigilancia-version.js?v=tintin-20261205-ruta-borrador-1",
           "target": "js/quality/vigilancia-version.js",
           "dynamic": false,
           "line": 4
@@ -38949,8 +38949,8 @@
     },
     {
       "path": "js/quality/vigilancia-version.js",
-      "bytes": 15927,
-      "sha256": "9478ceb80bbdfcd6ba48b347efc39db9d2c5e173b4e8058a84b3a85b8adb8d03",
+      "bytes": 17682,
+      "sha256": "120ed7d7f1c9727ce8164382d95fcca6697a6c46f33349a08957a242db5fc03f",
       "syntax": {
         "ok": true,
         "error": ""
@@ -43275,8 +43275,8 @@
     },
     {
       "path": "scripts/lib/firma-novak.js",
-      "bytes": 2531,
-      "sha256": "5fe0407e80b267527b9fa26d1956e5f02dcfe0f3f2263a0012458e66b37ad887",
+      "bytes": 2547,
+      "sha256": "f942357134bbcbeb1c64d283223b398b1e5ede35332abd43a1cae07704a07616",
       "syntax": {
         "ok": true,
         "error": ""
@@ -44455,8 +44455,8 @@
     },
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
-      "bytes": 31091,
-      "sha256": "7b2b26f58b40a9ef943f07de3abd7e8b13aadb7b71629bd93eb9e6345a93edc1",
+      "bytes": 31087,
+      "sha256": "d4315209e9b2680ac802fb232acee64bc13269570144dacaa2b4d720a5e2421c",
       "syntax": {
         "ok": true,
         "error": ""
@@ -54640,8 +54640,8 @@
     },
     {
       "path": "tests/navigation/footer-image-density.spec.js",
-      "bytes": 4504,
-      "sha256": "4cc45efe197aaeb194ad8cdf45eb84877c733380dd7e072ef0a164ba3c6ef882",
+      "bytes": 6171,
+      "sha256": "488a8642bc8cebd2ece1e13378d9b3e3b3037eec16f05e0e23dc81179145d87a",
       "syntax": {
         "ok": true,
         "error": ""
@@ -54944,8 +54944,8 @@
     },
     {
       "path": "tests/navigation/novak-credit.spec.js",
-      "bytes": 13147,
-      "sha256": "e7b98db7ad442c1ea42c2594b5773658d473e9d87c96e54f8f1154e6340d4248",
+      "bytes": 13167,
+      "sha256": "d8892218a9ce92e965855f4273848c2fbdaea91fac4c5e459d4f0e0925f8ee17",
       "syntax": {
         "ok": true,
         "error": ""
@@ -55196,8 +55196,8 @@
     },
     {
       "path": "tests/operations/cambios-tienda.spec.js",
-      "bytes": 6852,
-      "sha256": "4c4519183ef7164d0edcdee123a2f4439f409ae4b24fe47d7ef07fd46942aaaa",
+      "bytes": 8903,
+      "sha256": "19fdfc5e337705442e8ae381490c551e8d57703e31f424c68056146179fa3b46",
       "syntax": {
         "ok": true,
         "error": ""
@@ -56216,8 +56216,8 @@
     },
     {
       "path": "tests/operations/vigilancia-version.test.mjs",
-      "bytes": 7273,
-      "sha256": "6cf92733dd779e2ef9d1dfe7abd15326fc1d36dbc9dfc26c568d81fd1255ff62",
+      "bytes": 7587,
+      "sha256": "ef4580a207a7614794e25586dab8cb2a9997f1dd4ee27c957d2b7fa0ba429462",
       "syntax": {
         "ok": true,
         "error": ""
@@ -56257,53 +56257,53 @@
           "raw": "../../js/quality/vigilancia-version.js?v=antes",
           "target": "js/quality/vigilancia-version.js",
           "dynamic": false,
-          "line": 78
+          "line": 81
         }
       ],
       "endpoints": [
         {
           "url": "https://www.gstatic.com/firebasejs/app.js",
-          "line": 35
-        },
-        {
-          "url": "https://tintinaccesorios.pages.dev/catalogo",
           "line": 38
         },
         {
-          "url": "https://tintinaccesorios.pages.dev/js/recurso.js",
+          "url": "https://tintinaccesorios.pages.dev/catalogo",
           "line": 41
         },
         {
+          "url": "https://tintinaccesorios.pages.dev/js/recurso.js",
+          "line": 44
+        },
+        {
           "url": "https://tintinaccesorios.pages.dev/css/base.css",
-          "line": 42
+          "line": 45
         },
         {
           "url": "https://x.dev/js/a.js",
-          "line": 48
+          "line": 51
         },
         {
           "url": "https://x.dev/css/b.css",
-          "line": 49
+          "line": 52
         },
         {
           "url": "https://youtube.com/watch",
-          "line": 81
+          "line": 84
         },
         {
           "url": "https://cdn.test/library.js",
-          "line": 81
+          "line": 84
         },
         {
           "url": "https://other.test/a.js",
-          "line": 86
+          "line": 89
         },
         {
           "url": "https://version.test/",
-          "line": 86
+          "line": 89
         },
         {
           "url": "https://version.test/js/home.js",
-          "line": 94
+          "line": 97
         }
       ]
     },
@@ -59873,8 +59873,8 @@
     },
     {
       "path": "tests/seo/catalog-http.test.mjs",
-      "bytes": 4083,
-      "sha256": "0279d46c51a24beab71d25d5600833b35191ad781e02f3956d5b70b65abfe445",
+      "bytes": 4803,
+      "sha256": "37b53476a4fe5385540ec7927b8cf82b048f2f9a24df43eb9ee5dd7b91a6b76e",
       "syntax": {
         "ok": true,
         "error": ""
@@ -62555,8 +62555,8 @@
     },
     {
       "path": "tests/ui-ux/instagram-tintin.spec.js",
-      "bytes": 22411,
-      "sha256": "75e2cbae6f04a03c98370d277ac41e343a02a43e4dda307e694a311bb2308a2f",
+      "bytes": 23573,
+      "sha256": "525a674fbf2d50bedfc8887d50a12f232aeae897451d237301b594f98ed58f24",
       "syntax": {
         "ok": true,
         "error": ""
@@ -62638,6 +62638,10 @@
         {
           "url": "https://www.instagram.com/reel/video1/embed/",
           "line": 231
+        },
+        {
+          "url": "https://www.instagram.com/reel/preload/",
+          "line": 257
         }
       ]
     },
@@ -63760,8 +63764,8 @@
     },
     {
       "path": "tests/ui-ux/version-notice.spec.js",
-      "bytes": 16468,
-      "sha256": "d7cd2d24236549b4f951c570b5bab5844fecf50774537e49f805d7a4510017c3",
+      "bytes": 18676,
+      "sha256": "8af5f6eb22be16fd9b1c7da9d92e94e407b5a1ce4f392b3cde79590202db0e43",
       "syntax": {
         "ok": true,
         "error": ""
@@ -63776,28 +63780,28 @@
       ],
       "endpoints": [
         {
-          "url": "https://scope.test/**",
-          "line": 17
+          "url": "https://scope.test/",
+          "line": 11
         },
         {
-          "url": "https://scope.test/",
-          "line": 27
+          "url": "https://scope.test/**",
+          "line": 18
         },
         {
           "url": "https://custom.test/**",
-          "line": 59
+          "line": 61
         },
         {
           "url": "https://custom.test/pages/guia",
-          "line": 67
+          "line": 69
         },
         {
           "url": "https://version.test/**",
-          "line": 129
+          "line": 147
         },
         {
           "url": "https://version.test/",
-          "line": 136
+          "line": 154
         }
       ]
     },
@@ -64783,8 +64787,8 @@
     {
       "path": "404.html",
       "extension": ".html",
-      "bytes": 17796,
-      "sha256": "bf7cfe935f63e8c23dad7a9be3f0e9b6a1d4e7b8deee65d768011c8411180010"
+      "bytes": 17808,
+      "sha256": "08d9311b012b4394c8632483a17a1754cef338130a8666dc218c9afc4b6f0d3f"
     },
     {
       "path": "DESIGN.md",
@@ -64825,14 +64829,14 @@
     {
       "path": "about.html",
       "extension": ".html",
-      "bytes": 31024,
-      "sha256": "4ddd9322f6fb31df7dfa3a3491086e0b7cd8d1b7f6a8d7395ba0960dc7f1cd07"
+      "bytes": 31032,
+      "sha256": "9dbe5a720e96000cbf6faf4b75683f941dc175c1fc3627297777a35acc201164"
     },
     {
       "path": "admin-images.html",
       "extension": ".html",
-      "bytes": 48316,
-      "sha256": "11cdcac3b3f5374b948c3e4a833971eb69d104ecb0ae77c0a6fa1abb3ce3fff5"
+      "bytes": 48328,
+      "sha256": "63106abd0ca8a012ba32a57fd2c25211bb59e54d33b5a3e00d7710d1d5548868"
     },
     {
       "path": "admin-manifest.json",
@@ -64843,8 +64847,8 @@
     {
       "path": "admin.html",
       "extension": ".html",
-      "bytes": 194896,
-      "sha256": "8cf15ae245cd9a952e9264ec00ade95ae34a83e0c07924fa30ef6db3a51f3874"
+      "bytes": 194908,
+      "sha256": "16e3379cae395d1d7605832e7dfe65d4038cf0c089ff627b51146517c7c11213"
     },
     {
       "path": "apple-touch-icon.png",
@@ -65569,14 +65573,20 @@
     {
       "path": "assets-tintin/novak-signature/README.md",
       "extension": ".md",
-      "bytes": 3106,
-      "sha256": "acf6051903d637b4aae5c264ef733b60099deddd9077a2544dafba2fce15c2ee"
+      "bytes": 3600,
+      "sha256": "749464930ac880b809bc9f988287291f22a7b1f87f3faaa3ef9e4d3bfdbc4294"
     },
     {
       "path": "assets-tintin/novak-signature/novak-credit.css",
       "extension": ".css",
       "bytes": 1472,
       "sha256": "ab80bce9edb6aa0f5056833c697ac3d9588979ae23ed706ed5db898dd78481a6"
+    },
+    {
+      "path": "assets-tintin/novak-signature/novak-mark-compact.svg",
+      "extension": ".svg",
+      "bytes": 81992,
+      "sha256": "5513a9f6c55074ba0ef19d6d0d0aa758a852560732b79405319bbbcdc4964e19"
     },
     {
       "path": "assets-tintin/novak-signature/novak-mark.svg",
@@ -65671,20 +65681,20 @@
     {
       "path": "cambios-devoluciones.html",
       "extension": ".html",
-      "bytes": 21689,
-      "sha256": "e2b85caff8f337661041727defbf2e06fe64d1ad4dcc3b45853a95efdabc03f7"
+      "bytes": 21701,
+      "sha256": "6e2fd1a894b35dfb9247ec8ec443c55c04cd10f5fbaa09e310c32579470faf08"
     },
     {
       "path": "catalogo.html",
       "extension": ".html",
-      "bytes": 77882,
-      "sha256": "27d64e8315b3422d896d9507d3606e7825955d437dc33bd2b0792eade250dcb9"
+      "bytes": 77894,
+      "sha256": "937d46a45809fbc2fda62cd56b61ae1bcf3b369f034736a39b96659ebbc91fe2"
     },
     {
       "path": "checkout.html",
       "extension": ".html",
-      "bytes": 138104,
-      "sha256": "ed890ff7492bccb1044491dc140289172440a5d302527f764eaf45f1c75b1a56"
+      "bytes": 138116,
+      "sha256": "b228f50ad60c0e5a1778f9e8562cb74b93882f586039e4c51c5db491b7f69a54"
     },
     {
       "path": "cierre-produccion-2026-09-17.md",
@@ -66013,8 +66023,8 @@
     {
       "path": "collections.html",
       "extension": ".html",
-      "bytes": 23557,
-      "sha256": "121becd2fd9c563276f8eaa7845d3414bc677e06c3373b38f1d83ef236f85e62"
+      "bytes": 23569,
+      "sha256": "6b636082013474aec6945ff4eb995636baa55e2a6b81b39970d17b53cc3b3d70"
     },
     {
       "path": "config/account-contract.json",
@@ -66043,8 +66053,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 8991,
-      "sha256": "0f4fb2f489d773f8210f750fa9ebb58654a4f19536775f6a788fd03f0f1f35b2"
+      "bytes": 6173,
+      "sha256": "7081031e806be8c77f3dc4d1ec9c6847ac3baeaea3b888b632013ae82c13efb2"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66056,7 +66066,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "1ead2da6efddf9341ea9f039a647874a1ee5b056fec24201659a7b6adfe19333"
+      "sha256": "e75eb87d5c60fefe98f8adccfce4e83473de13245df672336ab9a44752c2ffa4"
     },
     {
       "path": "config/public-site.json",
@@ -66073,8 +66083,8 @@
     {
       "path": "contact.html",
       "extension": ".html",
-      "bytes": 29057,
-      "sha256": "fd441b0ff36b2037c588173526d5c0df2fb860c5562a8dc515c710fb6a0b0bd7"
+      "bytes": 29069,
+      "sha256": "c2617ddab1b545c1b59655e49656a0e4055e41350490c5b84bdc56fa344d71f7"
     },
     {
       "path": "css/admin/admin-color-tokens.css",
@@ -68407,8 +68417,8 @@
     {
       "path": "envios.html",
       "extension": ".html",
-      "bytes": 25370,
-      "sha256": "81740864e715cfce1e50c0c9f85cb59d66125e801c1da229d2a49300dc61effc"
+      "bytes": 25382,
+      "sha256": "7e12901539438a29ae0ad2819249d7e7f9621e8019b5c21fec719f2dcbd45182"
     },
     {
       "path": "estado-final-visual-frontend.md",
@@ -68851,8 +68861,8 @@
     {
       "path": "functions/catalogo.js",
       "extension": ".js",
-      "bytes": 1956,
-      "sha256": "5f79724ea3cf7f9d11497cd71d2c989c28beefcc7069564af6bdccebd9ea0fe1"
+      "bytes": 2169,
+      "sha256": "8e3df5663f271794f4d80edf712cae04e459ca5d2fe2f28f45e5ac9965fc674a"
     },
     {
       "path": "functions/collections/[handle].js",
@@ -68917,8 +68927,8 @@
     {
       "path": "functions/pages/[slug].js",
       "extension": ".js",
-      "bytes": 6114,
-      "sha256": "460ac754aa9fe0e4c17dd1db6b3b5cc30766627d83d44f6293cc3ddeb6d2491c"
+      "bytes": 6107,
+      "sha256": "47d9fcb234599dce0c2cef12c4690950987c3aab234818f6393200fc13db0bbe"
     },
     {
       "path": "functions/policies/[slug].js",
@@ -68959,8 +68969,8 @@
     {
       "path": "index.html",
       "extension": ".html",
-      "bytes": 48307,
-      "sha256": "04ccb5abe1bf27c5a13845f507db55896fccb8e7bb96d3d0dd18a83d9c4a3dca"
+      "bytes": 48315,
+      "sha256": "d55359458d9454cff90a15dc03f4dde076a8e272570060309d70adc1d953b9e5"
     },
     {
       "path": "js/admin/admin-app.js",
@@ -69595,8 +69605,8 @@
     {
       "path": "js/cargador-pagina.js",
       "extension": ".js",
-      "bytes": 51873,
-      "sha256": "eafcfcb3f9b61e4ed94cf7734c06092b52cda85d93f0ec519eb01f605f8236c8"
+      "bytes": 51862,
+      "sha256": "17c3164185229e3b043bab032e0f4931b2ca786c09fb9de63bb23e8f1e8d74a1"
     },
     {
       "path": "js/components/cart/politica-persistencia-carrito.js",
@@ -70075,8 +70085,8 @@
     {
       "path": "js/components/social/instagram-tintin.js",
       "extension": ".js",
-      "bytes": 8809,
-      "sha256": "19787cf29a88ce357bd5dc0cb2ea017e32c7e5b068e464423b1bb67512b7beba"
+      "bytes": 8923,
+      "sha256": "c10aa47de47e5f196d78a9bcade4274a3c33a245183fd4d3913bf380d5527d7f"
     },
     {
       "path": "js/components/welcome/configuracion-bienvenida.js",
@@ -70909,8 +70919,8 @@
     {
       "path": "js/quality/cambios-tienda.js",
       "extension": ".js",
-      "bytes": 2325,
-      "sha256": "3fcf665f0c7e883c78459773760b5350cff2b85baabc293b2703c40cd5bf4cdc"
+      "bytes": 2318,
+      "sha256": "605201c9e8cfeeeb67d7e4ecc4fec571c56509ee9b112ac917afcb11a467e51e"
     },
     {
       "path": "js/quality/correccion-auditoria-pagina.js",
@@ -70981,8 +70991,8 @@
     {
       "path": "js/quality/vigilancia-version.js",
       "extension": ".js",
-      "bytes": 15927,
-      "sha256": "9478ceb80bbdfcd6ba48b347efc39db9d2c5e173b4e8058a84b3a85b8adb8d03"
+      "bytes": 17682,
+      "sha256": "120ed7d7f1c9727ce8164382d95fcca6697a6c46f33349a08957a242db5fc03f"
     },
     {
       "path": "js/theme/alternancia-secciones.js",
@@ -71053,8 +71063,8 @@
     {
       "path": "login.html",
       "extension": ".html",
-      "bytes": 80171,
-      "sha256": "36388ebf90423dc38c15c7b5131f2e65183bf8cdc0afd08ac78e98e4dbc8a599"
+      "bytes": 80183,
+      "sha256": "4ee87c9475f54a2d3bf1e09376f801259a671a488476921f4558270e39c979da"
     },
     {
       "path": "maintenance/00-cronograma-general.txt",
@@ -71239,8 +71249,8 @@
     {
       "path": "nosotros.html",
       "extension": ".html",
-      "bytes": 1958,
-      "sha256": "c6ccb6698feb301f059454d08ea83e03c2c7408e83211bb6b5f0909372c11510"
+      "bytes": 1954,
+      "sha256": "30a38fb8fed4a87e9d098cece549984974208457f029ecb84d1fec21de3b516a"
     },
     {
       "path": "package-lock.json",
@@ -71257,8 +71267,8 @@
     {
       "path": "perfil.html",
       "extension": ".html",
-      "bytes": 63481,
-      "sha256": "0344e17dbe0600d08f47cab064ca12596a15b7986d7174896961dabf4116b590"
+      "bytes": 63493,
+      "sha256": "09b086fe0738019add26a36fd7c80dd0d08784ddc223a2efd7251b67124b18fa"
     },
     {
       "path": "playwright.config.js",
@@ -71281,14 +71291,14 @@
     {
       "path": "preguntas-frecuentes.html",
       "extension": ".html",
-      "bytes": 25572,
-      "sha256": "b2dea30a1b9913ec65acc167fa3285ee140b3f470efffa470dcad79e259e87d4"
+      "bytes": 25584,
+      "sha256": "7724e701e2b8ecb1e9101e3dae30889bc87b72beb869cba22a7c42ad14baf366"
     },
     {
       "path": "privacidad.html",
       "extension": ".html",
-      "bytes": 27707,
-      "sha256": "8c0393d9c6e89087935a8996fd6e0a3f360fb7a0fb3d0d454ccaab681c3fd06a"
+      "bytes": 27719,
+      "sha256": "fac64cc58aa4ccd7dd546a0ad0de2415900d45c4476131086ce73af8b1691a55"
     },
     {
       "path": "procedimiento-migracion-shopify-2026-09-18.md",
@@ -71299,8 +71309,8 @@
     {
       "path": "product.html",
       "extension": ".html",
-      "bytes": 29279,
-      "sha256": "37dd6bdd0c02a80b62441ca347e7f48196ae74e26026b7c744240aec8ae516de"
+      "bytes": 29291,
+      "sha256": "dc9e63b479afa12d25ecbd5ea8c5eb0cc4d9b11bc31e7e5fa0c50502df963722"
     },
     {
       "path": "robots.txt",
@@ -72133,8 +72143,8 @@
     {
       "path": "scripts/cache-version-baseline.json",
       "extension": ".json",
-      "bytes": 84205,
-      "sha256": "6d0e253e338efad315a2a3b67107a166ab913ecbcd3d972e638577937fdf63da"
+      "bytes": 84186,
+      "sha256": "d79a1c0df3e13922ac844d19e358827833d231da0f5ff8d5b1d7059ffe296fbb"
     },
     {
       "path": "scripts/ci-commands.js",
@@ -72307,8 +72317,8 @@
     {
       "path": "scripts/lib/firma-novak.js",
       "extension": ".js",
-      "bytes": 2531,
-      "sha256": "5fe0407e80b267527b9fa26d1956e5f02dcfe0f3f2263a0012458e66b37ad887"
+      "bytes": 2547,
+      "sha256": "f942357134bbcbeb1c64d283223b398b1e5ede35332abd43a1cae07704a07616"
     },
     {
       "path": "scripts/lib/html-layout-fixture.js",
@@ -72535,8 +72545,8 @@
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
       "extension": ".js",
-      "bytes": 31091,
-      "sha256": "7b2b26f58b40a9ef943f07de3abd7e8b13aadb7b71629bd93eb9e6345a93edc1"
+      "bytes": 31087,
+      "sha256": "d4315209e9b2680ac802fb232acee64bc13269570144dacaa2b4d720a5e2421c"
     },
     {
       "path": "scripts/sincronizar-monaco-local.mjs",
@@ -72619,8 +72629,8 @@
     {
       "path": "terminos.html",
       "extension": ".html",
-      "bytes": 25040,
-      "sha256": "9de76ebe3f459ba9f0bf073455942fe88ee5582d837857c992dec2d0a1c90947"
+      "bytes": 25052,
+      "sha256": "a6144798a9536acc6f3f68905533330b0b3a3306a7346dea9a278008524e6c18"
     },
     {
       "path": "tests/accounts/account-contract.test.mjs",
@@ -74083,8 +74093,8 @@
     {
       "path": "tests/navigation/footer-image-density.spec.js",
       "extension": ".js",
-      "bytes": 4504,
-      "sha256": "4cc45efe197aaeb194ad8cdf45eb84877c733380dd7e072ef0a164ba3c6ef882"
+      "bytes": 6171,
+      "sha256": "488a8642bc8cebd2ece1e13378d9b3e3b3037eec16f05e0e23dc81179145d87a"
     },
     {
       "path": "tests/navigation/footer-runtime.spec.js",
@@ -74155,8 +74165,8 @@
     {
       "path": "tests/navigation/novak-credit.spec.js",
       "extension": ".js",
-      "bytes": 13147,
-      "sha256": "e7b98db7ad442c1ea42c2594b5773658d473e9d87c96e54f8f1154e6340d4248"
+      "bytes": 13167,
+      "sha256": "d8892218a9ce92e965855f4273848c2fbdaea91fac4c5e459d4f0e0925f8ee17"
     },
     {
       "path": "tests/navigation/page-entry-scroll.test.mjs",
@@ -74197,8 +74207,8 @@
     {
       "path": "tests/operations/cambios-tienda.spec.js",
       "extension": ".js",
-      "bytes": 6852,
-      "sha256": "4c4519183ef7164d0edcdee123a2f4439f409ae4b24fe47d7ef07fd46942aaaa"
+      "bytes": 8903,
+      "sha256": "19fdfc5e337705442e8ae381490c551e8d57703e31f424c68056146179fa3b46"
     },
     {
       "path": "tests/operations/central-loader-ui.spec.js",
@@ -74341,8 +74351,8 @@
     {
       "path": "tests/operations/vigilancia-version.test.mjs",
       "extension": ".mjs",
-      "bytes": 7273,
-      "sha256": "6cf92733dd779e2ef9d1dfe7abd15326fc1d36dbc9dfc26c568d81fd1255ff62"
+      "bytes": 7587,
+      "sha256": "ef4580a207a7614794e25586dab8cb2a9997f1dd4ee27c957d2b7fa0ba429462"
     },
     {
       "path": "tests/orders/admin-order-source.test.mjs",
@@ -74959,8 +74969,8 @@
     {
       "path": "tests/seo/catalog-http.test.mjs",
       "extension": ".mjs",
-      "bytes": 4083,
-      "sha256": "0279d46c51a24beab71d25d5600833b35191ad781e02f3956d5b70b65abfe445"
+      "bytes": 4803,
+      "sha256": "37b53476a4fe5385540ec7927b8cf82b048f2f9a24df43eb9ee5dd7b91a6b76e"
     },
     {
       "path": "tests/seo/catalog-initial.spec.js",
@@ -75493,8 +75503,8 @@
     {
       "path": "tests/ui-ux/instagram-tintin.spec.js",
       "extension": ".js",
-      "bytes": 22411,
-      "sha256": "75e2cbae6f04a03c98370d277ac41e343a02a43e4dda307e694a311bb2308a2f"
+      "bytes": 23573,
+      "sha256": "525a674fbf2d50bedfc8887d50a12f232aeae897451d237301b594f98ed58f24"
     },
     {
       "path": "tests/ui-ux/inventory-regressions.test.mjs",
@@ -75757,8 +75767,8 @@
     {
       "path": "tests/ui-ux/version-notice.spec.js",
       "extension": ".js",
-      "bytes": 16468,
-      "sha256": "d7cd2d24236549b4f951c570b5bab5844fecf50774537e49f805d7a4510017c3"
+      "bytes": 18676,
+      "sha256": "8af5f6eb22be16fd9b1c7da9d92e94e407b5a1ce4f392b3cde79590202db0e43"
     },
     {
       "path": "tests/ui-ux/whatsapp-consent-overlap.spec.js",
@@ -77357,7 +77367,7 @@
     },
     {
       "file": "js/quality/vigilancia-version.js",
-      "line": 39,
+      "line": 41,
       "raw": "index.html",
       "target": "index.html",
       "exists": true
@@ -77691,7 +77701,7 @@
     },
     {
       "file": "js/quality/vigilancia-version.js",
-      "line": 48,
+      "line": 50,
       "target": "/site-version.json",
       "method": "GET"
     },

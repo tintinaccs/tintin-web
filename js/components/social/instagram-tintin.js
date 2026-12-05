@@ -76,7 +76,7 @@ document.addEventListener('click',event=>{
 if(feed) {
   const feedSurface=feed.closest('section') || feed;
   const refreshInterval=60000;
-  let nearViewport=false, pageActive=true, loading=false, lastAttempt=0, timer=0, activeRequest=null, renderedFeed='';
+  let nearViewport=false, pageActive=true, loading=false, preloading=false, lastAttempt=0, timer=0, activeRequest=null, renderedFeed='';
   const canRefresh=()=>nearViewport && pageActive && !document.hidden;
   const surfaceIsNear=()=>{const rect=feedSurface.getBoundingClientRect();return rect.top<innerHeight+200 && rect.bottom>-200;};
   // Empty state (message + "Ir a Instagram") only when there is nothing to show; cards already on screen are kept on a failed refresh.
@@ -91,23 +91,23 @@ if(feed) {
     if(!canRefresh() || loading) return;
     timer=window.setTimeout(()=>{timer=0;void refresh();},Math.max(0,refreshInterval-(Date.now()-lastAttempt)));
   }
-  // preload=true: carga única en segundo plano al terminar la página, aunque la
+  // preload=true: carga única en segundo plano tras analizar la página, aunque la
   // sección esté lejos, para que las tarjetas ya estén listas al llegar. Las
   // actualizaciones periódicas siguen ocurriendo sólo con la sección a la vista.
   async function refresh(preload=false) {
-    if(loading || (!preload && !canRefresh())) return;
+    if(loading || !pageActive || document.hidden || (!preload && !canRefresh())) return;
     // An observer delivery can lag a scroll or a restored page by a frame.
     if(!preload && !surfaceIsNear()) {nearViewport=false;pause();return;}
     if(dialog?.open) {lastAttempt=Date.now();schedule();return;}
-    loading=true;
+    loading=true;preloading=preload;
     lastAttempt=Date.now();
     const controller=new AbortController();
-    // La precarga no se corta al estar fuera de pantalla: es justamente su caso.
-    if(!preload) activeRequest=controller;
+    // La visita en segundo plano se cancela si la pestaña se oculta o cierra.
+    activeRequest=controller;
     let timedOut=false;
     const timeout=window.setTimeout(()=>{timedOut=true;controller.abort();},10000);
     try {
-      const response=await fetch('/api/instagram-feed',{cache:'no-cache',signal:controller.signal});
+      const response=await fetch('/api/instagram-feed',{cache:'default',priority:'low',signal:controller.signal});
       if(!response.ok) return markEmpty();
       const data=await response.json();
       if(controller.signal.aborted || (!preload && !canRefresh())) {if(!timedOut)lastAttempt=0;return;}
@@ -119,13 +119,16 @@ if(feed) {
       // Avoid replacing a focused card during background refresh.
       if(!feed.contains(document.activeElement)) {feed.replaceChildren(...cards);feed.dataset.state='ready';renderedFeed=fingerprint;}
     } catch {if(timedOut || !controller.signal.aborted)markEmpty();} finally {
-      window.clearTimeout(timeout);loading=false;if(!preload)activeRequest=null;
+      window.clearTimeout(timeout);loading=false;preloading=false;activeRequest=null;
       // Si la precarga no dejó tarjetas, al llegar a la sección se reintenta sin esperar.
       if(preload && !renderedFeed)lastAttempt=0;
       schedule();
     }
   }
-  function reconcile() {if(canRefresh())schedule();else pause();}
+  function reconcile() {
+    if(canRefresh())schedule();
+    else if(!pageActive || document.hidden || !preloading)pause();
+  }
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{nearViewport=entries.some(entry=>entry.isIntersecting);reconcile();},{rootMargin:'200px'});observer.observe(feedSurface);}else {
     let frame=0;
     const check=()=>{frame=0;nearViewport=surfaceIsNear();reconcile();};
@@ -140,5 +143,6 @@ if(feed) {
   reconcile();
   const preload=()=>{if(!renderedFeed && !loading && !lastAttempt)void refresh(true);};
   const preloadWhenIdle=()=>{if('requestIdleCallback' in window)requestIdleCallback(preload,{timeout:1500});else window.setTimeout(preload,300);};
-  if(document.readyState==='complete')preloadWhenIdle();else window.addEventListener('load',preloadWhenIdle,{once:true});
+  // No esperamos recursos ajenos al feed (fuentes, imágenes u otros SDK).
+  preloadWhenIdle();
 }

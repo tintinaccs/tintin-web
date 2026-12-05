@@ -8,19 +8,20 @@ const { createHash } = require('node:crypto');
 async function scopedMount(page, pathname = '/', {unlisted=false,status=200} = {}) {
   const { visualSource } = await import('../../js/quality/revision-visual.mjs');
   const hash = value => createHash('sha256').update(visualSource(value)).digest('hex');
-  const file = pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`;
+  const routePath = new URL(pathname, 'https://scope.test').pathname.replace(/\/+$/, '');
+  const file = routePath ? `${routePath.slice(1).replace(/\.html$/, '')}.html` : 'index.html';
   let release = 1, loaderTag = 1, productTag = 1, productVisual = 'anterior', loaderVisual = '';
   const loader = () => `window.fixtureLoader=true;const version='tintin-202610${loaderTag === 1 ? '20-old' : '21-new'}-1';${loaderVisual}`;
   const product = () => `document.body.dataset.productDesign=${JSON.stringify(productVisual)};`;
   const originalLoader = loader();
-  let productMarker = 'a'.repeat(64), pageMarker = 'a'.repeat(64);
+  let productMarker = 'a'.repeat(64), pageMarker = 'a'.repeat(64), homeMarker = 'a'.repeat(64);
   await page.route('https://scope.test/**', async route => {
     const url = new URL(route.request().url());
     if (url.pathname.endsWith('/revision-visual.mjs')) return route.fulfill({contentType:'text/javascript',body:revisionSource});
     if (url.pathname === '/watch.js') return route.fulfill({contentType:'text/javascript',body:source});
     if (url.pathname === '/loader.js') return route.fulfill({contentType:'text/javascript',headers:{'cache-control':'public, max-age=31536000, immutable'},body:url.searchParams.get('v') === '1' ? originalLoader : loader()});
     if (url.pathname === '/product.js') return route.fulfill({contentType:'text/javascript',body:product()});
-    if (url.pathname === '/site-version.json') return route.fulfill({json:{schemaVersion:2,revision:String(release).padStart(64,'0'),pages:{...(unlisted?{}:{[file]:pageMarker}),'product.html':productMarker},clientResources:{'loader.js':{version:String(loaderTag),revision:hash(loader())},'product.js':{version:String(productTag),revision:hash(product())}}}});
+    if (url.pathname === '/site-version.json') return route.fulfill({json:{schemaVersion:2,revision:String(release).padStart(64,'0'),pages:{'index.html':homeMarker,...(unlisted?{}:{[file]:pageMarker}),'product.html':productMarker},clientResources:{'loader.js':{version:String(loaderTag),revision:hash(loader())},'product.js':{version:String(productTag),revision:hash(product())}}}});
     const isProduct = url.pathname === '/product';
     return route.fulfill({status,contentType:'text/html',body:`<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="tintin-page-revision" content="${isProduct ? productMarker : pageMarker}"><input aria-label="Borrador"><a href="/product">Abrir producto</a><script src="/loader.js?v=${loaderTag}"></script>${isProduct ? `<script src="/product.js?v=${productTag}"></script>` : ''}<script type="module" src="/watch.js?v=1"></script>`});
   });
@@ -29,6 +30,7 @@ async function scopedMount(page, pathname = '/', {unlisted=false,status=200} = {
   expect(await page.evaluate(() => window.TintinVersionWatch.checkNow())).toBe('current');
   return action => {
     release++;
+    if (action === 'home') { if (file === 'index.html') pageMarker = 'b'.repeat(64); else homeMarker = 'b'.repeat(64); }
     if (action === 'product') { productTag++; productVisual = 'nuevo'; productMarker = 'b'.repeat(64); }
     if (action === 'propagate') loaderTag++;
     if (action === 'shared') { loaderTag++; loaderVisual = 'document.body.dataset.sharedDesign="nuevo";'; }
@@ -80,7 +82,7 @@ test('el renderer personalizado avisa por diseño visible y carga lo último al 
   await expect(page.locator('#tt-version-notice')).toHaveCount(0);
 });
 
-for (const pathname of ['/', '/catalogo', '/collections', '/perfil', '/admin', '/admin-images', '/checkout', '/login']) {
+for (const pathname of ['/', '/catalogo?cat=relojes', '/collections', '/perfil?tab=pedidos', '/admin', '/admin-images', '/checkout', '/login', '/contact', '/about']) {
   test(`regla global por pantalla y datos sin aviso · ${pathname}`, async ({page}) => {
     const publish = await scopedMount(page, pathname);
     await page.getByRole('textbox').fill('Conservar borrador');
@@ -102,6 +104,22 @@ for (const pathname of ['/', '/catalogo', '/collections', '/perfil', '/admin', '
     expect(await page.evaluate(() => localStorage.getItem('cart'))).toBe('conservar');
   });
 }
+
+test('un cambio de Inicio avisa en Inicio, no en Contacto ni en una ficha abierta', async ({browser}) => {
+  const context = await browser.newContext();
+  try {
+    const fixtures = await Promise.all(['/', '/contact', '/product?id=reloj'].map(async(pathname) => {
+      const page = await context.newPage();
+      return {page, publish:await scopedMount(page, pathname)};
+    }));
+    for(const {page, publish} of fixtures) {
+      publish('home');
+      const home = new URL(page.url()).pathname === '/';
+      expect(await page.evaluate(() => window.TintinVersionWatch.checkNow())).toBe(home ? 'outdated' : 'current');
+      await expect(page.locator('#tt-version-notice')).toHaveCount(home ? 1 : 0);
+    }
+  } finally {await context.close();}
+});
 
 test('al entrar después a la página modificada carga directamente el diseño vigente', async ({page}) => {
   const publish = await scopedMount(page);
@@ -248,4 +266,26 @@ test('el fallback tampoco insiste con referencias ya pospuestas', async ({ page 
   version = 'next';
   expect(await page.evaluate(() => window.TintinVersionWatch.checkNow())).toBe('outdated');
   await expect(notice).toBeVisible();
+});
+
+test('checkout no recarga una confirmación activa ni un borrador sin permiso', async ({page}) => {
+  const publish = await scopedMount(page, '/checkout#entrega');
+  publish('html');
+  await page.evaluate(() => { window.TintinCheckoutOrderInFlight = true; });
+  await page.getByRole('textbox').fill('Datos sin guardar');
+  expect(await page.evaluate(() => window.TintinVersionWatch.checkNow())).toBe('outdated');
+  const update = page.getByRole('button', { name:'Actualizar', exact:true });
+  const alerts = [];
+  const dismiss = async dialog => { alerts.push(dialog.type()); await dialog.dismiss(); };
+  page.on('dialog', dismiss);
+  await update.click();
+  expect(alerts).toEqual(['alert']);
+  await page.evaluate(() => { window.TintinCheckoutOrderInFlight = false; });
+  await update.click();
+  expect(alerts).toEqual(['alert','confirm']);
+  await expect(page.getByRole('textbox')).toHaveValue('Datos sin guardar');
+  page.off('dialog', dismiss);
+  page.once('dialog', dialog => dialog.accept());
+  await Promise.all([page.waitForEvent('load'), update.click()]);
+  await expect(page.getByRole('textbox')).toHaveValue('');
 });

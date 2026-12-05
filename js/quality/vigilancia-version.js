@@ -28,6 +28,8 @@ export function createSiteRevisionObserver(onChange) {
 const CHECK_INTERVAL_MS = 60 * 1000;
 const MIN_GAP_MS = 15 * 1000;
 const FETCH_TIMEOUT_MS = 8000;
+const DRAFT_FIELDS = 'input:not([type="hidden"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable]:not([contenteditable="false"])';
+const EDITING_SURFACES = 'form, [role="dialog"], [data-tt-draft]';
 const NOTICE_ID = 'tt-version-notice';
 const STYLE_ID = 'tt-version-notice-css';
 // Avisos que ya ocupan la esquina inferior derecha: conexión inestable de la
@@ -57,8 +59,7 @@ async function fetchSiteVersion() {
 export function versionedRefs(doc, baseHref) {
   const base = new URL(baseHref);
   const out = [];
-  for (const el of doc.querySelectorAll('script[src], link[href]')) {
-    if (el.closest('noscript, template')) continue;
+  for (const el of executableResources(doc)) {
     const raw = el.getAttribute(el.tagName === 'SCRIPT' ? 'src' : 'href') || '';
     let url;
     try { url = new URL(raw, base); } catch { continue; }
@@ -83,9 +84,17 @@ function collectKnown(into) {
   return into;
 }
 
+function executableResources(doc) {
+  return [...doc.querySelectorAll('script[src], link[rel="stylesheet"][href]')].filter(el => {
+    if (el.closest('noscript, template')) return false;
+    if (el.tagName === 'LINK') return el.getAttribute('rel')?.toLowerCase() === 'stylesheet' && !el.disabled && el.getAttribute('disabled') === null;
+    const type = (el.getAttribute('type') || '').trim().toLowerCase();
+    return !type || type === 'module' || /^(?:text|application)\/(?:java|ecma)script$/.test(type);
+  });
+}
+
 function loadedResources() {
-  const hrefs = [...document.querySelectorAll('script[src], link[rel="stylesheet"][href]')]
-    .filter(el => !el.closest('noscript, template'))
+  const hrefs = executableResources(document)
     .map(el => el.src || el.href);
   try {
     for (const entry of performance.getEntriesByType('resource')) {
@@ -163,7 +172,7 @@ function ensureStyle() {
   document.head.appendChild(style);
 }
 
-function showNotice(message = 'Hay una actualización para esta página.') {
+function showNotice(canReload, message = 'Hay una actualización para esta página.') {
   if (document.getElementById(NOTICE_ID)) return;
   ensureStyle();
   const box = document.createElement('div');
@@ -182,7 +191,7 @@ function showNotice(message = 'Hay una actualización para esta página.') {
   update.type = 'button';
   update.className = 'tt-vn-update';
   update.textContent = 'Actualizar';
-  update.addEventListener('click', () => location.reload());
+  update.addEventListener('click', () => { if (canReload()) location.reload(); });
   actions.append(later, update);
   box.append(text, actions);
   document.body.appendChild(box);
@@ -244,11 +253,28 @@ function boot() {
   if (window.TintinVersionWatchBooted) return;
   window.TintinVersionWatchBooted = true;
 
+  const isCheckout = /^\/checkout(?:\.html)?\/?$/i.test(location.pathname);
+  let draftTouched = false;
+  const markDraft = event => {
+    const field = event.target?.closest?.(DRAFT_FIELDS);
+    if (event.isTrusted && field && (isCheckout || field.closest(EDITING_SURFACES))) draftTouched = true;
+  };
+  document.addEventListener('input', markDraft, { capture: true, passive: true });
+  document.addEventListener('change', markDraft, { capture: true, passive: true });
+  const canReload = () => {
+    if (isCheckout && (window.TintinCheckoutOrderInFlight || document.querySelector('#ck-confirm-btn[aria-busy="true"]'))) {
+      window.alert('Esperá a que termine la confirmación del pedido antes de actualizar.');
+      return false;
+    }
+    return !draftTouched || window.confirm('¿Actualizar ahora? Podés perder los cambios que todavía no guardaste.');
+  };
   const initialKnown = collectKnown(new Set());
   let lastCheck = Date.now();
   let running = false;
   const notifiedRefs = new Set();
-  let revision = document.querySelector('meta[name="tintin-page-revision"]')?.content || '';
+  const documentRevision = document.querySelector('meta[name="tintin-page-revision"]')?.content;
+  const hasPageMarker = /^[a-f0-9]{64}$/.test(documentRevision || '');
+  let revision = hasPageMarker ? documentRevision : '';
   let initialResources = {};
   const hashes = new Map(), notifiedResources = new Set();
   const digest = href => {
@@ -284,7 +310,7 @@ function boot() {
       changes.forEach(key => notifiedResources.add(key));
       if ((revision && nextRevision && revision !== nextRevision) || freshResources.length) {
         revision = nextRevision || revision;
-        showNotice();
+        showNotice(canReload);
         return 'outdated';
       }
       if (nextRevision) {
@@ -299,9 +325,11 @@ function boot() {
       if (revision && /^[a-f0-9]{64}$/.test(freshMarker || '')) {
         if (revision === freshMarker) return 'current';
         revision = freshMarker;
-        showNotice();
+        showNotice(canReload);
         return 'outdated';
       }
+      // Un HTML alternativo sin marcador no confirma un cambio de esta ruta.
+      if (hasPageMarker) return 'inconclusive';
       const fresh = versionedRefs(freshDocument, location.href);
       // Una respuesta sin referencias versionadas (página de error, mantenimiento,
       // respuesta cortada) no prueba nada: no se avisa.
@@ -310,7 +338,7 @@ function boot() {
         .filter(ref => !notifiedRefs.has(ref.href));
       if (!missing.length) return 'current';
       missing.forEach(ref => notifiedRefs.add(ref.href));
-      showNotice();
+      showNotice(canReload);
       return 'outdated';
     } finally {
       running = false;

@@ -11,9 +11,9 @@ const documents = ['index', 'about', 'catalogo', 'collections', 'product', 'chec
 const viewports = [[320, 568], [375, 667], [390, 844], [568, 320], [768, 1024], [1024, 768], [1366, 768], [768, 1366], [1920, 1080], [1080, 1920]];
 const lazyFixture = ensureNovakStyles(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><main style="height:1400px">Contenido de prueba</main><footer>${renderNovakCredit()}</footer></body></html>`);
 
-test('descarga el original sólo al acercarse al pie y reserva su espacio', async ({ page }) => {
+test('descarga la firma liviana solo al acercarse al pie y reserva su espacio', async ({ page }) => {
   let downloads = 0;
-  page.on('request', request => { if (new URL(request.url()).pathname.endsWith('/novak-mark.svg')) downloads++; });
+  page.on('request', request => { if (new URL(request.url()).pathname.endsWith('/novak-mark-compact.svg')) downloads++; });
   await page.route('**/__novak-lazy', route => route.fulfill({ contentType: 'text/html', body: lazyFixture }));
   await page.goto('/__novak-lazy');
   await page.waitForLoadState('networkidle');
@@ -35,7 +35,7 @@ test('conserva el símbolo original sin JavaScript', async ({ browser, baseURL }
     const img = page.locator('.novak-credit img:visible');
     await expect(img).toHaveCount(1);
     await page.locator('.novak-credit').scrollIntoViewIfNeeded();
-    await expect(img).toHaveAttribute('src', /novak-mark\.svg$/);
+    await expect(img).toHaveAttribute('src', /novak-mark-compact\.svg$/);
     await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
   } finally { await context.close(); }
 });

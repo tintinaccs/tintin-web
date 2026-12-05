@@ -64,11 +64,21 @@ for (const device of [
       test(`aviso de publicación al ${trigger}`, async ({ page }) => {
         let published = false;
         let checks = 0;
+        await page.route('**/site-version.json', route => route.fulfill({ status: 404, body: '' }));
+        await page.route('**/js/release-fixture.js?*', route => {
+          const version = new URL(route.request().url()).searchParams.get('v');
+          return route.fulfill({
+            contentType: 'text/javascript',
+            body: `window.fixtureReleaseVersion = ${JSON.stringify(version)};`,
+          });
+        });
         await page.route('**/__site-changes', route => {
           if (published) checks += 1;
-          return route.fulfill({ contentType: 'text/html', body: `<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="alternate" href="/js/release.js?v=${published ? 'new' : 'old'}"><input aria-label="Borrador"><div id="tt-tabbar" style="position:fixed;bottom:0;height:72px;width:100%">Navegación</div>` });
+          return route.fulfill({ contentType: 'text/html; charset=utf-8', body: `<meta name="viewport" content="width=device-width,initial-scale=1"><script defer src="/js/release-fixture.js?v=${published ? 'new' : 'old'}"></script><input aria-label="Borrador"><div id="tt-tabbar" style="position:fixed;bottom:0;height:72px;width:100%">Navegación</div>` });
         });
         await page.goto('/__site-changes');
+        // La versión actual fue ejecutada, no es una precarga o enlace informativo.
+        expect(await page.evaluate(() => window.fixtureReleaseVersion)).toBe('old');
         await page.getByRole('textbox').fill('Mi borrador');
         await page.clock.install();
         await page.addScriptTag({ type: 'module', url: '/js/quality/vigilancia-version.js' });
@@ -95,3 +105,29 @@ for (const device of [
     }
   });
 }
+
+test('un enlace alternate nuevo por sí solo no pide recarga', async ({ page }) => {
+  let published = false;
+  let checks = 0;
+  await page.route('**/site-version.json', route => route.fulfill({ status: 404, body: '' }));
+  await page.route('**/js/stable-fixture.js?v=stable', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: 'window.stableFixtureLoaded = true;',
+  }));
+  await page.route('**/__alternate-change', route => {
+    if (published) checks += 1;
+    return route.fulfill({ contentType: 'text/html', body:
+      `<script defer src="/js/stable-fixture.js?v=stable"></script><link rel="alternate" href="/js/alternate-fixture.js?v=${published ? 'new' : 'old'}"><input aria-label="Borrador">` });
+  });
+  await page.goto('/__alternate-change');
+  expect(await page.evaluate(() => window.stableFixtureLoaded)).toBe(true);
+  await page.getByRole('textbox').fill('Mi borrador');
+  await page.addScriptTag({ type: 'module', url: '/js/quality/vigilancia-version.js' });
+  await page.waitForFunction(() => !!window.TintinVersionWatch);
+  published = true;
+  // Se sirvió el HTML modificado y el watcher concluyó que la página sigue al día.
+  expect(await page.evaluate(() => window.TintinVersionWatch.checkNow())).toBe('current');
+  expect(checks).toBe(1);
+  await expect(page.locator('#tt-version-notice')).toHaveCount(0);
+  await expect(page.getByRole('textbox')).toHaveValue('Mi borrador');
+});

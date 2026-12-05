@@ -247,3 +247,18 @@ test('Instagram no reemplaza la tarjeta enfocada durante el refresco en segundo 
  await page.clock.fastForward(61000);await expect.poll(()=>requests).toBe(3);
  await expect(cards.first()).toHaveAccessibleName(/Una descripción larguísima/);
 });
+
+test('el feed de Inicio no espera una imagen ajena y sigue en segundo plano',async({page})=>{
+ await page.clock.install();
+ let releaseImage;
+ const pending=new Promise(resolve=>{releaseImage=resolve;});
+ await page.route('**/__instagram-no-window-load',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><img src="/unrelated-slow.png" alt=""><div style="height:3000px"></div><section><div data-instagram-feed></div></section><script type="module" src="/js/components/social/instagram-tintin.js"></script>'}));
+ await page.route('**/unrelated-slow.png',async route=>{await pending;await route.fulfill({status:204});});
+ await page.route('**/api/instagram-feed',route=>route.fulfill({json:{available:true,posts:[{type:'video',url:'https://www.instagram.com/reel/preload/',caption:'Listo antes de la imagen'}]}}));
+ try {
+  await page.goto('/__instagram-no-window-load',{waitUntil:'domcontentloaded'});
+  await page.clock.runFor(2000);
+  await expect(page.locator('[data-instagram-feed] button')).toHaveText('Listo antes de la imagen');
+  expect(await page.evaluate(()=>document.readyState)).not.toBe('complete');
+ } finally {releaseImage();}
+});

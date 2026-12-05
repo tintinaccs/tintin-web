@@ -31,7 +31,23 @@ test('handlers reales: HTML, HEAD, 404/503, noindex y sitemaps sin URLs privadas
  };
  const context=(path,method='GET')=>({request:new Request('https://tintinaccs.com'+path,{method}),env});
  try {
-  const response=await catalogRequest(context('/catalogo?cat=relojes'));
+  // La respuesta de la plantilla puede tardar sin impedir que arranquen
+  // los datos. Si las lecturas se serializan, nunca se libera este fixture.
+  const readAsset=env.ASSETS.fetch;
+  let releaseAsset;
+  const assetBarrier=new Promise(resolve=>{releaseAsset=resolve;});
+  env.ASSETS.fetch=async()=>{await assetBarrier;return readAsset();};
+  const realFetch=globalThis.fetch;
+  globalThis.fetch=async input=>{
+   if(String(input).includes('/documents/products?'))releaseAsset();
+   return realFetch(input);
+  };
+  const response=await Promise.race([
+   catalogRequest(context('/catalogo?cat=relojes')),
+   sleep(1000,undefined,{ref:false}).then(()=>{throw Error('Los datos no arrancaron mientras esperaba la plantilla');})
+  ]);
+  env.ASSETS.fetch=readAsset;
+  globalThis.fetch=realFetch;
   assert.equal(response.status,200);assert.equal(response.headers.get('x-tintin-catalog-html'),'server');
   assert.match(await response.text(),/Relojes para mujer en Paraguay/);
   const head=await catalogRequest(context('/catalogo?cat=relojes','HEAD'));assert.equal(head.status,200);assert.equal(await head.text(),'');

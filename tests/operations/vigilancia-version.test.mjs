@@ -30,10 +30,13 @@ test('el marcador selecciona únicamente la página abierta y conserva fallback 
 test('solo cuenta referencias same-origin con ?v= que se ejecutan', () => {
   const refs = versionedRefs(doc([
     el('SCRIPT', { src: 'js/recurso.js?v=tag-1' }),
-    el('LINK', { href: '/css/base.css?v=tag-2' }),
+    el('LINK', { rel: 'stylesheet', href: '/css/base.css?v=tag-2' }),
     el('SCRIPT', { src: 'js/sin-version.js' }),
+    el('LINK', { rel: 'modulepreload', href: '/js/optional.js?v=tag-2' }),
+    el('LINK', { rel: 'stylesheet', disabled: '', href: '/css/disabled.css?v=tag-2' }),
+    el('SCRIPT', { type: 'application/ld+json', src: '/js/not-script.js?v=tag-2' }),
     el('SCRIPT', { src: 'https://www.gstatic.com/firebasejs/app.js?v=9' }),
-    el('LINK', { href: 'css/noscript.css?v=tag-2' }, { inside: 'noscript' }),
+    el('LINK', { rel: 'stylesheet', href: 'css/noscript.css?v=tag-2' }, { inside: 'noscript' }),
     el('SCRIPT', { src: 'js/plantilla.js?v=tag-2' }, { inside: 'template' }),
   ]), 'https://tintinaccesorios.pages.dev/catalogo');
 
@@ -62,7 +65,7 @@ test('el aviso nunca borra datos del navegador ni recarga por su cuenta', () => 
   assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB|caches\.|document\.cookie|serviceWorker/);
   // Única recarga: el botón "Actualizar" que pulsa el usuario.
   assert.equal(source.match(/location\.reload\(/g)?.length, 1);
-  assert.match(source, /update\.addEventListener\('click', \(\) => location\.reload\(\)\)/);
+  assert.match(source, /update\.addEventListener\('click', \(\) => \{ if \(canReload\(\)\) location\.reload\(\); \}\)/);
   assert.match(source, /cache: 'no-store'/);
 });
 
