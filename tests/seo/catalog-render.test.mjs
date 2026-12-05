@@ -55,12 +55,16 @@ test('el estado inicial refleja totales públicos confirmados, no la longitud de
 
 test('un fallo tardío de actualización mantiene tarjetas y conteo SSR durante el reintento', async () => {
  const status = {textContent:'55 productos'};
- const grid = {dataset:{catalogSnapshot:'true'}, before(node){ nodes.set(node.id,node); }, setAttribute(){}, replaceChildren(){ cleared = true; }};
+ const grid = {dataset:{catalogSnapshot:'true'}, insertAdjacentHTML(position,html){
+   assert.equal(position,'beforebegin');
+   assert.match(html, /id="cat-snapshot-error"[^>]*data-state="error"/);
+   nodes.set('cat-snapshot-error',{innerHTML:html,querySelector:()=>({addEventListener:(_,callback)=>{retry=callback;}})});
+ }, setAttribute(){}, replaceChildren(){ cleared = true; }};
  let cleared = false, pending, retry;
  const button = {isConnected:true};
  const nodes = new Map([['cat-grid',grid],['cat-count',status]]);
  const context = vm.createContext({
-   document:{getElementById:id=>nodes.get(id),createElement:()=>({dataset:{},querySelector:()=>({addEventListener:(_,callback)=>{retry=callback;}})})},
+   document:{getElementById:id=>nodes.get(id)},
    window:{addEventListener(){},setTimeout:callback=>{ pending=callback; return 1; },TintinProductsStore:{loadAll:async()=>{}}},
    console,
  });

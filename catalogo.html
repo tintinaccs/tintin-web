@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="tt-parity-safe">
 <head>
-  <meta name="tintin-page-revision" content="9fea4756bad70ce17a8ec7ccd029d39afb74447bbb9fcd4bfa5fc916b122fd15">
+  <meta name="tintin-page-revision" content="fc845432f503c6ea90e7b66685eb72deee20617ce36e125434154f963eb94b32">
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>window.TT_PAGE_LOADER_WAIT = true;</script>
@@ -1081,14 +1081,12 @@ function _showCatalogLoadError() {
       grid.replaceChildren();
     }
     if (document.getElementById('cat-snapshot-error')) return;
-    const state = document.createElement('div');
-    state.id = 'cat-snapshot-error';
-    state.className = 'cat-empty tt-catalog-runtime-state';
-    state.dataset.state = 'error';
-    state.innerHTML = `
+    grid.insertAdjacentHTML('beforebegin', `
+      <div id="cat-snapshot-error" class="cat-empty tt-catalog-runtime-state" data-state="error">
         <p role="status" style="margin-bottom:14px;font-size:0.95rem">${hasSnapshot ? 'No pudimos actualizar el catálogo. Podés seguir viendo los resultados disponibles.' : 'No pudimos cargar el catálogo. Podés reintentar sin perder tus filtros.'}</p>
-        <button type="button" class="tt-btn" id="cat-retry">Reintentar</button>`;
-    grid.before(state);
+        <button type="button" class="tt-btn" id="cat-retry">Reintentar</button>
+      </div>`);
+    const state = document.getElementById('cat-snapshot-error');
     state.querySelector('button').addEventListener('click', async event => {
       const button = event.currentTarget;
       button.disabled = true;
