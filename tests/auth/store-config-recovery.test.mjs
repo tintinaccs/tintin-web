@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync(new URL('../../js/core/store-gate/nucleo-control-tienda.js',import.meta.url),'utf8');
-const reads=source.slice(source.indexOf('export async function getStoreAccessConfigFromRest()'),source.indexOf('export function isAccessAllowed')).replace(/^export /gm,'');
+const reads=source.slice(source.indexOf('export async function getStoreAccessConfigFromRest('),source.indexOf('export function isAccessAllowed')).replace(/^export /gm,'');
 function fixture({sdk=()=>new Promise(()=>{}),api=()=>new Promise(()=>{}),rest=async()=>null}={}) {
   const timers=new Map();let id=0;
   const window={setTimeout(fn,ms){timers.set(++id,{fn,ms});return id;},clearTimeout(key){timers.delete(key);}};

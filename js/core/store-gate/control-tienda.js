@@ -21,7 +21,7 @@ import {
   getStoreAccessConfig,
   getStoreAccessConfigFromRest,
   normalizeStoreAccessConfig
-} from './nucleo-control-tienda.js?v=tintin-20261030-home-history-5-p1112';
+} from './nucleo-control-tienda.js?v=tintin-20261205-store-connection-1';
 
 export {
   isAccessAllowed,
@@ -34,16 +34,16 @@ export {
 if (!window.TintinStoreGateRuntimeBooted) {
   window.TintinStoreGateRuntimeBooted = true;
   document.documentElement.classList.add('tt-store-gate-pending');
-  const appCheckAvailable = await appCheckReady;
 
   const storeGateRef = doc(db, 'settings', 'storeGate');
   const legacyGeneralRef = doc(db, 'settings', 'general');
-  let role = null;
+  let role = '__unresolved__';
   let email = '';
   let config = null;
   let lastPublishedState = '';
   let legacyUnsubscribe = null;
   let restConfigResolved = false;
+  let restFlight = null;
 
   function publishState(state) {
     if (state === lastPublishedState) return;
@@ -76,6 +76,40 @@ if (!window.TintinStoreGateRuntimeBooted) {
     renderStoreClosedOverlay(config);
     publishState('closed');
   }
+
+  function retryConnection({ fresh = true } = {}) {
+    if (restFlight) return restFlight;
+    const before = config;
+    restFlight = Promise.resolve()
+      .then(() => getStoreAccessConfigFromRest({ fresh }))
+      .catch(() => null)
+      .then(next => {
+        // Si llegó una lectura válida del SDK durante el pedido REST, es la más reciente.
+        if (config !== before && config?.__storeConfigStatus === 'ok') return config;
+        if (next?.__storeConfigStatus === 'ok') {
+          restConfigResolved = true;
+          stopLegacyFallback();
+          config = next;
+        } else if (config?.__storeConfigStatus !== 'ok') {
+          config = next || normalizeStoreAccessConfig({}, 'error');
+        }
+        evaluate();
+        return config;
+      })
+      .finally(() => { restFlight = null; });
+    return restFlight;
+  }
+
+  // La lectura pública no depende de cuánto tarde App Check.
+  window.setTimeout(() => {
+    if (config?.__storeConfigStatus !== 'ok') void retryConnection({ fresh: false });
+  }, 350);
+  window.addEventListener('online', () => {
+    if (config?.__storeConfigStatus !== 'ok') void retryConnection();
+  });
+  window.TintinStoreGate = { refresh, retryConnection, getState: () => ({ role, email, config }) };
+
+  const appCheckAvailable = await Promise.resolve(appCheckReady).catch(() => false);
 
   subscribeSession(async snapshot => {
     if (snapshot.status === AUTH_STATES.RESTORING || snapshot.status === AUTH_STATES.UNKNOWN) {
@@ -123,7 +157,13 @@ if (!window.TintinStoreGateRuntimeBooted) {
 
     legacyUnsubscribe = onSnapshot(
       legacyGeneralRef,
+      { includeMetadataChanges: true },
       snapshot => {
+        if (snapshot.metadata?.fromCache || restConfigResolved) return;
+        if (!snapshot.exists()) {
+          if (config?.__storeConfigStatus !== 'ok') void retryConnection({ fresh: false });
+          return;
+        }
         config = snapshot.exists()
           ? {
               ...normalizeStoreAccessConfig(snapshot.data(), 'ok'),
@@ -137,8 +177,7 @@ if (!window.TintinStoreGateRuntimeBooted) {
           '[store-gate] No se pudo leer ni storeGate ni la configuración anterior:',
           error
         );
-        config = normalizeStoreAccessConfig({}, 'error');
-        evaluate();
+        if (config?.__storeConfigStatus !== 'ok') void retryConnection({ fresh: false });
       }
     );
   }
@@ -146,7 +185,9 @@ if (!window.TintinStoreGateRuntimeBooted) {
   if (appCheckAvailable || window.TintinAppCheckStatus === 'checking') {
     onSnapshot(
       storeGateRef,
+      { includeMetadataChanges: true },
       snapshot => {
+        if (snapshot.metadata?.fromCache) return;
         if (!snapshot.exists()) {
           startLegacyFallback('documento todavía no creado');
           return;
@@ -162,25 +203,6 @@ if (!window.TintinStoreGateRuntimeBooted) {
       }
     );
 
-    // Respaldo en paralelo: evita el falso bloqueo cuando la tienda está
-    // abierta pero el navegador no puede mantener el canal normal de Firebase.
-    window.setTimeout(() => {
-      if (config?.__storeConfigStatus === 'ok') return;
-      getStoreAccessConfigFromRest()
-        .then(restConfig => {
-          if (!restConfig) return;
-          restConfigResolved = true;
-          stopLegacyFallback();
-          config = restConfig;
-          evaluate();
-        })
-        .catch(() => {});
-    }, 900);
-  } else {
-    // Sin certificación válida no se inicia ninguna lectura de Firestore.
-    // Se emite un único estado estable y la página queda en modo consulta.
-    config = normalizeStoreAccessConfig({}, 'app-check-error');
-    evaluate();
   }
 
   async function refresh() {
@@ -197,8 +219,4 @@ if (!window.TintinStoreGateRuntimeBooted) {
     if (event.persisted) refresh();
   });
 
-  window.TintinStoreGate = {
-    refresh,
-    getState: () => ({ role, email, config })
-  };
 }

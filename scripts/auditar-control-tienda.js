@@ -157,7 +157,7 @@ check(
 check(
   'Estado abierto recuperable si el navegador bloquea el canal normal',
   gateCore.includes('getStoreAccessConfigFromRest') &&
-    gateRuntime.includes('getStoreAccessConfigFromRest()') &&
+    gateRuntime.includes('getStoreAccessConfigFromRest({ fresh })') &&
     gateRuntime.includes('restConfigResolved = true'),
   'el mismo settings/storeGate público debe poder comprobarse sin mostrar un cierre falso'
 );

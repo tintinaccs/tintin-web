@@ -789,11 +789,17 @@
         notice.style.cssText =
           'position:fixed;z-index:2147482988;right:14px;bottom:14px;display:flex;align-items:center;gap:10px;width:min(calc(100vw - 28px),470px);min-height:48px;padding:10px 12px 10px 16px;border:1px solid rgba(248,170,202,0.18);border-radius:18px;background:rgba(255,255,255,.96);color:#222222;box-shadow:0 14px 40px rgba(34,34,34,0.16);box-sizing:border-box;visibility:visible;pointer-events:auto';
         notice.innerHTML =
-          '<span style="min-width:0;flex:1;font:600 12px/1.45 Montserrat">Conexión inestable. Podés explorar la tienda; las compras se habilitan al reconectar.</span>' +
-          '<button type="button" aria-label="Reintentar conexión" style="min-width:44px;min-height:44px;padding:8px 12px;border:0;border-radius:999px;background:#F8AACA;color:#222222;font:800 12px/1 Montserrat;cursor:pointer">Reintentar</button>';
+          '<span style="min-width:0;flex:1;font:600 12px/1.45 Montserrat">No pudimos comprobar si la tienda está abierta. Podés seguir explorando.</span>' +
+          '<button type="button" aria-label="Volver a comprobar la tienda" style="min-width:44px;min-height:44px;padding:8px 12px;border:0;border-radius:999px;background:#F8AACA;color:#222222;font:800 12px/1 Montserrat;cursor:pointer">Reintentar</button>';
         notice
           .querySelector('button')
-          ?.addEventListener('click', () => window.location.reload());
+          ?.addEventListener('click', () => {
+            if (window.TintinStoreGate?.retryConnection) {
+              void window.TintinStoreGate.retryConnection();
+            } else {
+              window.location.reload();
+            }
+          });
         document.body.appendChild(notice);
       }
 
@@ -894,7 +900,7 @@
 
   function bootStoreGate() {
     if (!storeGateRequired) return;
-    importSibling('core/store-gate/control-tienda.js', 'Store Gate', showEmergencyStoreGate, 'tintin-20261030-home-history-5-p1112');
+    importSibling('core/store-gate/control-tienda.js', 'Store Gate', showEmergencyStoreGate, 'tintin-20261205-store-connection-1');
   }
 
   function bootHeaderMode() {
