@@ -188,6 +188,7 @@ test('catálogo vacío y error tardío no dejan carga infinita ni reabren búsqu
  await page.setViewportSize({width:390,height:844});
  await page.route('**/api/public-catalog?**',route=>{
   const resource=new URL(route.request().url()).searchParams.get('resource');
+  if(resource==='storeGate')return route.fulfill({json:{ok:true,resource,exists:true,data:{storeOpen:true,maintenanceAccess:{}}}});
   return route.fulfill({json:{ok:true,resource,items:[]}});
  });
  await page.goto('/envios',{waitUntil:'domcontentloaded'});
@@ -205,12 +206,9 @@ test('error de catálogo permite reintentar y conserva la consulta más reciente
  await page.setViewportSize({width:390,height:844});
  await page.route('**/__search-fixture-missing.jpg',route=>route.fulfill({status:404,body:''}));
  let fail=true;
- await page.exposeFunction('__recoverCatalog',()=>{fail=false;});
- await page.addInitScript(()=>document.addEventListener('pointerdown',event=>{
-  if(event.target.closest?.('.tt-search-retry'))void window.__recoverCatalog();
- },true));
  await page.route('**/api/public-catalog?**',async route=>{
   const resource=new URL(route.request().url()).searchParams.get('resource');
+  if(resource==='storeGate')return route.fulfill({json:{ok:true,resource,exists:true,data:{storeOpen:true,maintenanceAccess:{}}}});
   if(resource==='products'&&fail)return route.fulfill({status:502,json:{ok:false,error:'catalog_unavailable'}});
   if(resource==='products')await new Promise(resolve=>setTimeout(resolve,200));
   return route.fulfill({json:{ok:true,resource,items:(resource==='products'?products.map(p=>({...p,imageUrl:'https://tintinaccs.com/__search-fixture-missing.jpg'})):[{id:'anillos',name:'Anillos',visible:true}]).map(({id,...data})=>({id,data}))}});
@@ -219,8 +217,17 @@ test('error de catálogo permite reintentar y conserva la consulta más reciente
  await page.locator('[aria-controls="search-panel"]:visible').first().click();
  await page.locator('#search-input').fill('reloj');
  await expect(page.locator('#search-results')).toContainText('No pudimos cargar');
- await page.getByRole('button',{name:'Reintentar',exact:true}).click();
+ const retry=page.locator('#search-results').getByRole('button',{name:'Reintentar',exact:true});
+ await expect(retry).toBeVisible();
+ expect(await retry.evaluate(button=>{
+  window.dispatchEvent(new CustomEvent('tintin:products-error',{detail:{error:'Aviso duplicado simulado'}}));
+  return button.isConnected;
+ })).toBe(true);
+ const recovered=page.waitForResponse(response=>response.ok()&&new URL(response.url()).searchParams.get('resource')==='products');
+ fail=false;
+ await retry.click();
  await page.locator('#search-input').fill('anillo corazón');
+ await recovered;
  await expect(page.locator('#search-results .tt-search-result-copy strong')).toHaveText(['Anillo corazón']);
  await expect(page.locator('#search-results .tt-search-result-image--empty')).toHaveCount(1);
  await page.locator('#search-input').fill('anilo');

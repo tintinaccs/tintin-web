@@ -11,3 +11,7 @@ description: "Use for diagnosing errors, user-visible failures, production monit
 5. Los planes de rollback son propuestas hasta recibir la autorización requerida; no borrar datos productivos.
 6. Tests mínimos dirigidos; registrar impacto, causa, corrección, evidencia y riesgos remanentes.
 7. Si la aplicación sigue operativa, preferir soluciones aditivas de bajo riesgo y monitorización antes que cambios amplios.
+
+## Aviso de conexión de la tienda
+
+Si se ve «Reintentar» pero el catálogo carga, separá el estado del navegador, la comprobación pública de la tienda y la sesión de Firebase. Usá `tests/auth/store-gate-network-recovery.test.mjs` para simular App Check pendiente, una lectura temporalmente fallida y un cierre confirmado. El reintento no recarga la página cuando el control de tienda se está ejecutando ni permite comprar sin comprobar la configuración. No simules compras en producción.
