@@ -484,6 +484,40 @@ for (const [width,height] of [[390,844],[667,375],[768,1024],[1024,768],[1440,90
   }
 });
 
+test('Alertas sigue cerrable con el aviso de privacidad pendiente en horizontal', async ({ page }) => {
+  await mockGuestNavigation(page);
+  await mockNotificationData(page);
+  // Aísla la reunión de ambas superficies de la configuración remota de la tienda.
+  await page.route('**/core/store-gate/control-tienda.js*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: "window.dispatchEvent(new CustomEvent('tintin:store-gate-state', { detail: { state: 'allowed' } }));",
+  }));
+  await openPublicPage(page, { width: 667, height: 375 }, '/contact');
+  await expect(page.locator('#account-panel .tt-account-primary')).toBeAttached();
+  await page.evaluate(() => {
+    window.dispatchEvent(new CustomEvent('tintin:auth-nav-updated', {
+      detail: { authenticated: true },
+    }));
+  });
+
+  const trigger = page.locator('#tabbar-notifications');
+  const drawer = page.locator('#notifications-drawer');
+  const banner = page.locator('#tt-privacy-consent');
+  await expect(banner).toBeVisible();
+  await trigger.click();
+  const close = drawer.locator('#btn-notifications-close');
+  await expect(close).toBeFocused();
+  await expect(banner).toBeHidden({ timeout: 4000 });
+  await close.click();
+  await expect(drawer).toHaveAttribute('aria-hidden', 'true');
+  await expect(trigger).toBeFocused();
+  await expect(banner).toBeVisible();
+  expect(await page.evaluate(() => window.TintinActivityPrivacy.choice)).toBe('unset');
+  await banner.getByRole('button', { name: 'Solo necesarias' }).click();
+  await expect(banner).toBeHidden();
+  expect(await page.evaluate(() => window.TintinActivityPrivacy.choice)).toBe('denied');
+});
+
 test('cuenta mantiene cabecera rosa con logo y título blancos centrados y CTA legible', async ({ page }) => {
   await mockGuestNavigation(page);
   for (const viewport of [{width:1920,height:1080},{width:1440,height:900},{width:1280,height:720},{width:1024,height:768},{width:768,height:1024},{width:390,height:844},{width:320,height:568}]) {
