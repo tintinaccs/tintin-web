@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "6419da8ba9682d632d266101ac6dba6191b40377806a0b2290a1b78fe6509a7a",
+  "sourceFingerprint": "1b2881e47e32366b9ac4aff9b1392ff81f04826e060d074b7415666956bcac3b",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1874,
     "textFiles": 1721,
-    "totalBytes": 63283400,
+    "totalBytes": 63285130,
     "pages": 19,
     "modules": 1231
   },
@@ -58100,8 +58100,8 @@
     },
     {
       "path": "tests/profile/initial-profile-render.spec.js",
-      "bytes": 20902,
-      "sha256": "c51c0d7c68d5f7987345165f06e3b9d49a6336fecd24384eb6de93d338edddfa",
+      "bytes": 22632,
+      "sha256": "ac90498d6e5ed1fd70cc39e5e01beb564bd528491cdab11613a67e2e2cb4d1bb",
       "syntax": {
         "ok": true,
         "error": ""
@@ -58110,15 +58110,15 @@
       "endpoints": [
         {
           "url": "https://lh3.googleusercontent.com/google.png",
-          "line": 191
+          "line": 223
         },
         {
           "url": "https://profile-keys.test/",
-          "line": 302
+          "line": 334
         },
         {
           "url": "https://profile-keys.test/perfil",
-          "line": 306
+          "line": 338
         }
       ]
     },
@@ -74723,8 +74723,8 @@
     {
       "path": "tests/profile/initial-profile-render.spec.js",
       "extension": ".js",
-      "bytes": 20902,
-      "sha256": "c51c0d7c68d5f7987345165f06e3b9d49a6336fecd24384eb6de93d338edddfa"
+      "bytes": 22632,
+      "sha256": "ac90498d6e5ed1fd70cc39e5e01beb564bd528491cdab11613a67e2e2cb4d1bb"
     },
     {
       "path": "tests/profile/libreta-direcciones.test.mjs",
