@@ -1,17 +1,28 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 
-test('revelado mide candidatos una vez antes de escribir clases',async({page})=>{
- await page.setContent('<main><section style="height:100px"><h1>Catálogo</h1><div class="tt-card" style="width:100px;height:40px">Producto</div></section></main>');
- await page.evaluate(()=>{
-  window.reads=[];window.wrote=false;window.readAfterWrite=false;
-  const read=Element.prototype.getBoundingClientRect,add=DOMTokenList.prototype.add;
-  Element.prototype.getBoundingClientRect=function(){if(this.matches('section,h1,.tt-card')){window.reads.push(this.tagName);if(window.wrote)window.readAfterWrite=true;}return read.call(this);};
-  DOMTokenList.prototype.add=function(...names){if(names.includes('tt-auto-reveal'))window.wrote=true;return add.apply(this,names);};
- });
- await page.addScriptTag({content:fs.readFileSync('js/quality/revelado-desplazamiento-global.js','utf8')});
- await expect(page.locator('.tt-auto-reveal')).toHaveCount(1);
- expect(await page.evaluate(()=>({reads:window.reads.length,late:window.readAfterWrite}))).toEqual({reads:1,late:false});
+test('desplazar o actualizar el DOM no remide ni anima secciones', async ({ page }) => {
+  await page.setContent('<main><section style="height:1800px">Catálogo</section><section>Otra sección</section></main>');
+  await page.evaluate(() => {
+    window.sectionReads = 0;
+    const read = Element.prototype.getBoundingClientRect;
+    Element.prototype.getBoundingClientRect = function () {
+      if (this.matches('section')) window.sectionReads++;
+      return read.call(this);
+    };
+  });
+  await page.addScriptTag({ content: fs.readFileSync('js/quality/revelado-desplazamiento-global.js', 'utf8') });
+  await page.evaluate(async () => {
+    const item = document.createElement('section');
+    item.textContent = 'Nueva colección';
+    document.querySelector('main').append(item);
+    scrollTo(0, 1800);
+    await new Promise(requestAnimationFrame);
+    scrollTo(0, 0);
+    await new Promise(requestAnimationFrame);
+  });
+  await expect(page.locator('main section')).toHaveCount(3);
+  expect(await page.evaluate(() => ({ reads: window.sectionReads, animations: document.getAnimations().length }))).toEqual({ reads: 0, animations: 0 });
 });
 
 test('mutaciones del carrito no remiden secciones de página',async({page})=>{
@@ -66,16 +77,4 @@ for(const route of ['checkout','login','perfil'])test(`contenido transaccional p
  await page.locator('button').dispatchEvent('pointerdown');
  await expect(page.locator('.tt-premium-pressed')).toHaveCount(0);
  expect(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
-});
-test('activar movimiento reducido cancela el revelado ya iniciado',async({page})=>{
- await page.emulateMedia({reducedMotion:'no-preference'});
- await page.setContent('<main><section style="height:1800px">Contenido</section><section id="later" style="height:200px"><h2>Colecciones</h2></section></main>');
- await page.addScriptTag({content:fs.readFileSync('js/quality/revelado-desplazamiento-global.js','utf8')});
- await expect(page.locator('#later')).toHaveClass(/tt-auto-reveal/);
- await page.locator('#later').scrollIntoViewIfNeeded();
- await page.emulateMedia({reducedMotion:'reduce'});
- await expect(page.locator('html')).toHaveClass(/tt-reveal-reduced-motion/);
- await expect(page.locator('#later')).toHaveClass(/tt-visible/);
- expect(await page.evaluate(()=>document.getAnimations().filter(a=>a.playState==='running').length)).toBe(0);
- await expect(page.locator('#later h2')).toHaveText('Colecciones');
 });

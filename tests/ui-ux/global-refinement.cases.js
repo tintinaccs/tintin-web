@@ -16,42 +16,39 @@ async function openMotionFixture(page) {
       </section></main><script src="/js/quality/revelado-desplazamiento-global.js"></script></body></html>`
   }));
   await page.goto('/global-refinement-fixture');
-  await expect(page.locator('html')).toHaveClass(/tt-reveal/);
+  await page.waitForFunction(() => window.TintinGlobalScrollRevealBooted);
 }
 
-test('activar movimiento después de iniciar reducido también observa contenido futuro', async ({ page }) => {
+test('alternar preferencia deja secciones nuevas visibles y sin animación', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openMotionFixture(page);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('html')).toHaveClass(/tt-reveal-ready/);
-  await expect(page.locator('main > section')).toHaveClass(/tt-auto-reveal/);
   await page.evaluate(() => {
     const section = document.createElement('section');
     section.id = 'new-section';
     section.textContent = 'Nueva colección';
     document.querySelector('main').append(section);
   });
-  await expect(page.locator('#new-section')).toHaveClass(/tt-auto-reveal/);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(page.locator('#new-section')).toHaveCSS('transform', 'none');
   await expect(page.locator('#new-section')).toHaveCSS('opacity', '1');
+  expect(await page.evaluate(() => document.querySelector('main').getAnimations({ subtree: true }).length)).toBe(0);
 });
 
 test('perder la ventana o cambiar a movimiento reducido libera la respuesta de pulsación', async ({ page }) => {
   await openMotionFixture(page);
   const action = page.locator('#action');
-  await action.dispatchEvent('pointerdown');
+  await action.dispatchEvent('pointerdown', { isPrimary: true });
   await expect(action).toHaveClass(/tt-premium-pressed/);
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));
   await expect(action).not.toHaveClass(/tt-premium-pressed/);
-  await action.dispatchEvent('pointerdown');
+  await action.dispatchEvent('pointerdown', { isPrimary: true });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(action).not.toHaveClass(/tt-premium-pressed/);
 });
 
 test('una acción deshabilitada no responde visualmente como una acción disponible', async ({ page }) => {
   await openMotionFixture(page);
-  await page.locator('#disabled').dispatchEvent('pointerdown');
+  await page.locator('#disabled').dispatchEvent('pointerdown', { isPrimary: true });
   await expect(page.locator('#disabled')).not.toHaveClass(/tt-premium-pressed/);
 });
 

@@ -956,7 +956,7 @@
 
   function bootHeaderScrollHide() {
     if (!window.TintinHeaderScrollHideBooted) {
-      importSibling('components/navigation/compartido/ocultar-encabezado-al-desplazar.js', 'Header Scroll Hide', undefined, 'tintin-20261021-commerce-review-1');
+      importSibling('components/navigation/compartido/ocultar-encabezado-al-desplazar.js', 'Header Scroll Hide', undefined, 'tintin-20261205-scroll-responsive-1');
     }
   }
 
@@ -972,13 +972,7 @@
 
   function bootScrollReveal() {
     if (!window.TintinGlobalScrollRevealBooted) {
-      importSibling('quality/revelado-desplazamiento-global.js', 'Scroll Reveal', undefined, 'tintin-20261114-motion-lifecycle-1');
-    }
-  }
-
-  function bootPageEntry() {
-    if (!window.TintinPageEntryBooted) {
-      importSibling('quality/entrada-pagina.js', 'Page Entry', undefined, 'tintin-20261115-page-entry-1');
+      importSibling('quality/revelado-desplazamiento-global.js', 'Scroll Reveal', undefined, 'tintin-20261205-scroll-responsive-1');
     }
   }
 
@@ -1049,7 +1043,6 @@
     // mismo header, pero no necesitan montar el catálogo, favoritos, gestión
     // de imágenes ni efectos propios de una superficie comercial.
     bootScrollReveal();
-    bootPageEntry();
     if (isLightweightPage) {
       documentElement.classList.remove('tt-initializing', 'tt-parity-guard');
       documentElement.classList.add('tt-ui-ready', 'tt-parity-safe');
@@ -1075,7 +1068,6 @@
     // pero evita descargar módulos comerciales que no se usan allí. La
     // navegación compartida conserva sus propios datos y fallback visual.
     bootScrollReveal();
-    bootPageEntry();
     if (isLightweightPage) {
       documentElement.classList.remove('tt-initializing', 'tt-parity-guard');
       documentElement.classList.add('tt-ui-ready', 'tt-parity-safe');
@@ -1145,6 +1137,36 @@
     if (isAdminImagesPage) bootPageRuntime();
     else bootPublicRuntime();
   }, SAFETY_MS);
+
+  // En rutas de lectura el HTML útil es independiente del logo, el hero y
+  // paneles que cargan por demanda. No dejamos el overlay arriba de ese contenido.
+  // El Store Gate conserva sus estados y el checkout/login siguen en su ciclo.
+  const publicReadingRoute = /^(?:\/|\/(?:index|catalogo|collections|product|contact|about|nosotros|envios|cambios-devoluciones|preguntas-frecuentes|terminos|privacidad|404)(?:\.html)?\/?)$/i.test(path);
+  if (publicReadingRoute && documentElement.classList.contains('tt-fast-navigation')) {
+    const initialGeneration = hideGen;
+    let contentObserver;
+    const revealPublicMarkup = () => {
+      if (initialRevealDone || initialGeneration !== hideGen ||
+          documentElement.classList.contains('tt-store-gate-blocked')) {
+        contentObserver?.disconnect();
+        return;
+      }
+      if (!document.querySelector('main > *, h1')) return;
+      contentObserver?.disconnect();
+      hideNow();
+    };
+    waitForBody(() => {
+      if (typeof MutationObserver === 'function') {
+        contentObserver = new MutationObserver(revealPublicMarkup);
+        contentObserver.observe(document.body, { childList: true, subtree: true });
+      }
+      revealPublicMarkup();
+      document.addEventListener('DOMContentLoaded', () => {
+        revealPublicMarkup();
+        contentObserver?.disconnect();
+      }, { once: true });
+    });
+  }
 
   function beginWait() {
     pendingWaits += 1;
