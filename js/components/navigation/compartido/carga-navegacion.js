@@ -175,7 +175,7 @@ function loadCollectionsRuntime({ withProducts = false } = {}) {
 // consulta escrita mientras termina de cargar el controlador compartido.
 function loadSearchRuntime() {
   if (!searchControllerPromise) {
-    searchControllerPromise = import('./control-busqueda.js?v=tintin-20261117-activity-2')
+    searchControllerPromise = import('./control-busqueda.js?v=tintin-20261205-search-recovery-1')
       .then(module => {
         module.initSearchController();
         window.TintinSearchController?.renderCurrentQuery();

@@ -61,10 +61,13 @@ const checks = [
   [
     'El control de tienda resuelve el gate público sin esperar App Check',
     storeGate.includes("fetch('/api/public-catalog?resource=storeGate'") &&
-      storeGate.includes("cache: 'default'") &&
+      storeGate.includes("cache: fresh ? 'no-store' : 'default'") &&
       !storeGate.includes('if (!await appCheckReady)') &&
-      storeGateRuntime.includes('const appCheckAvailable = await appCheckReady') &&
-      storeGateRuntime.indexOf('const appCheckAvailable = await appCheckReady') <
+      storeGateRuntime.includes('void retryConnection({ fresh: false })') &&
+      storeGateRuntime.includes('const appCheckAvailable = await Promise.resolve(appCheckReady)') &&
+      storeGateRuntime.indexOf('void retryConnection({ fresh: false })') <
+        storeGateRuntime.indexOf('const appCheckAvailable = await') &&
+      storeGateRuntime.indexOf('const appCheckAvailable = await') <
         storeGateRuntime.indexOf('onSnapshot(')
   ],
   [

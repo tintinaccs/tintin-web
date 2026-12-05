@@ -655,16 +655,26 @@ export function renderStoreConfigUnavailableOverlay(cfg = lastConfig) {
       notice.setAttribute('aria-live', 'polite');
       notice.innerHTML = `
         <span class="tt-store-gate-network-text">
-          Conexión inestable. Podés explorar la tienda; las compras se habilitan al reconectar.
+          No pudimos comprobar si la tienda está abierta. Podés seguir explorando.
         </span>
-        <button type="button" class="tt-store-gate-network-retry" aria-label="Reintentar conexión">
+        <button type="button" class="tt-store-gate-network-retry" aria-label="Volver a comprobar la tienda">
           Reintentar
         </button>`;
       notice
         .querySelector('.tt-store-gate-network-retry')
-        ?.addEventListener('click', () => window.location.reload());
+        ?.addEventListener('click', async event => {
+          const button = event.currentTarget;
+          if (!window.TintinStoreGate?.retryConnection) return;
+          button.disabled = true;
+          try { await window.TintinStoreGate.retryConnection(); }
+          finally { button.disabled = false; }
+        });
       document.body.appendChild(notice);
     }
+    const text = notice.querySelector('.tt-store-gate-network-text');
+    if (text) text.textContent = navigator.onLine === false
+      ? 'Sin conexión. Podés seguir explorando lo que ya cargó.'
+      : 'No pudimos comprobar si la tienda está abierta. Podés seguir explorando.';
   });
 }
 
@@ -686,17 +696,17 @@ export function getDesiredStoreOverlay() {
   return desiredOverlay;
 }
 
-export async function getStoreAccessConfigFromRest() {
+export async function getStoreAccessConfigFromRest({ fresh = false } = {}) {
   let sharedRequest;
   try {
-    sharedRequest = window.__TINTIN_STORE_GATE_REST_PROMISE__ || fetch('/api/public-catalog?resource=storeGate', {
+    sharedRequest = (!fresh && window.__TINTIN_STORE_GATE_REST_PROMISE__) || fetch('/api/public-catalog?resource=storeGate', {
       method: 'GET',
       // El endpoint público puede aprovechar la caché del navegador y del
       // edge; las operaciones protegidas mantienen sus propias garantías.
-      cache: 'default',
+      cache: fresh ? 'no-store' : 'default',
       credentials: 'omit'
     }).then(response => response.ok ? response.json() : null);
-    if (!window.__TINTIN_STORE_GATE_REST_PROMISE__) {
+    if (fresh || !window.__TINTIN_STORE_GATE_REST_PROMISE__) {
       window.__TINTIN_STORE_GATE_REST_PROMISE__ = sharedRequest;
     }
     const payload = await boundedConfigRead(sharedRequest, 3000);
@@ -707,7 +717,10 @@ export async function getStoreAccessConfigFromRest() {
       if (payload.exists === false) {
         return rememberConfig(normalizeStoreAccessConfig({}, 'missing'));
       }
-      return rememberConfig(normalizeStoreAccessConfig(payload.data, 'ok'));
+      // Un 200 JSON no confirma la tienda si falta el campo de apertura.
+      if (typeof payload.data?.storeOpen === 'boolean') {
+        return rememberConfig(normalizeStoreAccessConfig(payload.data, 'ok'));
+      }
     }
   } catch {}
   // Una promesa rechazada o sin respuesta no puede envenenar los reintentos
@@ -715,7 +728,7 @@ export async function getStoreAccessConfigFromRest() {
   if (window.__TINTIN_STORE_GATE_REST_PROMISE__ === sharedRequest) delete window.__TINTIN_STORE_GATE_REST_PROMISE__;
 
   const document = await getPublicDocumentRest('settings/storeGate');
-  if (!document) return null;
+  if (typeof document?.data?.storeOpen !== 'boolean') return null;
   return rememberConfig(normalizeStoreAccessConfig(document.data, 'ok'));
 }
 
