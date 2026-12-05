@@ -64,18 +64,22 @@ html[data-tt-footer-style="boxed"][data-tt-footer-bg-custom] .tt-footer .contain
 /* La cabecera, el pie y el Inicio comparten un borde útil. No cambia el ancho
    de formularios ni de otras páginas. Las áreas seguras son un piso, no una suma. */
 :root {
-  --tt-shell-gutter: clamp(12px, 1.4vw, 32px);
+  --tt-shell-gutter: clamp(16px, 1.4vw, 32px);
   --tt-shell-start: max(var(--tt-shell-gutter), env(safe-area-inset-left));
   --tt-shell-end: max(var(--tt-shell-gutter), env(safe-area-inset-right));
-}
-
-@media (min-width: 1025px) and (max-width: 1120px) {
-  :root { --tt-shell-gutter: 14px; }
 }
 
 #tt-header-desktop-tablet .tt-header-inner,
 #tt-header-tablet .tt-tablet-header-inner {
   padding-inline: var(--tt-shell-start) var(--tt-shell-end) !important;
+}
+
+/* La cabecera compacta reserva espacio para las cuatro acciones. El piso de
+   16px se conserva en el contenido público, sin extender esta excepción. */
+@media (min-width: 1025px) and (max-width: 1120px) {
+  #tt-header-desktop-tablet .tt-header-inner {
+    padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)) !important;
+  }
 }
 
 html:not([data-tt-footer-style="boxed"]) body:not(:has(.adm-main)) .tt-footer[data-tt-footer="unified"] .tt-footer-shell {

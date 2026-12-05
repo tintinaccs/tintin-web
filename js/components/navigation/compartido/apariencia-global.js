@@ -1,4 +1,4 @@
-const LAYOUT_CSS_VERSION = 'tintin-20261205-shell-ancho-1';
+const LAYOUT_CSS_VERSION = 'tintin-20261205-shell-ancho-2';
 let loaded = false;
 let globalConfigPromise = null;
 
