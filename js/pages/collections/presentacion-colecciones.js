@@ -19,7 +19,8 @@ if (!window.TintinCollectionsPhase4Booted) {
 
   let collections = null;
   let collectionError = null;
-  let products = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+  let productsReady = Array.isArray(window.PRODUCTS);
+  let products = productsReady ? window.PRODUCTS : [];
   const ownedTargets = new Map();
 
   const clean = value => String(value == null ? '' : value).trim();
@@ -162,7 +163,7 @@ if (!window.TintinCollectionsPhase4Booted) {
     const data = collections || [];
     return `${surface}:${collectionError ? 'error' : collections ? 'ready' : 'loading'}:` +
       data.map(item => [item.slug, item.name, item.image, item.order].join('|')).join('::') +
-      `:products-${products.length}`;
+      `:products-${productsReady ? products.length : 'pending'}`;
   }
 
   function replaceOwned(target, nodes, surface) {
@@ -335,7 +336,7 @@ if (!window.TintinCollectionsPhase4Booted) {
     label.textContent = clean(collection.name) || clean(collection.slug);
     count.className = 'cat-filter-count';
     count.id = `count-${clean(collection.slug)}`;
-    count.textContent = String(categoryCount(collection.slug));
+    count.textContent = productsReady ? String(categoryCount(collection.slug)) : '';
     button.append(dot, label, count);
     button.addEventListener('click', () => navigateCatalog(collection.slug));
     return button;
@@ -359,7 +360,9 @@ if (!window.TintinCollectionsPhase4Booted) {
     label.textContent = 'Todas';
     count.className = 'cat-filter-count';
     count.id = 'count-todos';
-    count.textContent = String(products.filter(product => clean(product?.name)).length);
+    count.textContent = productsReady
+      ? String(products.filter(product => clean(product?.name)).length)
+      : target.querySelector('#count-todos')?.textContent.trim() || '';
     all.append(dot, label, count);
     all.addEventListener('click', () => navigateCatalog('todos'));
 
@@ -500,7 +503,9 @@ if (!window.TintinCollectionsPhase4Booted) {
   }
 
   window.addEventListener('tintin:products-loaded', event => {
-    products = Array.isArray(event.detail?.products) ? event.detail.products : [];
+    if (!Array.isArray(event.detail?.products)) return;
+    productsReady = true;
+    products = event.detail.products;
     rerenderOwnedTargets();
   });
 
