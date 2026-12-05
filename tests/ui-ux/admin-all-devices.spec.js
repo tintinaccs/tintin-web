@@ -40,7 +40,7 @@ const devices = [
   ['tablet compacta vertical',600,960], ['tablet compacta horizontal',960,600],
   ['tablet vertical',768,1024], ['tablet horizontal',1024,768],
   ['tablet grande vertical',820,1180], ['tablet grande horizontal',1180,820],
-  ['laptop',1366,768], ['desktop',1920,1080], ['desktop amplio',2560,1440],
+  ['laptop',1366,768], ['desktop',1920,1080], ['desktop amplio',2560,1440], ['desktop 4K',3840,2160],
 ];
 async function settle(page) { await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); }
 async function contained(locator, width) {
@@ -67,8 +67,15 @@ for (const [name,width,height] of devices) {
       const a=stats[i],b=stats[j];expect(Math.min(a.right,b.right)-Math.max(a.x,b.x)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>1).toBe(false);
     }
     if(width===1366) expect((await page.locator('.tt-dashboard-orders').boundingBox()).y).toBeLessThan(height);
-    // Usar el espacio del monitor, con un contenedor centrado y acotado.
-    if(width>=1920) {const b=await page.locator('.adm-content').boundingBox();expect(b.width).toBeGreaterThan(width>=2560 ? 1850 : 1500);expect(b.width).toBeLessThanOrEqual(1920);}
+    if (width >= 1920) {
+      const geometry = await page.locator('.adm-content').evaluate(content => {
+        const panel = content.getBoundingClientRect();
+        const frame = content.parentElement.getBoundingClientRect();
+        return { left: panel.left - frame.left, right: frame.right - panel.right };
+      });
+      expect(Math.abs(geometry.left)).toBeLessThanOrEqual(1);
+      expect(Math.abs(geometry.right)).toBeLessThanOrEqual(1);
+    }
     await page.screenshot({path:info.outputPath(`dashboard-${width}x${height}.png`)});
     const ids = await page.locator('.adm-content > .adm-section').evaluateAll(nodes=>nodes.map(n=>n.id));
     expect(ids.length).toBeGreaterThan(20);

@@ -1,6 +1,7 @@
 /* Estilos de esta página disponibles desde el primer render. */
 body{background:var(--surface-soft,var(--pink-pale,#FFFFFF));}
-      .tt-legal-content{max-width:780px;margin-inline:auto;}
+      .tt-legal-content{width:100%;}
+      .tt-legal-content .tt-info-block > :is(p, ul, ol){max-inline-size:68ch;}
       .tt-legal-updated{color:var(--text-muted,#222222);font-size:13px;margin:0 0 28px;}
       .tt-legal-nav{background:var(--surface,#fff);border:1px solid var(--border,#F8AACA);border-radius:20px;padding:18px;margin:0 0 24px;box-shadow:0 10px 30px rgba(34,34,34,0.06);}
       .tt-legal-nav-title{margin:0 0 10px;font-size:13px;font-weight:900;color:var(--text,#222222);letter-spacing:.06em;}
