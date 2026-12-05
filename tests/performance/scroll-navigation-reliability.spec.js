@@ -35,6 +35,30 @@ for (const width of [768, 1024, 1366, 1920]) test(`encabezado responde a foco y 
   await expect(header).not.toHaveClass(/tt-header-hidden-desktop/);
 });
 
+test('tablet: el encabezado no intercepta pointerup en un control del contenido', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.setContent(`<style>body{margin:0;min-height:2500px}
+    header{position:fixed;inset:0 0 auto;z-index:2;height:100px;background:white}
+    main button{position:absolute;top:250px;left:30px;height:44px}</style>
+    <header id="tt-header-tablet"><button>Buscá</button></header>
+    <main><button onclick="window.selected=true">Dorado</button></main>`);
+  await page.addScriptTag({ content: fs.readFileSync('js/components/navigation/compartido/ocultar-encabezado-al-desplazar.js', 'utf8') });
+  const header = page.locator('header');
+  await page.evaluate(async () => { await new Promise(requestAnimationFrame); scrollTo(0, 225); });
+  await expect(header).toHaveClass(/tt-header-hidden-desktop/);
+  await expect.poll(async () => (await header.boundingBox()).y + 100).toBeLessThan(0);
+  const color = await page.getByRole('button', { name: 'Dorado' }).boundingBox();
+  await page.mouse.move(color.x + 10, color.y + 10);
+  await page.mouse.down();
+  await expect(page.getByRole('button', { name: 'Dorado' })).toBeFocused();
+  await expect(header).toHaveClass(/tt-header-hidden-desktop/);
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => window.selected)).toBe(true);
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Buscá' })).toBeFocused();
+  await expect(header).not.toHaveClass(/tt-header-hidden-desktop/);
+});
+
 test('Inicio permite leer, pulsar y desplazar aunque el logo y la comprobación estén lentos', async ({ page }) => {
   const loader = fs.readFileSync('js/cargador-pagina.js', 'utf8');
   const color = fs.readFileSync('js/components/color/esquema-color-instantaneo.js', 'utf8');

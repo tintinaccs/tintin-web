@@ -60,3 +60,28 @@ html[data-tt-footer-style="boxed"][data-tt-footer-bg-custom] .tt-footer .contain
   html[data-tt-footer-style="boxed"] .tt-footer .container{padding:20px;border-radius:18px}
   html[data-tt-mobile-home="hidden"] #tt-tabbar{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* La cabecera, el pie y el Inicio comparten un borde útil. No cambia el ancho
+   de formularios ni de otras páginas. Las áreas seguras son un piso, no una suma. */
+:root {
+  --tt-shell-gutter: clamp(12px, 1.4vw, 32px);
+  --tt-shell-start: max(var(--tt-shell-gutter), env(safe-area-inset-left));
+  --tt-shell-end: max(var(--tt-shell-gutter), env(safe-area-inset-right));
+}
+
+@media (min-width: 1025px) and (max-width: 1120px) {
+  :root { --tt-shell-gutter: 14px; }
+}
+
+#tt-header-desktop-tablet .tt-header-inner,
+#tt-header-tablet .tt-tablet-header-inner {
+  padding-inline: var(--tt-shell-start) var(--tt-shell-end) !important;
+}
+
+html:not([data-tt-footer-style="boxed"]) body:not(:has(.adm-main)) .tt-footer[data-tt-footer="unified"] .tt-footer-shell {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: auto;
+  padding-inline: var(--tt-shell-start) var(--tt-shell-end);
+}
