@@ -29,6 +29,21 @@ for (const [width, height] of [[320,568],[360,640],[390,844],[844,390],[768,1024
         await page.addStyleTag({ path: 'css/pages/checkout/checkout-maintenance.css' });
         await page.evaluate(() => document.querySelectorAll('.ck-panel').forEach(n => n.classList.toggle('active', n.id === 'panel-2')));
       }
+      if (file === 'perfil.html') {
+        // Mide los controles de la edición explícita, no el texto del estado de lectura.
+        await page.evaluate(() => {
+          document.querySelectorAll('[data-profile-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.profilePanel !== 'datos';
+          });
+          document.querySelector('.tt-profile-data-card').dataset.profileEditing = 'true';
+          for (const id of ['perfil-nombre', 'perfil-tel']) {
+            const input = document.getElementById(id);
+            input.hidden = false;
+            input.readOnly = false;
+            document.getElementById(id + '-lectura').hidden = true;
+          }
+        });
+      }
       await page.evaluate(() => {
         document.documentElement.classList.remove('tt-color-scheme-pending', 'tt-store-gate-pending', 'login-auth-pending');
         document.body.classList.add('tt-public-shell-mounted');

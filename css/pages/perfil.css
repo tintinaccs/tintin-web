@@ -277,19 +277,24 @@ body[data-tt-profile-v2="1"] .tt-profile-tabs{background:#fff!important}
 /* Mis datos: los campos llegan bloqueados y «Editar» los habilita. */
 .tt-profile-data-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px; }
 .tt-profile-data-head .perfil-section-title { margin:0; }
-.tt-profile-edit-toggle { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 14px; border:1px solid var(--border,#F8AACA); border-radius:999px; background:var(--color-background-surface,#fff); color:var(--color-text-primary,#222222); font:600 12px/1.2 Montserrat,sans-serif; cursor:pointer; transition:background-color .15s ease; }
-.tt-profile-edit-toggle:hover { background:#FDECF2; }
+body[data-tt-profile-v2="1"] .tt-profile-edit-toggle { display:inline-flex; align-items:center; gap:6px; min-height:44px; min-width:44px; padding:8px 14px; border:1px solid transparent; border-radius:999px; background:#222; background:color-mix(in srgb,#222 85%,var(--color-brand-primary,#F8AACA)); color:#fff!important; font:700 12px/1.2 Montserrat,sans-serif; cursor:pointer; transition:background-color .15s ease; }
+.tt-profile-edit-toggle svg { flex-shrink:0; color:inherit; }
+.tt-profile-edit-toggle:hover:not(:disabled) { background:color-mix(in srgb,#222 72%,var(--color-brand-primary,#F8AACA)); }
 .tt-profile-edit-toggle:disabled { opacity:.5; cursor:not-allowed; }
 .tt-profile-edit-toggle[hidden] { display:none; }
-.tt-profile-edit-toggle:focus-visible,
+.tt-profile-edit-toggle:focus-visible { outline:3px solid #222; outline-color:color-mix(in srgb,#222 57%,var(--color-brand-primary,#F8AACA)); outline-offset:3px; }
 .tt-profile-data-actions .perfil-btn:focus-visible { outline:2px solid var(--color-text-primary,#222222)!important; outline-offset:3px; }
 .tt-profile-data-hint { margin:0 0 18px; color:var(--color-text-secondary,#222222); font-size:12px; line-height:1.6; }
 .tt-profile-data-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0; }
 .tt-profile-data-fields .perfil-field { min-width:0; margin:0; }
 .tt-profile-data-fields .perfil-input { box-sizing:border-box; width:100%; min-height:48px; font-size:16px; }
-body[data-tt-profile-v2="1"] .tt-profile-data-card[data-profile-editing="false"] .perfil-input,
-body[data-tt-profile-v2="1"] .tt-profile-locked-field .perfil-input { background:#FFF7FA!important; border-color:transparent!important; cursor:default; }
-.tt-profile-data-card[data-profile-editing="false"] .perfil-input:focus { box-shadow:none; }
+/* Lectura real: texto seleccionable con los mecanismos nativos del navegador. */
+body[data-tt-profile-v2="1"] .tt-profile-read-value {
+  display:flex; align-items:center; box-sizing:border-box; min-height:48px; margin:0;
+  padding:10px 14px; border-radius:12px; background:#FDECF2;
+  background:color-mix(in srgb,#222 8%,color-mix(in srgb,#fff 78%,var(--color-brand-primary,#F8AACA))); color:#222!important;
+  font-size:16px; line-height:1.5; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text;
+}
 .tt-profile-field-note { margin:6px 0 0; color:var(--color-text-secondary,#222222); font-size:11px; line-height:1.6; }
 .tt-profile-data-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; padding-top:18px; border-top:1px solid var(--border,#F8AACA); }
 .tt-profile-data-actions[hidden] { display:none; }
@@ -301,3 +306,33 @@ body[data-tt-profile-v2="1"] .tt-profile-locked-field .perfil-input { background
   .tt-profile-data-actions .perfil-btn { flex:1 1 100%; width:100%; }
 }
 @media (prefers-reduced-motion:reduce) { .tt-profile-edit-toggle { transition:none; } }
+
+/* A una sola altura visual en tablets angostas; en escritorio, paneles útiles
+   en vez de una columna estrecha. El ancho de cada campo vive en su tarjeta. */
+body[data-tt-profile-v2="1"] .perfil-wrap {
+  --tt-profile-fit-gutter: clamp(12px, 2.5vw, 48px);
+  box-sizing: border-box;
+  max-inline-size: 1920px;
+  padding-inline-start: max(var(--tt-profile-fit-gutter), env(safe-area-inset-left));
+  padding-inline-end: max(var(--tt-profile-fit-gutter), env(safe-area-inset-right));
+}
+.tt-profile-data-hint,
+.tt-profile-field-note { max-inline-size: 70ch; }
+
+@media (min-width: 1025px) {
+  body[data-tt-profile-v2="1"] .perfil-wrap { --tt-profile-fit-gutter: clamp(28px, 3.4vw, 64px); }
+}
+
+@media (min-width: 1100px) {
+  .tt-profile-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :is(#profile-panel-datos, #profile-panel-cuenta, #profile-panel-ayuda):not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 28px);
+    align-items: start;
+  }
+  body[data-tt-profile-v2="1"] :is(#profile-panel-datos, #profile-panel-cuenta, #profile-panel-ayuda) > .perfil-card {
+    margin-block-end: 0 !important;
+  }
+  #btn-logout { max-inline-size: 24rem; }
+}

@@ -211,9 +211,20 @@ test('cuenta muestra el perfil persistido, guarda cambios y los conserva al reca
   expect(await page.evaluate(()=>window.TintinActivityPrivacy.preferences.statistics)).toBe(false);
   // Los datos llegan bloqueados: hay que tocar «Editar» para cambiarlos.
   await expect(page.locator('#perfil-nombre')).toHaveJSProperty('readOnly',true);
-  await expect(page.locator('#perfil-email')).toHaveValue(email);
+  const displayedEmail=page.locator('#perfil-email');
+  const displayedName=page.locator('#perfil-nombre-lectura');
+  await expect(displayedEmail).toHaveText(email);
+  await expect(displayedEmail).toBeVisible();
+  await expect(displayedEmail).toHaveJSProperty('tagName','P');
+  await expect(displayedEmail).toHaveJSProperty('isContentEditable',false);
+  await expect(displayedName).toHaveText('María González');
+  await expect(displayedName).toBeVisible();
   await page.locator('#btn-editar-perfil').click();
-  await expect(page.locator('#perfil-email')).toHaveJSProperty('readOnly',true);
+  await expect(displayedEmail).toHaveText(email);
+  await expect(displayedEmail).toHaveJSProperty('tagName','P');
+  await expect(displayedEmail).toHaveJSProperty('isContentEditable',false);
+  await expect(displayedName).toBeHidden();
+  await expect(page.locator('#perfil-nombre')).toBeEditable();
   await page.locator('#perfil-nombre').fill('María López');
   await expect(page.locator('#profile-panel-datos #btn-guardar-perfil')).toBeVisible();
   await page.locator('#btn-guardar-perfil').click();
@@ -223,7 +234,10 @@ test('cuenta muestra el perfil persistido, guarda cambios y los conserva al reca
   await expect(page.locator('#btn-editar-perfil')).toBeVisible();
   expect((await state(request,email)).profile).toMatchObject({name:'María López',phone:'+595981123456'});
   await page.reload({waitUntil:'domcontentloaded'});
-  await expect(page.locator('#perfil-nombre')).toHaveValue('María López');
+  await expect(displayedName).toHaveText('María López');
+  await expect(displayedName).toBeVisible();
+  await expect(displayedEmail).toHaveText(email);
+  await expect(page.locator('#perfil-nombre')).toBeHidden();
   await page.screenshot({path:testInfo.outputPath('perfil-guardado.png'),fullPage:true});
 });
 

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="tt-parity-safe">
 <head>
-  <meta name="tintin-page-revision" content="d42263f1020e21729dcd7f634a181fdd8547eb3406d66b76c3ade39a21c8d349">
+  <meta name="tintin-page-revision" content="1d0feac26b4e3ef0ca7e49ee505a62510a88d52a12b56a4a2735af2066eff86e">
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>window.TT_PAGE_LOADER_WAIT = true;</script>
@@ -425,6 +425,21 @@
     @media (prefers-reduced-motion: reduce) {
       .tt-card, .tt-card-img-wrap img, .cat-sidebar, .cat-filter-toggle, .cat-tabs-more svg { transition: none !important; }
       .tt-skeleton { animation: none; }
+    }
+    /* Aumenta capacidad, no sólo el tamaño de las fotos: cada tarjeta conserva
+       una medida cercana a la existente cuando crece el área de catálogo. */
+    @media (min-width: 1280px) {
+      html body.tt-catalog-maintenance .cat-wrap {
+        width: 100%;
+        max-width: 1960px;
+        padding-inline: clamp(28px, 3.4vw, 64px);
+      }
+    }
+    @media (min-width: 1440px) {
+      html:root body.tt-catalog-maintenance .cat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1780px) {
+      html:root body.tt-catalog-maintenance .cat-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     }
   </style>
   <script id="tt-section-flow-runtime" src="js/theme/alternancia-secciones.js?v=tintin-client-fades-20261105-1" defer></script>

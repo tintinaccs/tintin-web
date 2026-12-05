@@ -68,7 +68,7 @@ for (const [name,width,height] of devices) {
     }
     if(width===1366) expect((await page.locator('.tt-dashboard-orders').boundingBox()).y).toBeLessThan(height);
     // Usar el espacio del monitor, con un contenedor centrado y acotado.
-    if(width>=1920) {const b=await page.locator('.adm-content').boundingBox();expect(b.width).toBeGreaterThan(1500);expect(b.width).toBeLessThanOrEqual(1680);}
+    if(width>=1920) {const b=await page.locator('.adm-content').boundingBox();expect(b.width).toBeGreaterThan(width>=2560 ? 1850 : 1500);expect(b.width).toBeLessThanOrEqual(1920);}
     await page.screenshot({path:info.outputPath(`dashboard-${width}x${height}.png`)});
     const ids = await page.locator('.adm-content > .adm-section').evaluateAll(nodes=>nodes.map(n=>n.id));
     expect(ids.length).toBeGreaterThan(20);

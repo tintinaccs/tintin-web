@@ -198,3 +198,90 @@ for (const width of [320,390,768,1024,1280,1440,1920]) {
   await expect(page.locator('#perfil-avatar img')).toHaveAttribute('src','/custom-avatar.png');
  });
 }
+
+for (const [width,role] of [[320,'client'],[768,'agent'],[1024,'client'],[1920,'superadmin']]) {
+  test(`Mis datos es texto seleccionable hasta activar Editar · ${width} ${role}`, async ({ page }) => {
+    await fixture(page,width);
+    await page.evaluate(() => window.changeUser(window.profileUser('demo')));
+    await expect.poll(() => page.evaluate(() => Boolean(window.profileReads?.demo))).toBe(true);
+    await page.evaluate(testRole => window.resolveProfile('demo', {
+      name:'Persona de Prueba',phone:'595981123456',address:'Dirección ficticia',username:'perfil_ficticio',testRole,
+    }), role);
+    const email = page.locator('#perfil-email');
+    const read = page.locator('#perfil-nombre-lectura');
+    const field = page.locator('#perfil-nombre');
+    const edit = page.getByRole('button',{name:'Editar',exact:true});
+    await expect(read).toHaveText('Persona de Prueba');
+    await expect(email).toHaveText('demo@example.com');
+    await expect(field).toBeHidden();
+    const appearance = await page.evaluate(() => {
+      const email=document.getElementById('perfil-email'), button=document.getElementById('btn-editar-perfil');
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=1;
+      const context=canvas.getContext('2d');
+      const luminance = css => {
+        context.fillStyle=css;
+        context.fillRect(0,0,1,1);
+        const [r,g,b]=Array.from(context.getImageData(0,0,1,1).data).slice(0,3).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+        return .2126*r+.7152*g+.0722*b;
+      };
+      const contrast = node => {
+        const style=getComputedStyle(node);
+        const [a,b]=[luminance(style.backgroundColor),luminance(style.color)].sort((a,b)=>b-a);
+        return (a+.05)/(b+.05);
+      };
+      return {email:contrast(email),edit:contrast(button),buttonHeight:button.getBoundingClientRect().height,
+        emailIsControl:email.matches('input, textarea, [contenteditable], [tabindex]'),selection:getComputedStyle(email).userSelect};
+    });
+    expect(appearance.emailIsControl).toBe(false);
+    expect(appearance.selection).toBe('text');
+    expect(appearance.email).toBeGreaterThanOrEqual(4.5);
+    expect(appearance.edit).toBeGreaterThanOrEqual(4.5);
+    expect(appearance.buttonHeight).toBeGreaterThanOrEqual(44);
+    await email.click();
+    await expect(field).toBeHidden();
+    expect(await email.evaluate(e => document.activeElement===e)).toBe(false);
+    await page.evaluate(() => addEventListener('contextmenu',event=>{
+      queueMicrotask(()=>{window.profileContextPrevented=event.defaultPrevented;});
+    },{once:true}));
+    await email.click({button:'right'});
+    await expect.poll(()=>page.evaluate(()=>window.profileContextPrevented)).toBe(false);
+    await page.keyboard.press('Escape');
+
+    // La selección es del documento y el texto se conserva al cambiar de modo.
+    expect(await email.evaluate(node=>{
+      const range=document.createRange();range.selectNodeContents(node);
+      const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
+      return selection.toString();
+    })).toBe('demo@example.com');
+    await edit.focus();
+    await page.keyboard.press('Enter');
+    await expect(field).toBeFocused();
+    await expect(read).toBeHidden();
+    await expect(email).toHaveText('demo@example.com');
+    await email.click();
+    expect(await email.evaluate(e=>document.activeElement===e)).toBe(false);
+    await expect(field).toBeEditable();
+    if (role==='superadmin') {
+      await expect(page.locator('#perfil-username')).toBeEditable();
+      await page.evaluate(() => window.dispatchEvent(new CustomEvent('tintin:profile-data',{detail:{uid:'demo',profile:{
+        name:'Persona de Prueba',phone:'595981123456',username:'perfil_ficticio',testRole:'superadmin',usernameChangedAt:true,
+      }}})));
+      await expect(page.locator('#perfil-username')).toBeHidden();
+      await expect(page.locator('#perfil-username-lectura')).toHaveText('perfil_ficticio');
+    }
+    await field.fill('Borrador sin guardar');
+    await page.getByRole('button',{name:'Cancelar',exact:true}).click();
+    await expect(edit).toBeFocused();
+    await expect(read).toHaveText('Persona de Prueba');
+    await expect(field).toBeHidden();
+    await expect(field).toHaveValue('Persona de Prueba');
+    await expect(email).toHaveText('demo@example.com');
+    const username = page.locator('#perfil-username-field');
+    if(role==='superadmin'){
+      await expect(username).toBeVisible();
+      await expect(page.locator('#perfil-username-lectura')).toHaveText('perfil_ficticio');
+      await expect(page.locator('#perfil-username')).toBeHidden();
+    } else await expect(username).toBeHidden();
+    expect(await page.evaluate(()=>window.writes||0)).toBe(0);
+  });
+}
