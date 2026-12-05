@@ -264,10 +264,11 @@ html:root body.tt-home-premium #hero .tt-hero-composition {
   padding-inline: var(--tt-shell-start) var(--tt-shell-end);
 }
 
-/* El dock lateral de un teléfono girado conserva su espacio táctil. */
-@media (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+/* La composición corta reserva el carril de controles flotantes, también
+   en teléfonos girados que superan el breakpoint de navegación móvil. */
+@media (max-height: 500px) and (orientation: landscape) {
   html:root body.tt-home-premium #hero .tt-hero-composition {
-    padding-inline: var(--tt-shell-start) max(96px, var(--tt-shell-end));
+    padding-inline: max(18px, var(--tt-shell-start)) max(96px, var(--tt-shell-end));
   }
 }
 
@@ -280,10 +281,15 @@ html:root body.tt-home-premium:not(:has(.adm-main)) :is(.tt-trust-bar, .tt-best-
 }
 
 body.tt-home-premium .tt-trust-bar { padding-block: clamp(10px, 1.6vw, 22px); }
+/* Las tarjetas requieren su propio aire táctil incluso con un borde de
+   navegación más compacto. Las pantallas grandes retienen todo el riel útil. */
+html:root body.tt-home-premium:not(:has(.adm-main)) .tt-trust-bar > .container {
+  padding-inline: max(16px, var(--tt-shell-start)) max(16px, var(--tt-shell-end));
+}
 body.tt-home-premium .tt-trust-grid {
   max-inline-size: none;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1vw, 18px);
+  gap: clamp(14px, 1vw, 18px);
 }
 body.tt-home-premium .tt-trust-desc { max-inline-size: 32ch; margin-inline: auto; }
 @media (max-width: 767px) {

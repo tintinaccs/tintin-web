@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "5b4870b9bd9de85cd138fe3a1177b5ed905eefa66bffe40bd90b60bb0f1c5763",
+  "sourceFingerprint": "3fec53cc14fd5925eece41f932893ae0f05d8bba8556b1b3fff0b934e486456a",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1874,
     "textFiles": 1721,
-    "totalBytes": 63310708,
+    "totalBytes": 63311242,
     "pages": 19,
     "modules": 1231
   },
@@ -16503,7 +16503,7 @@
         "client"
       ],
       "bytes": 48165,
-      "sha256": "888f348ba74b85caef84887bb6b799693ef1d4faea6ea25cac71f324bf322718",
+      "sha256": "157583fa63ded3fac15c279641462e9c5f50e4ca4859acd9a63c83236ce8002f",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -16651,7 +16651,7 @@
       ],
       "styles": [
         {
-          "raw": "css/generated/inicio.css?v=tintin-home-79c783b85d7cd180",
+          "raw": "css/generated/inicio.css?v=tintin-home-9514abe4ab4997f5",
           "target": "css/generated/inicio.css",
           "line": 75
         },
@@ -16731,7 +16731,7 @@
           "line": 105
         },
         {
-          "raw": "css/pages/home/edicion-editorial-inicio.css?v=tintin-20261205-inicio-ancho-1",
+          "raw": "css/pages/home/edicion-editorial-inicio.css?v=tintin-20261205-inicio-ancho-2",
           "target": "css/pages/home/edicion-editorial-inicio.css",
           "line": 106
         },
@@ -17636,7 +17636,7 @@
           "exists": true
         },
         {
-          "raw": "css/generated/inicio.css?v=tintin-home-79c783b85d7cd180",
+          "raw": "css/generated/inicio.css?v=tintin-home-9514abe4ab4997f5",
           "target": "css/generated/inicio.css",
           "line": 75,
           "exists": true
@@ -17732,7 +17732,7 @@
           "exists": true
         },
         {
-          "raw": "css/pages/home/edicion-editorial-inicio.css?v=tintin-20261205-inicio-ancho-1",
+          "raw": "css/pages/home/edicion-editorial-inicio.css?v=tintin-20261205-inicio-ancho-2",
           "target": "css/pages/home/edicion-editorial-inicio.css",
           "line": 106,
           "exists": true
@@ -66084,7 +66084,7 @@
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
       "bytes": 7356,
-      "sha256": "418aab54ee9b1afaad9e53145eed138aa7a9ab019ec5306b1f53f260a497b695"
+      "sha256": "512203a3f1a8c010a8b3aba24f7b3a6ef750c97cf8289fa662fadaf36d1b3182"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66096,7 +66096,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "7a9ea840c8999e5e208d62e2d1bbf5d6950b4c3b17ded79442da6df7902dfe8e"
+      "sha256": "c4b3a045fbb286f83e1cd24d4f9a80f0c9d0708d3d43ca4f687f331522f1f571"
     },
     {
       "path": "config/public-site.json",
@@ -66473,8 +66473,8 @@
     {
       "path": "css/generated/inicio.css",
       "extension": ".css",
-      "bytes": 340287,
-      "sha256": "79c783b85d7cd180cead95d2f67d5eed4e8cab7ac44a5a2e1c3f95b308dbe4dc"
+      "bytes": 340430,
+      "sha256": "9514abe4ab4997f50034de85777dec78d239fb4645b4360cccf6a32ab37b29e4"
     },
     {
       "path": "css/generated/login-2.css",
@@ -66587,8 +66587,8 @@
     {
       "path": "css/pages/home/edicion-editorial-inicio.css",
       "extension": ".css",
-      "bytes": 13517,
-      "sha256": "4a5b06276d02a34caa17cbb32ebf88e0302c6d41ec353ece33119f74d7486d62"
+      "bytes": 13908,
+      "sha256": "68abd6b202bdecf60572326622a66f15f412eee4dc5f928b7df5bc863599f6f8"
     },
     {
       "path": "css/pages/home/hero-bienvenida-inicio.css",
@@ -69000,7 +69000,7 @@
       "path": "index.html",
       "extension": ".html",
       "bytes": 48165,
-      "sha256": "888f348ba74b85caef84887bb6b799693ef1d4faea6ea25cac71f324bf322718"
+      "sha256": "157583fa63ded3fac15c279641462e9c5f50e4ca4859acd9a63c83236ce8002f"
     },
     {
       "path": "js/admin/admin-app.js",
@@ -72180,7 +72180,7 @@
       "path": "scripts/cache-version-baseline.json",
       "extension": ".json",
       "bytes": 84148,
-      "sha256": "f97a3df7c387d6a289e8bd2c832495db22a62dd8499906b598564a5693f46ac8"
+      "sha256": "d3ffa1497af5a5a96a9febd7b7c497fb401af2841ba21117f906f5971ef294ce"
     },
     {
       "path": "scripts/ci-commands.js",
