@@ -38,4 +38,20 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
   });
 }
 
-for(const reducedMotion of ['no-preference','reduce'])test('el contenido permanece visible al volver: '+reducedMotion,async({page})=>{await page.emulateMedia({reducedMotion});await page.goto('/',{waitUntil:'load'});await page.waitForFunction(()=>window.TintinGlobalScrollRevealBooted);if(reducedMotion==='no-preference')await page.waitForSelector('.tt-auto-reveal');await page.evaluate(async()=>{window.scrollTo(0,document.body.scrollHeight);await new Promise(requestAnimationFrame);window.scrollTo(0,0);await new Promise(requestAnimationFrame);});await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.effect?.target?.classList?.contains('tt-auto-reveal')).map(a=>a.finished.catch(()=>{})));});const state=await page.locator(reducedMotion==='reduce'?'.tt-hero,.tt-footer':'section.tt-auto-reveal,.tt-footer.tt-auto-reveal').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>({opacity:getComputedStyle(n).opacity,identity:new DOMMatrixReadOnly(getComputedStyle(n).transform).isIdentity})));expect(state.length).toBeGreaterThan(0);expect(state.every(n=>n.opacity==='1'&&n.identity)).toBe(true);});
+for (const reducedMotion of ['no-preference','reduce']) test('el contenido permanece visible al volver: ' + reducedMotion, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.TintinHomePremiumBooted);
+  await page.evaluate(async () => {
+    scrollTo(0, document.body.scrollHeight);
+    await new Promise(requestAnimationFrame);
+    scrollTo(0, 0);
+    await new Promise(requestAnimationFrame);
+  });
+  const state = await page.locator('main > section, .tt-footer').evaluateAll(nodes => nodes.filter(n => n.getClientRects().length).map(n => ({
+    opacity: getComputedStyle(n).opacity,
+    identity: new DOMMatrixReadOnly(getComputedStyle(n).transform).isIdentity
+  })));
+  expect(state.length).toBeGreaterThan(0);
+  expect(state.every(n => n.opacity === '1' && n.identity)).toBe(true);
+});

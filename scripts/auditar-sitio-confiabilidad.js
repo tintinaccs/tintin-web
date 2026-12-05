@@ -212,13 +212,15 @@ check('El rosa principal cumple contraste AA sobre blanco',
 check('Los renderers principales escapan texto almacenado',
   main.includes('function escapeHtml(value)') &&
   admin.includes('function escapeHtmlAdmin(value)'));
-check('El reveal conserva contenido visible al volver, es liviano y procesa solo nodos agregados',
-  !scrollReveal.includes('function hideForRepeat(element)') &&
-  scrollReveal.includes('observer.unobserve(entry.target)') &&
-  scrollReveal.includes('.tt-auto-reveal{opacity:1;') &&
-  scrollReveal.includes("element.classList.add('tt-visible')") &&
-  scrollReveal.includes('scheduleScan(node)') &&
-  !scrollReveal.includes('filter:blur'));
+const homeEntrance = read('js/pages/home/inicio-premium.js');
+check('La entrada es decorativa, única y no depende del scroll ni oculta secciones',
+  !/IntersectionObserver|MutationObserver|querySelectorAll|\.animate\(/.test(scrollReveal) &&
+  homeEntrance.includes("hero.querySelector('.tt-hero-brand')") &&
+  homeEntrance.includes('window.TintinHomePremiumBooted') &&
+  homeEntrance.includes('prefers-reduced-motion') &&
+  homeEntrance.includes("window.addEventListener('pagehide', stop") &&
+  !homeEntrance.includes('opacity: 0,') &&
+  !loader.includes('bootPageEntry();'));
 check('Las imágenes dinámicas reciben carga diferida y prioridad automática',
   imagePerformance.includes("image.loading = priority ? 'eager' : 'lazy'") &&
   imagePerformance.includes("image.decoding = 'async'") &&

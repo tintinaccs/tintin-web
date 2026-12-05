@@ -639,23 +639,22 @@ for (const [width, height] of [[320,375],[320,700],[390,844],[667,375],[768,1024
   });
 }
 
-test('el dropup anima, permite cambiar durante el cierre y libera el fondo', async ({ page }) => {
+test('el dropup abre sin espera, permite cambiar durante el cierre y libera el fondo', async ({ page }) => {
   await mockGuestNavigation(page);
   await openPublicPage(page,{width:390,height:844},'/envios');
-  await page.evaluate(() => {
-    window.__sheetFrames = [];
+  const opening = await page.locator('#tabbar-tienda').evaluate(trigger => {
     const element = document.getElementById('collections-sheet');
+    let animations = 0;
     const animate = element.animate.bind(element);
-    element.animate = (frames, options) => {
-      window.__sheetFrames.push(frames);
-      return animate(frames, options);
-    };
+    element.animate = (...args) => { animations++; return animate(...args); };
+    trigger.click();
+    return { state: window.TintinSurfaceController.state, opacity: getComputedStyle(element).opacity, animations };
   });
-  await page.locator('#tabbar-tienda').click();
-  await expect.poll(() => page.evaluate(() => window.__sheetFrames.flat().some(k => k.translate === '0 100%'))).toBe(true);
-  await expect.poll(() => page.evaluate(() => window.TintinSurfaceController.state)).toBe('open');
-  await page.locator('#tabbar-search').click();
-  await page.locator('#tabbar-cuenta').click();
+  expect(opening).toEqual({ state: 'open', opacity: '1', animations: 0 });
+  await page.evaluate(() => {
+    document.getElementById('tabbar-search').click();
+    document.getElementById('tabbar-cuenta').click();
+  });
   await expect.poll(() => page.evaluate(() => [window.TintinSurfaceController.surface,window.TintinSurfaceController.state])).toEqual(['account','open']);
   await expect(page.locator('[data-tt-surface].open')).toHaveCount(1);
   for (const key of ['Tab', 'Shift+Tab']) {

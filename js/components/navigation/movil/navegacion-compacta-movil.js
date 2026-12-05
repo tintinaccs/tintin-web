@@ -13,18 +13,19 @@
   let lastY = Math.max(0, scrollY || 0);
   let frame = 0;
   let initialized = false;
+  let compactState = false;
 
   const surfaceIsOpen = () => Boolean(document.querySelector(OPEN_SURFACE));
 
   function setCompact(compact) {
-    const next = Boolean(compact && mobile.matches && !surfaceIsOpen());
-    const changed = nav.classList.toggle('tt-tabbar-compact', next);
+    const next = Boolean(compact && mobile.matches);
+    if (next === compactState) return;
+    compactState = next;
+    nav.classList.toggle('tt-tabbar-compact', next);
     nav.dataset.ttCompact = next ? 'true' : 'false';
-    if (changed) {
-      nav.dispatchEvent(new CustomEvent('tintin:mobile-nav-size-change', {
-        detail: { compact: next },
-      }));
-    }
+    nav.dispatchEvent(new CustomEvent('tintin:mobile-nav-size-change', {
+      detail: { compact: next },
+    }));
   }
 
   function update() {
@@ -49,7 +50,7 @@
     frame = requestAnimationFrame(update);
   }
 
-  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('scroll', () => { if (mobile.matches) schedule(); }, { passive: true });
   addEventListener('orientationchange', schedule, { passive: true });
   mobile.addEventListener?.('change', () => {
     lastY = Math.max(0, scrollY || 0);

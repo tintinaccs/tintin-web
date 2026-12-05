@@ -1,13 +1,8 @@
-/* One entrance per document. The head bootstrap protects the first paint;
-   the deferred controller reveals the photograph only after download/decode. */
+/* Entrada de marca única y decorativa. El HTML ya nace visible e interactivo. */
 (function () {
   'use strict';
   if (window.TintinHomePremiumBooted) return;
   window.TintinHomePremiumBooted = true;
-  const root = document.documentElement;
-  const pending = ['tt-home-reveal-pending', 'tt-home-art-pending'];
-  const prepared = root.hasAttribute('data-tt-home-reveal');
-  if (!prepared) root.classList.add(...pending);
 
   function waitForArt(image) {
     return new Promise(resolve => {
@@ -48,76 +43,44 @@
 
   function boot() {
     const hero = document.querySelector('#hero[data-tt-banner="suitcase-20261104"]');
-    if (!hero) { root.classList.remove(...pending); return; }
-    document.body.classList.add('tt-home-premium');
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const animations = new Set();
-    let entered = prepared && !root.classList.contains('tt-home-reveal-pending');
-    let artEntered = false, ready = false, artReady = false, visible = true;
-    const finish = () => { animations.forEach(animation => animation.cancel()); animations.clear(); };
-    const items = [
-      ['.tt-hero-symbol', 650, 0, 12, .97],
-      ['.tt-hero-wordmark', 650, 90, 14, 1],
-      ['.tt-hero-title', 750, 180, 16, 1],
-      ['.tt-hero-subtitle', 600, 270, 12, 1],
-      ['.tt-hero-cta', 550, 350, 10, 1],
-      ['.tt-hero-link', 550, 420, 10, 1],
-    ];
-    function animate([selector, duration, delay, offset, scale]) {
-      const element = hero.querySelector(selector);
-      if (!element || preference.matches || typeof element.animate !== 'function') return;
-      try {
-        const animation = element.animate([
-          { opacity: 0, transform: `translateY(${offset}px) scale(${scale})` },
-          { opacity: 1, transform: 'translateY(0) scale(1)' }
-        ], { duration, delay, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-        animations.add(animation);
-        animation.finished.then(() => { animation.cancel(); animations.delete(animation); }).catch(() => animations.delete(animation));
-      } catch { /* Unsupported motion leaves the final, readable frame. */ }
-    }
-    function enter() {
-      if (!ready || !visible || document.hidden) return;
-      if (!entered) {
-        entered = true;
-        items.forEach(animate);
-        root.classList.remove('tt-home-reveal-pending');
+    const root = document.documentElement;
+    if (!hero) { root.classList.remove('tt-home-art-pending'); return; }
+    const picture = hero.querySelector('.tt-hero-suitcase');
+    waitForArt(picture?.querySelector('img')).then(decoded => {
+      if (!decoded) {
+        picture?.setAttribute('data-tt-image-error', '');
+        picture?.setAttribute('aria-hidden', 'true');
       }
-      if (artReady && !artEntered) {
-        artEntered = true;
-        animate(['.tt-hero-suitcase', 1000, 100, 20, .96]);
-        root.classList.remove('tt-home-art-pending');
-      }
-    }
-    preference.addEventListener('change', () => { if (preference.matches) finish(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); else enter(); });
-    addEventListener('pagehide', finish);
-    addEventListener('pageshow', enter);
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      if (!visible) finish(); else enter();
-    }).observe(hero);
-    const art = hero.querySelector('.tt-hero-suitcase');
-    const artwork = waitForArt(art?.querySelector('img')).then(success => {
-      artReady = success;
-      if (!success) {
-        art?.setAttribute('data-tt-image-error', '');
-        art?.setAttribute('aria-hidden', 'true');
-        root.classList.remove('tt-home-art-pending');
-      }
-      enter();
+      root.classList.remove('tt-home-art-pending');
     });
-    const loader = import('../../quality/espera-cargador.js?v=tintin-20260716-cloudinary-fix-1').then(module => module.waitForLoaderHidden()).catch(() => {});
-    // Keep navigation and copy usable on a slow/broken image request. This
-    // deadline releases only the copy; the photograph always waits for decode.
-    let timer;
-    const copyDeadline = new Promise(resolve => { timer = setTimeout(resolve, 1500); });
-    artwork.then(() => clearTimeout(timer));
-    Promise.all([loader, Promise.race([artwork, copyDeadline])]).then(() => { ready = true; enter(); });
+    const brand = hero.querySelector('.tt-hero-brand');
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const firstPaint = performance.getEntriesByName('first-contentful-paint')[0]?.startTime;
+    if (firstPaint !== undefined && performance.now() - firstPaint > 500) return;
+    if (!brand?.animate || preference.matches || document.hidden || window.scrollY > 24) return;
+
+    // Sin estado previo ni fill persistente. Una carga lenta no oculta enlaces
+    // ni hace que la portada aparezca de nuevo después de haber comenzado a usarla.
+    const animation = brand.animate([
+      { opacity: .8, transform: 'translateY(4px)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 200, easing: 'ease-out' });
+    const stop = () => animation.cancel();
+    const stopOnPreference = event => { if (event.matches) stop(); };
+    const stopWhenHidden = () => { if (document.hidden) stop(); };
+    const clear = () => {
+      window.removeEventListener('pagehide', stop);
+      window.removeEventListener('scroll', stop);
+      preference.removeEventListener?.('change', stopOnPreference);
+      document.removeEventListener('visibilitychange', stopWhenHidden);
+    };
+    window.addEventListener('pagehide', stop, { once: true });
+    window.addEventListener('scroll', stop, { once: true, passive: true });
+    preference.addEventListener?.('change', stopOnPreference);
+    document.addEventListener('visibilitychange', stopWhenHidden);
+    animation.finished.then(clear, clear);
   }
-  function start() {
-    try { boot(); }
-    catch { root.classList.remove(...pending); }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
 })();

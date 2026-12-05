@@ -32,7 +32,7 @@ async function open(page, options = {}) {
   await page.locator('#hero').waitFor({ state: 'attached' });
   await page.waitForFunction(()=>[...document.querySelectorAll('link[rel="stylesheet"]')].every(l=>l.sheet));
   await page.evaluate(()=>document.body.classList.add('tt-public-shell-mounted','tt-home-runtime-ready'));
-  await page.evaluate(()=>document.fonts.ready);
+  if (!options.artGate && !options.runtimeGate) await page.evaluate(()=>document.fonts.ready);
 }
 for(const [width,height] of [[844,320],[844,390],[1306,630],[320,568],[375,812],[390,844],[430,932],[568,320],[768,1024],[820,1180],[1024,768],[1024,1366],[1120,840],[1280,720],[1440,900],[1920,1080]]) {
   test(`estructura sin recortes, marca plana y sin Colecciones · ${width}x${height}`,async({page},testInfo)=>{
@@ -78,9 +78,9 @@ test('recurso original del maletín disponible y decodificable antes de publicar
 test('movimiento de entrada una vez, sin parallax y cancelable por preferencia',async({page})=>{
   await open(page);await page.evaluate(()=>{const native=Element.prototype.animate;window.heroEntrances=0;Element.prototype.animate=function(...args){if(this.closest('#hero'))window.heroEntrances++;return native.apply(this,args)}});
   await page.addScriptTag({url:'https://layout.test/js/pages/home/inicio-premium.js'});
-  await expect.poll(()=>page.evaluate(()=>window.heroEntrances)).toBe(7);
+  await expect.poll(()=>page.evaluate(()=>window.heroEntrances)).toBe(1);
   await page.emulateMedia({reducedMotion:'reduce'});expect(await page.locator('#hero').evaluate(e=>e.getAnimations({subtree:true}).length)).toBe(0);
-  await page.evaluate(()=>scrollTo(0,1200));await page.evaluate(()=>scrollTo(0,0));await page.emulateMedia({reducedMotion:'no-preference'});expect(await page.evaluate(()=>window.heroEntrances)).toBe(7);
+  await page.evaluate(()=>scrollTo(0,1200));await page.evaluate(()=>scrollTo(0,0));await page.emulateMedia({reducedMotion:'no-preference'});expect(await page.evaluate(()=>window.heroEntrances)).toBe(1);
   expect(await page.locator('.tt-hero-suitcase').evaluate(e=>getComputedStyle(e).transform)).toBe('none');
 });
 test('sin JavaScript y con movimiento reducido el contenido empieza visible',async({browser})=>{
@@ -114,7 +114,7 @@ test('el título conserva la misma fuente y color cuando el editor actualiza sus
 });
 
 
-for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080],[2560,1440]]) test(`foto pendiente no aparece a medias y revela completa · ${width}x${height}`, async ({ page }) => {
+for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024],[1024,768],[1440,900],[1920,1080],[2560,1440]]) test(`foto pendiente conserva espacio y no bloquea las acciones · ${width}x${height}`, async ({ page }) => {
   await page.setViewportSize({ width, height });
   let release;
   const artGate = new Promise(resolve => { release = resolve; });
@@ -123,6 +123,7 @@ for (const [width, height] of [[320,568],[390,844],[844,390],[768,1024],[1024,76
     const picture = page.locator('.tt-hero-suitcase');
     await expect(picture).toHaveCSS('visibility', 'hidden');
     const reserved = await picture.boundingBox();
+    await expect(page.locator('.tt-hero-cta')).toBeVisible();
     // Superar el antiguo corte de1500ms no autoriza pintar una foto incompleta.
     await page.waitForTimeout(1800);
     await expect(picture).toHaveCSS('visibility', 'hidden');
@@ -164,7 +165,8 @@ test('descarga completa todavía espera decode antes de empezar el reveal', asyn
   expect(await page.evaluate(() => window.heroPhotoFrames)).toEqual([]);
   await page.evaluate(() => window.releaseHeroDecode());
   await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'visible');
-  expect(await page.evaluate(() => window.heroPhotoFrames)).toEqual([{ decoded: true, complete: true, first: { opacity: 0, transform: 'translateY(20px) scale(0.96)' } }]);
+  expect(await page.evaluate(() => window.heroDecodeFinished)).toBe(true);
+  expect(await page.evaluate(() => window.heroPhotoFrames)).toEqual([]);
 });
 
 for (const width of [390,1440]) test(`movimiento reducido espera la foto y aparece sin desplazamiento · ${width}`, async ({ page }) => {
@@ -174,6 +176,7 @@ for (const width of [390,1440]) test(`movimiento reducido espera la foto y apare
   const artGate = new Promise(resolve => { release = resolve; });
   try {
     await open(page, { runtime: true, artGate });
+    await expect(page.locator('.tt-hero-cta')).toBeVisible();
     await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'hidden');
     release();
     await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'visible');
@@ -201,6 +204,7 @@ test('cambiar de orientación mientras descarga revela sólo la imagen seleccion
   try {
     await open(page, { runtime: true, artGate });
     await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.locator('.tt-hero-cta')).toBeVisible();
     await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'hidden');
     release();
     await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'visible');
@@ -212,7 +216,7 @@ test('cambiar de orientación mientras descarga revela sólo la imagen seleccion
 });
 
 
-test('controlador lento mantiene la foto oculta y no repite el texto ya disponible', async ({ page }) => {
+test('controlador y foto lentos no bloquean ni animan el texto al llegar', async ({ page }) => {
   let releaseRuntime, releaseArt;
   const runtimeGate = new Promise(resolve => { releaseRuntime = resolve; });
   const artGate = new Promise(resolve => { releaseArt = resolve; });
@@ -220,23 +224,20 @@ test('controlador lento mantiene la foto oculta y no repite el texto ya disponib
     const native = Element.prototype.animate;
     window.heroLateAnimations = [];
     Element.prototype.animate = function (...args) {
-      if (this.closest('#hero')) window.heroLateAnimations.push(this.matches('.tt-hero-suitcase') ? 'photo' : 'copy');
+      if (this.closest('#hero')) window.heroLateAnimations.push(this.className);
       return native.apply(this, args);
     };
   });
   try {
     await open(page, { runtime: true, runtimeGate, artGate });
-    await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'hidden');
-    await page.waitForTimeout(4500);
     await expect(page.locator('.tt-hero-cta')).toBeVisible();
-    await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'hidden');
+    await expect(page.locator('.tt-hero-title')).toHaveCSS('opacity', '1');
     releaseRuntime();
     await page.waitForFunction(() => window.TintinHomePremiumBooted);
-    await expect(page.locator('.tt-hero-title')).toHaveCSS('opacity', '1');
-    await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'hidden');
+    await expect(page.locator('.tt-hero-cta')).toBeVisible();
     releaseArt();
-    await expect(page.locator('.tt-hero-suitcase')).toHaveCSS('visibility', 'visible');
-    expect(await page.evaluate(() => window.heroLateAnimations)).toEqual(['photo']);
+    await expect.poll(() => page.locator('.tt-hero-suitcase img').evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    expect(await page.evaluate(() => window.heroLateAnimations)).toEqual(['tt-hero-brand']);
   } finally { releaseRuntime(); releaseArt(); }
 });
 

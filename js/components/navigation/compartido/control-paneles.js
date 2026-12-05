@@ -5,6 +5,7 @@
   if (window.TintinSurfaceController) return;
 
   const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  const INSTANT_MENUS = new Set(['desktop-shop', 'tablet-menu', 'mobile-shop']);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   class SurfaceController {
@@ -23,15 +24,18 @@
       this.backdrop = null;
       this.morphLayer = null;
       this.resizeFrame = 0;
+      this.viewportScrollFrame = 0;
+      this.viewportSignature = '';
       this.onKeyDown = this.onKeyDown.bind(this);
       this.onClick = this.onClick.bind(this);
       this.onResize = this.onResize.bind(this);
+      this.onViewportScroll = this.onViewportScroll.bind(this);
       document.addEventListener('keydown', this.onKeyDown);
       document.addEventListener('click', this.onClick, true);
       addEventListener('resize', this.onResize, { passive: true });
       addEventListener('orientationchange', this.onResize, { passive: true });
       window.visualViewport?.addEventListener('resize', this.onResize, { passive: true });
-      window.visualViewport?.addEventListener('scroll', this.onResize, { passive: true });
+      window.visualViewport?.addEventListener('scroll', this.onViewportScroll, { passive: true });
       this.syncViewport();
       // Privacidad es una superficie propia, por encima del panel, incluso si llega tarde.
       if (document.body) new MutationObserver(records => {
@@ -71,17 +75,29 @@
       const viewport = window.visualViewport;
       const html = document.documentElement;
       const style = html.style;
-      const shortSearch = this.surface === 'search' && this.getBreakpoint() === 'mobile'
-        && (viewport?.height || innerHeight) < 320;
-      html.toggleAttribute('data-tt-panel-short', shortSearch);
-      style.setProperty('--tt-panel-viewport-height', `${viewport?.height || innerHeight}px`);
-      style.setProperty('--tt-panel-viewport-top', `${viewport?.offsetTop || 0}px`);
-      // Reservar la barra visible también con teclado: sus coordenadas y las
-      // del panel proceden del mismo viewport, sin capas que oculten productos.
+      const height = viewport?.height || innerHeight;
+      const top = viewport?.offsetTop || 0;
+      const shortSearch = this.surface === 'search' && this.getBreakpoint() === 'mobile' && height < 320;
       const inset = !viewport || (viewport.scale || 1) !== 1 ? 0
-        : Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
+        : Math.max(0, innerHeight - height - top);
+      const signature = `${height}/${top}/${inset}/${shortSearch}`;
+      if (signature === this.viewportSignature) return;
+      this.viewportSignature = signature;
+      html.toggleAttribute('data-tt-panel-short', shortSearch);
+      style.setProperty('--tt-panel-viewport-height', `${height}px`);
+      style.setProperty('--tt-panel-viewport-top', `${top}px`);
+      // Mantener espacio para el teclado sin recalcular todo el documento
+      // cuando un desplazamiento no cambia la geometría de la superficie.
       style.setProperty('--tt-panel-keyboard-inset', `${inset}px`);
       style.setProperty('--tt-panel-nav-space', `calc(${shortSearch ? 72 : 108}px + env(safe-area-inset-bottom))`);
+    }
+
+    onViewportScroll() {
+      if (this.surface === 'none' || this.viewportScrollFrame) return;
+      this.viewportScrollFrame = requestAnimationFrame(() => {
+        this.viewportScrollFrame = 0;
+        if (this.surface !== 'none') this.syncViewport();
+      });
     }
 
     onResize() {
@@ -231,8 +247,9 @@
     syncModalAccessibility() {
       const config = this.registry.get(this.surface);
       if (!config?.modal) return;
-      if (config.element.hasAttribute('aria-modal')) config.element.setAttribute('aria-modal', String(!this.getMobileNavigation() && !this.getPrivacySurface()));
-      if (!this.getPrivacySurface() && document.activeElement === document.body) this.focusFirst(config);
+      const privacy = this.getPrivacySurface();
+      if (config.element.hasAttribute('aria-modal')) config.element.setAttribute('aria-modal', String(!this.getMobileNavigation() && !privacy));
+      if (!privacy && document.activeElement === document.body) this.focusFirst(config);
     }
 
     setBackgroundInert(activeElement, inert) {
@@ -292,15 +309,14 @@
       if (config.beforeOpen) await config.beforeOpen({ trigger: this.trigger, controller: this });
       if (token !== this.operation) return false;
 
-      config.element.classList.add('open', 'tt-surface-preparing');
+      const instantMenu = INSTANT_MENUS.has(name);
+      config.element.classList.add('open');
+      if (!instantMenu) config.element.classList.add('tt-surface-preparing');
       config.element.closest('.tt-nav-dropdown')?.classList.add('open');
       config.element.setAttribute('aria-hidden', 'false');
       this.setExpanded(config, true);
 
       if (config.modal) {
-        if (config.element.hasAttribute('aria-modal')) {
-          config.element.setAttribute('aria-modal', String(!this.getMobileNavigation()));
-        }
         this.setBackdrop(true, name);
         this.lockScroll();
         this.setBackgroundInert(config.element, true);
@@ -310,13 +326,15 @@
       // Safari requiere enfocar durante el gesto que abrió la búsqueda.
       // No esperar la animación ni volver a mover el cursor al terminarla.
       if (name === 'search') this.focusFirst(config);
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      await this.animateMorph(this.trigger, config.element, true, token);
-      if (token !== this.operation) return false;
+      if (!instantMenu) {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        await this.animateMorph(this.trigger, config.element, true, token);
+        if (token !== this.operation) return false;
 
-      config.element.classList.remove('tt-surface-preparing');
-      await this.animateSurface(config.element, true);
-      if (token !== this.operation) return false;
+        config.element.classList.remove('tt-surface-preparing');
+        await this.animateSurface(config.element, true);
+        if (token !== this.operation) return false;
+      }
       this.state = 'open';
       if (!config.element.contains(document.activeElement) && (config.modal || this.trigger?.matches?.(':focus-visible'))) this.focusFirst(config);
       config.afterOpen?.({ trigger: this.trigger, controller: this });
@@ -341,7 +359,7 @@
 
       await config?.beforeClose?.({ reason, controller: this });
       if (!preserveOperation && token !== this.operation) return false;
-      if (config) {
+      if (config && !INSTANT_MENUS.has(name)) {
         await this.animateMorph(returnTarget, config.element, false, token);
         if (token !== this.operation) return false;
         await this.animateSurface(config.element, false);

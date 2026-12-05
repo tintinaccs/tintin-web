@@ -44,6 +44,10 @@
     initialized = true;
     injectStyles();
 
+    const breakpoint = window.matchMedia?.('(min-width: 768px)');
+    const focusInHeader = () => headers.some(header => header.contains(document.activeElement));
+    let compactState;
+    let hiddenState;
     let lastY = window.scrollY || document.documentElement.scrollTop || 0;
     let ticking = false;
     let resizeFrame = 0;
@@ -51,12 +55,7 @@
     const DELTA = 6;
 
     function isDesktopTablet() {
-      return window.matchMedia ? window.matchMedia('(min-width: 768px)').matches : window.innerWidth >= 768;
-    }
-
-    function focusIsInsideHeader() {
-      const active = document.activeElement;
-      return !!active && headers.some(header => header.contains(active));
+      return breakpoint?.matches ?? (window.innerWidth >= 768);
     }
 
     function shouldKeepVisible() {
@@ -68,20 +67,26 @@
         document.documentElement.classList.contains('tt-surface-locked') ||
         document.documentElement.classList.contains('tt-scroll-locked') ||
         document.documentElement.classList.contains('tt-welcome-scroll-locked') ||
-        focusIsInsideHeader()
+        focusInHeader()
       );
     }
 
     function showHeader() {
+      if (hiddenState === false) return;
+      hiddenState = false;
       headers.forEach(header => header.classList.remove('tt-header-hidden-desktop'));
     }
 
     function markCompact(y) {
       const compact = y > 24;
+      if (compact === compactState) return;
+      compactState = compact;
       headers.forEach(header => header.classList.toggle('tt-header-compact', compact));
     }
 
     function hideHeader() {
+      if (hiddenState === true) return;
+      hiddenState = true;
       headers.forEach(header => header.classList.add('tt-header-hidden-desktop'));
     }
 
@@ -110,7 +115,7 @@
     }
 
     function requestTick() {
-      if (ticking) return;
+      if (ticking || !isDesktopTablet()) return;
       ticking = true;
       requestAnimationFrame(updateFromScroll);
     }
