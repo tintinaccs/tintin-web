@@ -717,7 +717,10 @@ export async function getStoreAccessConfigFromRest({ fresh = false } = {}) {
       if (payload.exists === false) {
         return rememberConfig(normalizeStoreAccessConfig({}, 'missing'));
       }
-      return rememberConfig(normalizeStoreAccessConfig(payload.data, 'ok'));
+      // Un 200 JSON no confirma la tienda si falta el campo de apertura.
+      if (typeof payload.data?.storeOpen === 'boolean') {
+        return rememberConfig(normalizeStoreAccessConfig(payload.data, 'ok'));
+      }
     }
   } catch {}
   // Una promesa rechazada o sin respuesta no puede envenenar los reintentos
@@ -725,7 +728,7 @@ export async function getStoreAccessConfigFromRest({ fresh = false } = {}) {
   if (window.__TINTIN_STORE_GATE_REST_PROMISE__ === sharedRequest) delete window.__TINTIN_STORE_GATE_REST_PROMISE__;
 
   const document = await getPublicDocumentRest('settings/storeGate');
-  if (!document) return null;
+  if (typeof document?.data?.storeOpen !== 'boolean') return null;
   return rememberConfig(normalizeStoreAccessConfig(document.data, 'ok'));
 }
 

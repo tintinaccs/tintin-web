@@ -26,3 +26,11 @@ test('REST confirmado resuelve sin esperar un SDK detenido',async()=>{
   const f=fixture({api:async()=>({ok:true,json:async()=>({ok:true,resource:'storeGate',data:{storeOpen:false}})})});
   const cfg=await f.context.read();assert.equal(cfg.storeOpen,false);assert.equal(cfg.__storeConfigStatus,'ok');
 });
+test('una respuesta pública sin storeOpen no abre ni cierra la tienda por error',async()=>{
+ const malformed=fixture({api:async()=>({ok:true,json:async()=>({ok:true,resource:'storeGate',items:[]})}),rest:async()=>({data:{storeOpen:'false'}})});
+ assert.equal(await malformed.context.rest(),null);
+ assert.equal(malformed.window.__TINTIN_STORE_GATE_REST_PROMISE__,undefined);
+ const fallback=fixture({api:async()=>({ok:true,json:async()=>({ok:true,resource:'storeGate'})}),rest:async()=>({data:{storeOpen:false}})});
+ const result=await fallback.context.rest();
+ assert.equal(result.__storeConfigStatus,'ok');assert.equal(result.storeOpen,false);
+});

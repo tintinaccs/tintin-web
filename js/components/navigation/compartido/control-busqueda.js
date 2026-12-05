@@ -13,6 +13,7 @@ let timer = 0;
 let activeIndex = -1;
 let loadPromise = null;
 let catalogLoaded = false;
+let catalogError = false;
 let catalogSignature = '';
 let loadGeneration = 0;
 
@@ -155,6 +156,14 @@ function hideResultsContainer(results) {
   document.getElementById('search-input')?.setAttribute('aria-expanded', 'false');
 }
 
+function showCatalogError(results) {
+  showResultsContainer(results);
+  // Dos consumidores pueden avisar el mismo fallo: dejar el botón y su foco donde están.
+  if (!results.querySelector('.tt-search-state--error')) {
+    results.replaceChildren(stateNode('No pudimos cargar el catálogo. Volvé a intentar.', { error: true, retry: true }));
+  }
+}
+
 function renderResults(query) {
   const results = document.getElementById('search-results');
   const input = document.getElementById('search-input');
@@ -164,9 +173,12 @@ function renderResults(query) {
   if (clear) clear.hidden = !input.value;
   activeIndex = -1;
   input.removeAttribute('aria-activedescendant');
-  results.replaceChildren();
-
   const cleaned = String(query || '').trim();
+  if (cleaned && !catalogLoaded && catalogError) {
+    showCatalogError(results);
+    return;
+  }
+  results.replaceChildren();
   if (!cleaned) {
     hideResultsContainer(results);
     return;
@@ -195,6 +207,7 @@ function renderResults(query) {
 
 export function syncSearchCatalog(products) {
   const catalog = Array.isArray(products) ? products : [];
+  catalogError = false;
   // El mismo single-flight puede publicar a varios consumidores. No destruir
   // los resultados ni su scroll cuando vuelve a llegar el mismo snapshot.
   const signature = JSON.stringify(catalog);
@@ -257,6 +270,7 @@ function setActiveResult(nextIndex) {
 
 async function ensureProducts(force = false) {
   if (loadPromise && !force) return loadPromise;
+  if (force) catalogError = false;
   const generation = ++loadGeneration;
 
   const results = document.getElementById('search-results');
@@ -279,9 +293,9 @@ async function ensureProducts(force = false) {
       if (generation !== loadGeneration) throw error;
       loadPromise = null;
       console.warn('[SearchController] No se pudo cargar el catálogo.', error);
-      if (results && document.getElementById('search-input')?.value && document.getElementById('search-panel')?.classList.contains('open')) {
-        showResultsContainer(results);
-        results.replaceChildren(stateNode('No pudimos cargar el catálogo. Revisá tu conexión y volvé a intentar.', { error: true, retry: true }));
+      catalogError = !catalogLoaded;
+      if (catalogError && results && document.getElementById('search-input')?.value && document.getElementById('search-panel')?.classList.contains('open')) {
+        showCatalogError(results);
       }
       throw error;
     });
@@ -345,10 +359,11 @@ export function initSearchController() {
   });
 
   window.addEventListener('tintin:products-error', event => {
+    if (catalogLoaded || loadPromise) return;
+    catalogError = true;
     if (!input.value || !document.getElementById('search-panel')?.classList.contains('open')) return;
     console.warn('[SearchController] Catálogo no disponible.', event.detail?.error);
-    showResultsContainer(results);
-    results.replaceChildren(stateNode('No pudimos cargar el catálogo. Revisá tu conexión y volvé a intentar.', { error: true, retry: true }));
+    showCatalogError(results);
   });
 }
 
