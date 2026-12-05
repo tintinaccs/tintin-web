@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import {createRequire} from 'node:module';
 const {parse}=createRequire(import.meta.url)('parse5');
 import {visibleCatalog,renderCatalogHtml} from '../../cloudflare/catalogo-publico-seo.mjs';
@@ -30,6 +31,53 @@ test('HTML inicial de categoría tiene productos, enlaces a páginas siguientes 
  assert.ok(nodes.some(node=>attr(node,'href')==='https://tintinaccs.com/catalogo?cat=relojes&page=3'));
  assert.ok(nodes.some(node=>attr(node,'href')?.startsWith('/product?id=')));
  assert.equal(nodes.some(node=>attr(node,'data-product-id')==='hidden'),false);
+});
+
+const textById = (nodes, id) => nodes.find(node => attr(node, 'id') === id)?.childNodes.map(child => child.value || '').join('');
+
+test('el estado inicial refleja totales públicos confirmados, no la longitud de página', () => {
+ const list = elements(renderCatalogHtml(source, new URL('https://tintinaccs.com/catalogo?cat=relojes&page=2'), catalog).html);
+ assert.equal(textById(list, 'cat-count'), '105 productos');
+ assert.equal(textById(list, 'count-todos'), '105');
+ assert.equal(attr(list.find(node => attr(node, 'id') === 'cat-grid'), 'data-catalog-snapshot'), 'true');
+ const filtered = elements(renderCatalogHtml(source, new URL('https://tintinaccs.com/catalogo?stock=1'), catalog).html);
+ assert.equal(textById(filtered, 'cat-count'), '104 productos');
+ assert.equal(textById(filtered, 'count-todos'), '105');
+ const one = elements(renderCatalogHtml(source, new URL('https://tintinaccs.com/catalogo'), {...catalog, products:catalog.products.slice(0,1)}).html);
+ assert.equal(textById(one, 'cat-count'), '1 producto');
+ const empty = elements(renderCatalogHtml(source, new URL('https://tintinaccs.com/catalogo?q=no-coincide-999999'), catalog).html);
+ assert.equal(textById(empty, 'cat-count'), '0 productos');
+ const invalid = elements(renderCatalogHtml(source, new URL('https://tintinaccs.com/catalogo?page=100'), catalog).html);
+ assert.equal(textById(invalid, 'cat-count'), 'Selección no disponible');
+ assert.equal(attr(invalid.find(node => attr(node, 'id') === 'cat-grid'), 'data-catalog-snapshot'), undefined);
+ assert.equal(textById(elements(source), 'count-todos'), '');
+});
+
+test('un fallo tardío de actualización mantiene tarjetas y conteo SSR durante el reintento', async () => {
+ const status = {textContent:'55 productos'};
+ const grid = {dataset:{catalogSnapshot:'true'}, insertAdjacentHTML(position,html){
+   assert.equal(position,'beforebegin');
+   assert.match(html, /id="cat-snapshot-error"[^>]*data-state="error"/);
+   nodes.set('cat-snapshot-error',{innerHTML:html,querySelector:()=>({addEventListener:(_,callback)=>{retry=callback;}})});
+ }, setAttribute(){}, replaceChildren(){ cleared = true; }};
+ let cleared = false, pending, retry;
+ const button = {isConnected:true};
+ const nodes = new Map([['cat-grid',grid],['cat-count',status]]);
+ const context = vm.createContext({
+   document:{getElementById:id=>nodes.get(id)},
+   window:{addEventListener(){},setTimeout:callback=>{ pending=callback; return 1; },TintinProductsStore:{loadAll:async()=>{}}},
+   console,
+ });
+ const clientRuntime = source.slice(source.indexOf('let _catalogInitialized ='), source.indexOf('// Array.isArray (not truthiness)'));
+ vm.runInContext(clientRuntime + '\n_showCatalogLoadError();', context);
+ pending();
+ assert.equal(cleared,false);
+ assert.equal(status.textContent,'55 productos');
+ assert.match(nodes.get('cat-snapshot-error').innerHTML,/seguir viendo los resultados/);
+ await retry({currentTarget:button});
+ assert.equal(button.disabled,false);
+ assert.equal(button.textContent,'Reintentar');
+ assert.equal(cleared,false);
 });
 
 test('búsqueda y filtros son noindex; medición conserva canonical; desconocidos y paginación imposible son 404',()=>{

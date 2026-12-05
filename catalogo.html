@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="es" class="tt-parity-safe">
 <head>
-  <meta name="tintin-page-revision" content="1d0feac26b4e3ef0ca7e49ee505a62510a88d52a12b56a4a2735af2066eff86e">
+  <meta name="tintin-page-revision" content="fc845432f503c6ea90e7b66685eb72deee20617ce36e125434154f963eb94b32">
 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>window.TT_PAGE_LOADER_WAIT = true;</script>
   <script src="js/components/color/esquema-color-instantaneo.js?v=tintin-20261101-cls-home-1"></script>
   <script defer src="js/components/color/logotipo-marca.js?v=tintin-20261008-producto-superficies-1-logos-bottom-20261015-1-footer-transparente-20261015-1-footer-opuesto-20261015-1"></script>
-<script src="js/cargador-pagina.js?v=tintin-20261205-scroll-focus-seguro-1"></script>
+<script src="js/cargador-pagina.js?v=tintin-20261205-catalog-state-1"></script>
   <script src="js/components/navigation/compatibilidad/inicio-control-paneles.js?v=tintin-20261205-nav-inmediata-2" defer></script>
   <script src="js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2" defer></script>
   <title>Catálogo de Accesorios | TINTIN Accesorios & Relojes</title>
@@ -780,6 +780,7 @@ function catMatches(product, cat) {
 }
 
 function actualizarContadores() {
+  if (!_catalogInitialized) return;
   const cats = ['todos', ...liveCollections.map(c => c.slug)];
   const validos = todos.filter(p => p.name && String(p.name).trim());
   cats.forEach(c => {
@@ -813,6 +814,8 @@ function renderVariantFilters(records, onlyStock) {
 }
 
 function aplicarFiltros({ resetLimit = true } = {}) {
+  // Una respuesta SSR ya es un catálogo usable, no una lista vacía provisional.
+  if (!_catalogInitialized) return;
   let lista = todos.filter(p => p.name && String(p.name).trim());
 
   if (catActual !== 'todos') lista = lista.filter(p => catMatches(p, catActual));
@@ -1043,6 +1046,8 @@ function bootCollections() {
 let _catalogInitialized = false;
 let _catalogErrorTimer = 0;
 function handleProductsUpdate(products) {
+  if (!Array.isArray(products)) return;
+  document.getElementById('cat-snapshot-error')?.remove();
   if (!_catalogInitialized) {
     _catalogInitialized = true;
     window.clearTimeout(_catalogErrorTimer);
@@ -1070,13 +1075,19 @@ function _showCatalogLoadError() {
     const grid = document.getElementById('cat-grid');
     if (!grid) return;
     grid.setAttribute('aria-busy', 'false');
-    document.getElementById('cat-count').textContent = 'Catálogo no disponible';
-    grid.innerHTML = `
-      <div class="cat-empty tt-catalog-runtime-state" data-state="error" role="alert">
-        <p style="margin-bottom:14px;font-size:0.95rem">No pudimos actualizar el catálogo. Podés reintentar sin perder tus filtros.</p>
+    const hasSnapshot = grid.dataset.catalogSnapshot === 'true';
+    if (!hasSnapshot) {
+      document.getElementById('cat-count').textContent = 'Catálogo no disponible';
+      grid.replaceChildren();
+    }
+    if (document.getElementById('cat-snapshot-error')) return;
+    grid.insertAdjacentHTML('beforebegin', `
+      <div id="cat-snapshot-error" class="cat-empty tt-catalog-runtime-state" data-state="error">
+        <p role="status" style="margin-bottom:14px;font-size:0.95rem">${hasSnapshot ? 'No pudimos actualizar el catálogo. Podés seguir viendo los resultados disponibles.' : 'No pudimos cargar el catálogo. Podés reintentar sin perder tus filtros.'}</p>
         <button type="button" class="tt-btn" id="cat-retry">Reintentar</button>
-      </div>`;
-    document.getElementById('cat-retry')?.addEventListener('click', async event => {
+      </div>`);
+    const state = document.getElementById('cat-snapshot-error');
+    state.querySelector('button').addEventListener('click', async event => {
       const button = event.currentTarget;
       button.disabled = true;
       button.textContent = 'Reintentando…';
@@ -1084,8 +1095,11 @@ function _showCatalogLoadError() {
         await window.TintinProductsStore?.loadAll?.({ force: true });
       } catch (error) {
         console.warn('[catalog] retry failed', error?.message || error);
-        button.disabled = false;
-        button.textContent = 'Reintentar';
+      } finally {
+        if (button.isConnected) {
+          button.disabled = false;
+          button.textContent = 'Reintentar';
+        }
       }
     });
     window.ttPageReady && window.ttPageReady();

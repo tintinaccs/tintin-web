@@ -66,6 +66,10 @@ export function renderCatalogHtml(source, url, catalog) {
   let html = replaceCatalogHead(source, {title:`${heading}${meta.page > 1 ? ` · Página ${meta.page}` : ''} | Tintin Accesorios & Relojes`, description, canonical:meta.canonical, noindex});
   html = html.replace(/(<h1[^>]*id="cat-titulo"[^>]*>)[\s\S]*?<\/h1>/, `$1${htmlText(invalid ? 'Categoría o página no encontrada' : heading)}</h1>`);
   const products = invalid ? [] : all.slice((meta.page - 1) * CATALOG_PAGE_SIZE, meta.page * CATALOG_PAGE_SIZE);
+  const matchCount = invalid ? null : all.length;
+  const initialLabel = matchCount === null ? 'Selección no disponible' : matchCount + (matchCount === 1 ? ' producto' : ' productos');
+  html = html.replace(/(<div[^>]*id="cat-count"[^>]*>)[\s\S]*?<\/div>/, (_, open) => open + initialLabel + '</div>')
+    .replace(/(<span[^>]*id="count-todos"[^>]*>)[\s\S]*?<\/span>/, (_, open) => open + catalog.products.length + '</span>');
   const cards = products.map(product => {
     const link = `/product?id=${encodeURIComponent(product.id)}`;
     const image = product.imageUrl || product.image || '';
@@ -74,7 +78,8 @@ export function renderCatalogHtml(source, url, catalog) {
     return `<article class="tt-card" data-product-id="${htmlText(product.id)}"><a class="tt-card-link" href="${link}">${safeImage ? `<img src="${htmlText(safeImage)}" alt="${htmlText(product.name)}" width="480" height="480" loading="lazy" decoding="async">` : ''}<div class="tt-card-info"><h2>${htmlText(product.name)}</h2><p>Gs. ${Number(productDefaultPrice(product).price).toLocaleString('es-PY')}</p><p>${state}</p></div></a></article>`;
   }).join('') || '<p class="cat-empty">No hay productos para esta selección. <a href="/catalogo">Ver todo el catálogo</a></p>';
   html = html.replace(/(<div class="cat-grid" id="cat-grid"[^>]*>)[\s\S]*?(<!-- cat-grid-end -->)/,
-    (_, open, end) => open.replace('aria-busy="true"', 'aria-busy="false"') + cards + '</div>' + end);
+    (_, open, end) => open.replace('aria-busy="true"', 'aria-busy="false"')
+      .replace(/>$/, invalid ? '>' : ' data-catalog-snapshot="true">') + cards + '</div>' + end);
   const links = catalog.collections.filter(row => catalog.products.some(product => categoryMatches(product, row.slug)))
     .map(row => `<a href="${htmlText(catalogUrl(row.slug))}">${htmlText(interfaceLabel(row.name || row.title || row.slug))}</a>`).join(' · ');
   const nav = `<nav aria-label="Categorías">${links} · <a href="/catalogo?cat=accesorios">Accesorios</a></nav>`;
