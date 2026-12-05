@@ -378,17 +378,43 @@ html body.tt-product-maintenance #tinsel-root .tinsel-box{
 .tt-product-specifications dt{font-size:12px;font-weight:800;color:var(--text-muted,#222222)}
 .tt-product-specifications dd{margin:0;font-size:13px;line-height:1.5;color:var(--text,#222222)}
 
-/* Galería y compra ganan espacio en escritorio. La descripción y los
-   controles más cortos no ocupan el ancho de la pantalla completa. */
-@media (min-width: 1200px) {
-  html body.tt-product-maintenance :is(.tt-product-page, .tt-related-section) > .container {
-    width: min(100%, 1580px);
-    max-width: none;
-    padding-inline: clamp(24px, 2.5vw, 32px) !important;
+/* La ficha, el recuadro de selección y las recomendaciones comparten un
+   marco. La foto manda en escritorio, sin invadir el espacio de compra. */
+html:root body.tt-product-maintenance :is(.tt-product-page > .container, .tinsel-wrap, .tt-related-section > .container) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  padding-inline: max(clamp(16px, 1.5vw, 24px), env(safe-area-inset-left, 0px))
+    max(clamp(16px, 1.5vw, 24px), env(safe-area-inset-right, 0px)) !important;
+}
+html:root body.tt-product-maintenance #product-variants {
+  margin: 0 0 clamp(14px, 1.6vw, 22px);
+  padding: 0;
+  border: 0;
+}
+body.tt-product-maintenance .tt-product-detail-desc { max-inline-size: 68ch; }
+@media (min-width: 1025px) {
+  html:root body.tt-product-maintenance #product-grid,
+  html:root body.tt-product-maintenance #product-grid[data-product-template="gallery"] {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr) !important;
+    gap: clamp(18px, 2vw, 36px);
   }
-  /* No aumentar la foto en la misma medida que el panel de compra. */
+  body.tt-product-maintenance .tt-gallery-main {
+    max-block-size: max(420px, calc(100svh - 180px));
+  }
+  html:root body.tt-product-maintenance .tt-product-info-panel {
+    padding: clamp(16px, 1.6vw, 24px) !important;
+  }
+}
+@media (max-width: 767px) {
+  html:root body.tt-product-maintenance .tt-product-gallery { padding: 0 !important; }
+}
+
+/* Teléfono girado: ancho disponible amplio pero poca altura de lectura. */
+@media (max-width: 1024px) and (max-height: 520px) and (pointer: coarse) {
   html:root body.tt-product-maintenance #product-grid {
-    grid-template-columns: minmax(0, min(640px, 46%)) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
   }
-  body.tt-product-maintenance .tt-product-detail-desc { max-inline-size: 68ch; }
+  html:root body.tt-product-maintenance .tt-product-gallery { position: static !important; }
+  body.tt-product-maintenance .tt-gallery-main { max-block-size: 90svh; }
 }

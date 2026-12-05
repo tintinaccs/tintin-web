@@ -25,11 +25,11 @@ const SECONDARY_LAYOUT_VERSION = 'tintin-20260916-final-production-stability-sec
 const QUALITY_INTERFACE_VERSION = 'tintin-20260916-final-production-stability-quality-2-palette-20261014-1-p1106';
 const TIENDA_VERSION = 'tintin-20261205-search-recovery-1';
 const COLOR_FIRST_PAINT_VERSION = 'tintin-20261101-cls-home-1';
-const LOADER_VERSION = 'tintin-20261205-scroll-responsive-2';
+const LOADER_VERSION = 'tintin-20261205-scroll-focus-seguro-1';
 const STORE_GATE_VERSION = 'tintin-20261205-store-connection-1';
 const PANEL_COMPAT_VERSION = 'tintin-20261205-nav-inmediata-2';
-const PUBLIC_SHELL_VERSION = 'tintin-20261205-scroll-responsive-1';
-const NAV_ENTRY_VERSION = 'tintin-20261205-scroll-responsive-1';
+const PUBLIC_SHELL_VERSION = 'tintin-20261205-shell-ancho-2';
+const NAV_ENTRY_VERSION = 'tintin-20261205-shell-ancho-2';
 const NAV_BARRIER_VERSION = 'tintin-20260915-session-shell-2';
 const VISUAL_BUILDER_VERSION = 'tintin-20261117-editorial-1';
 const SESSION_PROTECTION_VERSION = 'tintin-20261117-editorial-1';
@@ -49,7 +49,7 @@ const PUBLIC_STRUCTURAL_STYLES = [
   ['tt-responsive-brand-surfaces-css', 'css/theme/superficies-marca-responsive-tintin.css', 'tintin-20260909-account-drawer-polish-1-brand-20261004-1-owner-pink-20261004-1-loads-20261007-1-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106'],
   ['tt-responsive-brand-polish-css', 'css/theme/pulido-marca-responsive-tintin.css', 'tintin-20260903-loader-white-brand-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1'],
   ['tt-responsive-brand-safety-css', 'css/theme/seguridad-marca-responsive-tintin.css', 'tintin-20260803-brand-safety-1-brand-20261004-1-owner-pink-20261004-1-first-render-merge-20261010-1-palette-20261014-1-p1106'],
-  ['tt-global-layout-css', 'css/components/navigation/compartido/apariencia-global.css', 'tintin-20260817-footer-contrast-1-brand-20261004-1-owner-pink-20261004-1-footer-gradient-20261016-1'],
+  ['tt-global-layout-css', 'css/components/navigation/compartido/apariencia-global.css', 'tintin-20261205-shell-ancho-2'],
   ['tt-phase8-ui-ux-css', 'css/quality/experiencia-interfaz.css', 'tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106'],
 ];
 

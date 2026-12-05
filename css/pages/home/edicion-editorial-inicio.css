@@ -253,12 +253,100 @@ body.tt-home-premium .tt-watch-feature-img .tt-img-placeholder { height: auto; }
   body.tt-home-premium .tt-watch-feature { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Ampliar los módulos comerciales sin cambiar el hero, los carruseles ni
-   cómo se recortan o cargan las imágenes. */
-@media (min-width: 1200px) {
-  html:root body.tt-home-premium:not(:has(.adm-main)) :is(.tt-best-sellers-section, .tt-home-random-products) > .container {
-    width: min(100%, 1500px);
-    max-width: none;
-    padding-inline: clamp(24px, 2.5vw, 32px);
+/* Inicio cómodo en pantallas grandes sin cambiar escala tipográfica,
+   tratamiento de imágenes ni la lógica de movimiento de cada sección. */
+body.tt-home-premium {
+  --tt-home-section-block: clamp(26px, 3vw, 46px);
+}
+
+html:root body.tt-home-premium #hero .tt-hero-composition {
+  inline-size: 100%;
+  padding-inline: var(--tt-shell-start) var(--tt-shell-end);
+}
+
+/* La composición corta reserva el carril de controles flotantes, también
+   en teléfonos girados que superan el breakpoint de navegación móvil. */
+@media (max-height: 500px) and (orientation: landscape) {
+  html:root body.tt-home-premium #hero .tt-hero-composition {
+    padding-inline: max(18px, var(--tt-shell-start)) max(96px, var(--tt-shell-end));
   }
+}
+
+html:root body.tt-home-premium:not(:has(.adm-main)) :is(.tt-trust-bar, .tt-best-sellers-section, .tt-home-random-products, .tt-reviews-section, .tt-instagram-section) > .container {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: auto;
+  padding-inline: var(--tt-shell-start) var(--tt-shell-end);
+}
+
+body.tt-home-premium .tt-trust-bar { padding-block: clamp(10px, 1.6vw, 22px); }
+/* Las tarjetas requieren su propio aire táctil incluso con un borde de
+   navegación más compacto. Las pantallas grandes retienen todo el riel útil. */
+html:root body.tt-home-premium:not(:has(.adm-main)) .tt-trust-bar > .container {
+  padding-inline: max(16px, var(--tt-shell-start)) max(16px, var(--tt-shell-end));
+}
+body.tt-home-premium .tt-trust-grid {
+  max-inline-size: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1vw, 18px);
+}
+body.tt-home-premium .tt-trust-desc { max-inline-size: 32ch; margin-inline: auto; }
+@media (max-width: 767px) {
+  body.tt-home-premium .tt-trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.tt-home-premium .tt-trust-title { overflow-wrap: anywhere; }
+}
+
+body.tt-home-premium :is(.tt-collection-carousel, .tt-best-sellers-section, .tt-home-random-products, .tt-reviews-section, .tt-instagram-section, section[data-tt-section="editorial_relojes"]) {
+  padding-block: var(--tt-home-section-block);
+}
+
+body.tt-home-premium :is(.tt-editorial, .tt-watch-feature) {
+  inline-size: auto;
+  max-inline-size: none;
+  margin-block: 0;
+  margin-inline: var(--tt-shell-start) var(--tt-shell-end);
+}
+body.tt-home-premium :is(.tt-editorial-content p, .tt-watch-feature-content p, .tt-review-text, .tt-instagram-caption) { max-inline-size: 54ch; }
+
+/* En 4K se ensancha la composición, no se agranda sin límite la foto vertical.
+   Mantener la proporción y el contain originales; no recortar la colección. */
+@media (min-width: 768px) {
+  body.tt-home-premium .tt-watch-feature-img {
+    justify-self: center;
+    align-self: center;
+    inline-size: min(100%, clamp(320px, 44vw, 620px));
+  }
+  body.tt-home-premium .tt-watch-feature-content { align-self: center; }
+}
+
+/* El riel gana todo el ancho útil. Las flechas quedan fuera de las tarjetas,
+   con controles táctiles enteros y sin cambiar el gesto ni la animación. */
+body.tt-home-premium .tt-collection-carousel { --tt-carousel-gutter: var(--tt-shell-gutter); }
+body.tt-home-premium .tt-collection-carousel__controls {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-inline: var(--tt-shell-start) var(--tt-shell-end);
+  margin-block-end: 8px;
+}
+body.tt-home-premium .tt-collection-carousel__controls[hidden] { display: none; }
+body.tt-home-premium .tt-collection-carousel__button {
+  position: static;
+  inline-size: 44px;
+  block-size: 44px;
+  transform: none;
+}
+body.tt-home-premium .tt-collection-carousel__button:hover { transform: scale(1.06); }
+body.tt-home-premium .tt-collection-carousel__viewport {
+  margin-inline: var(--tt-shell-start) var(--tt-shell-end);
+  inline-size: calc(100% - var(--tt-shell-start) - var(--tt-shell-end));
+  max-inline-size: none;
+}
+@media (max-width: 640px) {
+  body.tt-home-premium .tt-collection-card { flex-basis: calc((100% - var(--tt-carousel-gap)) / 2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.tt-home-premium .tt-collection-carousel__button:hover { transform: none; }
 }

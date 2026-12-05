@@ -10,7 +10,7 @@ import { applyActiveState, currentPage } from './compartido/estado-ruta.js?v=tin
 import { ensureNavigationAssets } from './compartido/recursos-navegacion.js?v=tintin-20261117-editorial-1';
 import { loadProductsRuntime, loadSharedRuntime } from './compartido/carga-navegacion.js?v=tintin-20261205-scroll-responsive-1';
 import { registerNavigationSurfaces } from './compartido/registro-paneles.js?v=tintin-20260916-final-production-stability-registry-1';
-import { fetchGlobalVisualStudioConfig, applyGlobalLayout } from './compartido/apariencia-global.js?v=tintin-20261016-footer-gradient-layout-1';
+import { fetchGlobalVisualStudioConfig, applyGlobalLayout } from './compartido/apariencia-global.js?v=tintin-20261205-shell-ancho-2';
 import { applyGlobalVisualStudio } from '../../core/store/visual-studio-global-runtime.js?v=tintin-20261027-global-fluidez-3-p1106';
 
 const LEGACY_SHELL_IDS = Object.freeze([

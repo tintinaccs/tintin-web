@@ -129,7 +129,11 @@
       });
     }, { passive: true });
 
-    document.addEventListener('focusin', showHeader);
+    document.addEventListener('focusin', event => {
+      // Pointer focus in the page follows pointerdown. Revealing the fixed
+      // header here can cover the control before that same gesture ends.
+      if (focusInHeader() || event.target.matches?.(':focus-visible')) showHeader();
+    });
     window.addEventListener('tintin:surface-change', event => {
       if (event.detail?.surface !== 'none') showHeader();
     });
