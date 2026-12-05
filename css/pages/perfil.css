@@ -312,9 +312,15 @@ body[data-tt-profile-v2="1"] .tt-profile-read-value {
 body[data-tt-profile-v2="1"] .perfil-wrap {
   --tt-profile-fit-gutter: clamp(12px, 2.5vw, 48px);
   box-sizing: border-box;
+  padding-block-start: calc(var(--header-h, 88px) + clamp(12px, 1.2vw, 20px));
   max-inline-size: 1920px;
   padding-inline-start: max(var(--tt-profile-fit-gutter), env(safe-area-inset-left));
   padding-inline-end: max(var(--tt-profile-fit-gutter), env(safe-area-inset-right));
+}
+body[data-tt-profile-v2="1"] .perfil-back { margin-block-end: 12px; }
+@media (max-width: 1024px) {
+  /* Tablet/landscape already reserves the site header on body. */
+  body[data-tt-profile-v2="1"] .perfil-wrap { padding-block-start: 20px; }
 }
 .tt-profile-data-hint,
 .tt-profile-field-note { max-inline-size: 70ch; }

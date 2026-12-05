@@ -8,6 +8,19 @@ const withoutImports = code => code.replace(/^import\s[\s\S]*?;\s*$/gm, '').repl
 const profile = read('perfil.html');
 const code = withoutImports(profile.match(/<script type="module">([\s\S]*?)<\/script>/)[1]);
 const identity = withoutImports(read('js/pages/profile/estado-canonico-perfil.mjs'));
+async function mountProfileNavigation(page) {
+  // Cargamos sólo los tres renderizadores reales y sus dependencias sin Auth.
+  await page.route('**/js/components/navigation/**', route => route.continue());
+  await page.evaluate(async () => {
+    const render = file => import('/js/components/navigation/' + file);
+    const [{ renderDesktopHeader }, { renderTabletHeader }, { renderMobileTabbar }] = await Promise.all([
+      render('escritorio/encabezado-escritorio.js'), render('tableta/encabezado-tableta.js'),
+      render('movil/encabezado-movil.js'),
+    ]);
+    document.body.classList.add('tt-public-shell-mounted');
+    document.body.insertAdjacentHTML('afterbegin', renderDesktopHeader() + renderTabletHeader() + renderMobileTabbar());
+  });
+}
 
 test('el resumen muestra la dirección principal sin copiar controles ni direcciones secundarias', async ({ page }) => {
   await fixture(page, 390);
@@ -30,7 +43,7 @@ test('el resumen muestra la dirección principal sin copiar controles ni direcci
 });
 
 async function fixture(page, width, securityReady = true) {
-  const height = { 320: 568, 390: 844, 768: 1024, 1024: 768, 1280: 720, 1440: 900, 1920: 1080 }[width];
+  const height = { 320: 568, 390: 844, 768: 1024, 844: 390, 1024: 768, 1280: 720, 1440: 900, 1920: 1080 }[width];
   await page.setViewportSize({ width, height });
   await page.route('**/*.js*', route => route.fulfill({ contentType: 'text/javascript', body: '' }));
   await page.route('**/perfil.html', route => route.fulfill({
@@ -78,9 +91,10 @@ test('username sólo se muestra al superadmin confirmado y se oculta al cambiar 
   await expect(field).toBeHidden();
 });
 
-for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
+for (const width of [320, 390, 768, 844, 1024, 1280, 1440, 1920]) {
   test(`perfil conserva geometría y datos disponibles mientras actualiza · ${width}`, async ({ page }) => {
     await fixture(page, width);
+    await mountProfileNavigation(page);
     const initial = await page.locator('.perfil-wrap').boundingBox();
     await expect(page.locator('.tt-profile-hero')).toBeVisible();
     await expect(page.locator('[data-profile-tab]')).toHaveCount(5);
@@ -109,9 +123,27 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
     const final = await page.locator('.perfil-wrap').boundingBox();
     expect(final.x).toBeCloseTo(initial.x, 0);
     expect(final.width).toBeCloseTo(initial.width, 0);
-    const geometry = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth > innerWidth, top: document.querySelector('.perfil-back').getBoundingClientRect().top + window.scrollY }));
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    const geometry = await page.evaluate(() => {
+      const box = node => node.getBoundingClientRect();
+      const header = [...document.querySelectorAll('[data-header-device]')].filter(node =>
+        getComputedStyle(node).visibility === 'visible' && box(node).height > 0);
+      const back = box(document.querySelector('.perfil-back'));
+      const mobileNavigation = document.querySelector('#tt-tabbar');
+      return { overflow: document.documentElement.scrollWidth > innerWidth,
+        headerCount: header.length, headerBottom: Math.max(0, ...header.map(node => box(node).bottom)),
+        mobileNavTop: box(mobileNavigation).height > 0 ? box(mobileNavigation).top : null,
+        backTop: back.top, backBottom: back.bottom };
+    });
     expect(geometry.overflow).toBe(false);
-    expect(geometry.top).toBeGreaterThanOrEqual(width >= 768 ? 112 : 32);
+    expect(geometry.headerCount).toBe(width >= 768 ? 1 : 0);
+    const topGutter = geometry.backTop - geometry.headerBottom;
+    expect(topGutter).toBeGreaterThanOrEqual(12);
+    expect(topGutter).toBeLessThanOrEqual(28);
+    if (width < 768) {
+      expect(geometry.mobileNavTop).not.toBeNull();
+      expect(geometry.backBottom).toBeLessThan(geometry.mobileNavTop);
+    }
     // La navegación pertenece al inicio del perfil, no flota sobre sus formularios.
     const tabsTop = await page.locator('.tt-profile-tabs').evaluate(el => el.getBoundingClientRect().top);
     await page.evaluate(() => {
@@ -284,4 +316,63 @@ for (const [width,role] of [[320,'client'],[768,'agent'],[1024,'client'],[1920,'
     } else await expect(username).toBeHidden();
     expect(await page.evaluate(()=>window.writes||0)).toBe(0);
   });
+}
+
+{
+  const source = fs.readFileSync(path.join(__dirname, '../../js/quality/estabilidad-final-publica.js'), 'utf8');
+  const first = source.indexOf('  const panels = new Map([...wrap.querySelectorAll');
+  const last = source.indexOf('  function updateSummary()', first);
+  const panelNavigation = source.slice(first, last);
+  const ids = ['resumen', 'datos', 'pedidos', 'cuenta', 'ayuda'];
+  const buttons = ids.map(id => `<button role="tab" id="tab-${id}" data-profile-tab="${id}" aria-controls="panel-${id}">${id}</button>`).join('');
+  const sections = ids.map(id => `<section role="tabpanel" id="panel-${id}" data-profile-panel="${id}" aria-labelledby="tab-${id}"><button>Ver sección</button></section>`).join('');
+  for (const width of [390, 1906]) {
+    test(`las pestañas de Perfil separan navegación y activación por teclado · ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      expect(first).toBeGreaterThanOrEqual(0);
+      expect(last).toBeGreaterThan(first);
+      await page.route('**/*', route => new URL(route.request().url()).origin === 'https://profile-keys.test'
+        && route.request().isNavigationRequest()
+        ? route.fulfill({ contentType: 'text/html', body: `<div class="perfil-wrap"><nav class="tt-profile-tabs" role="tablist" aria-label="Secciones de mi perfil">${buttons}</nav>${sections}</div>` })
+        : route.abort());
+      await page.goto('https://profile-keys.test/perfil#datos');
+      await page.addScriptTag({ content: `
+        const wrap=document.querySelector('.perfil-wrap'),tabs=wrap.querySelector('.tt-profile-tabs');
+        window.navigationalResets=0;window.TintinPageScroll={reset(){window.navigationalResets++;}};
+        ${panelNavigation}
+        activate(initialPanel);
+      ${read('js/pages/profile/navegar-pestanas.mjs')}
+      ` });
+      const tab = name => page.getByRole('tab', { name, exact: true });
+      await page.keyboard.press('Tab');
+      await expect(tab('datos')).toBeFocused();
+      await expect(tab('datos')).toHaveAttribute('aria-selected', 'true');
+      await page.keyboard.press('End');
+      await page.keyboard.press('ArrowRight');
+      await expect(tab('resumen')).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowRight');
+      await expect(tab('pedidos')).toBeFocused();
+      await expect(tab('pedidos')).toHaveAttribute('aria-selected', 'false');
+      await expect(page).toHaveURL(/#datos$/);
+      await expect(page.getByRole('tabpanel', { name: 'datos' })).toBeVisible();
+      expect(await page.evaluate(() => window.navigationalResets)).toBe(1);
+
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#pedidos$/);
+      await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('pedidos');
+      await expect(page.getByRole('tabpanel', { name: 'pedidos' })).toBeVisible();
+      await page.keyboard.press('Home');
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(tab('pedidos')).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('Space');
+      await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('cuenta');
+
+      await page.evaluate(() => { location.hash = '#pedido-fixture-1'; });
+      await expect(tab('pedidos')).toHaveAttribute('aria-selected', 'true');
+      await expect(page).toHaveURL(/#pedido-fixture-1$/);
+    });
+  }
 }
