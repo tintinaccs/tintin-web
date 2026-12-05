@@ -285,3 +285,62 @@ for (const [width,role] of [[320,'client'],[768,'agent'],[1024,'client'],[1920,'
     expect(await page.evaluate(()=>window.writes||0)).toBe(0);
   });
 }
+
+{
+  const source = fs.readFileSync(path.join(__dirname, '../../js/quality/estabilidad-final-publica.js'), 'utf8');
+  const first = source.indexOf('  const panels = new Map([...wrap.querySelectorAll');
+  const last = source.indexOf('  function updateSummary()', first);
+  const panelNavigation = source.slice(first, last);
+  const ids = ['resumen', 'datos', 'pedidos', 'cuenta', 'ayuda'];
+  const buttons = ids.map(id => `<button role="tab" id="tab-${id}" data-profile-tab="${id}" aria-controls="panel-${id}">${id}</button>`).join('');
+  const sections = ids.map(id => `<section role="tabpanel" id="panel-${id}" data-profile-panel="${id}" aria-labelledby="tab-${id}"><button>Ver sección</button></section>`).join('');
+  for (const width of [390, 1906]) {
+    test(`las pestañas de Perfil separan navegación y activación por teclado · ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      expect(first).toBeGreaterThanOrEqual(0);
+      expect(last).toBeGreaterThan(first);
+      await page.route('**/*', route => new URL(route.request().url()).origin === 'https://profile-keys.test'
+        && route.request().isNavigationRequest()
+        ? route.fulfill({ contentType: 'text/html', body: `<div class="perfil-wrap"><nav class="tt-profile-tabs" role="tablist" aria-label="Secciones de mi perfil">${buttons}</nav>${sections}</div>` })
+        : route.abort());
+      await page.goto('https://profile-keys.test/perfil#datos');
+      await page.addScriptTag({ content: `
+        const wrap=document.querySelector('.perfil-wrap'),tabs=wrap.querySelector('.tt-profile-tabs');
+        window.navigationalResets=0;window.TintinPageScroll={reset(){window.navigationalResets++;}};
+        ${panelNavigation}
+        activate(initialPanel);
+      ${read('js/pages/profile/navegar-pestanas.mjs')}
+      ` });
+      const tab = name => page.getByRole('tab', { name, exact: true });
+      await page.keyboard.press('Tab');
+      await expect(tab('datos')).toBeFocused();
+      await expect(tab('datos')).toHaveAttribute('aria-selected', 'true');
+      await page.keyboard.press('End');
+      await page.keyboard.press('ArrowRight');
+      await expect(tab('resumen')).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('ArrowRight');
+      await expect(tab('pedidos')).toBeFocused();
+      await expect(tab('pedidos')).toHaveAttribute('aria-selected', 'false');
+      await expect(page).toHaveURL(/#datos$/);
+      await expect(page.getByRole('tabpanel', { name: 'datos' })).toBeVisible();
+      expect(await page.evaluate(() => window.navigationalResets)).toBe(1);
+
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(/#pedidos$/);
+      await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('pedidos');
+      await expect(page.getByRole('tabpanel', { name: 'pedidos' })).toBeVisible();
+      await page.keyboard.press('Home');
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Shift+Tab');
+      await expect(tab('pedidos')).toBeFocused();
+      await page.keyboard.press('ArrowRight');
+      await page.keyboard.press('Space');
+      await expect(page.getByRole('tab', { selected: true })).toHaveAccessibleName('cuenta');
+
+      await page.evaluate(() => { location.hash = '#pedido-fixture-1'; });
+      await expect(tab('pedidos')).toHaveAttribute('aria-selected', 'true');
+      await expect(page).toHaveURL(/#pedido-fixture-1$/);
+    });
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "bf7877d0109fa9d87b617ab0fa54228bbdb87a3d52a9a57d224c6c1630c33640",
+  "sourceFingerprint": "6419da8ba9682d632d266101ac6dba6191b40377806a0b2290a1b78fe6509a7a",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,11 +9,11 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1873,
-    "textFiles": 1720,
-    "totalBytes": 63281339,
+    "files": 1874,
+    "textFiles": 1721,
+    "totalBytes": 63283400,
     "pages": 19,
-    "modules": 1230
+    "modules": 1231
   },
   "viewports": [
     {
@@ -19419,8 +19419,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 64569,
-      "sha256": "5d183f1a05c5c2fc9ddebbfe590fcb72bb6f36c34324470441395a82f14841eb",
+      "bytes": 64677,
+      "sha256": "d8c3dfa0ad0a661f6f49ba085f53097d2a668dcab29a23486c40adf15b230d40",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -19429,7 +19429,7 @@
         "htmlLang": "es",
         "h1Count": 1,
         "h1Lines": [
-          93
+          94
         ]
       },
       "duplicateIds": [],
@@ -19447,7 +19447,7 @@
           "error": ""
         },
         {
-          "line": 273,
+          "line": 274,
           "module": true,
           "ok": true,
           "error": ""
@@ -19486,54 +19486,59 @@
           "line": 49
         },
         {
+          "raw": "js/pages/profile/navegar-pestanas.mjs?v=tintin-20261205-pestanas-1",
+          "target": "js/pages/profile/navegar-pestanas.mjs",
+          "line": 50
+        },
+        {
           "raw": "js/theme/alternancia-secciones.js?v=tintin-client-fades-20261105-1",
           "target": "js/theme/alternancia-secciones.js",
-          "line": 50
+          "line": 51
         },
         {
           "raw": "js/components/novak-credit.js?v=tintin-novak-20261103-2",
           "target": "js/components/novak-credit.js",
-          "line": 71
+          "line": 72
         },
         {
           "raw": "js/components/images/galeria-producto.js?v=tintin-20261019-variant-links-1",
           "target": "js/components/images/galeria-producto.js",
-          "line": 270
+          "line": 271
         },
         {
           "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
           "target": "tienda.js",
-          "line": 271
+          "line": 272
         },
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 872
+          "line": 873
         },
         {
           "raw": "js/pages/profile/pedidos-perfil.js?v=tintin-20261113-senas-saldos-1",
           "target": "js/pages/profile/pedidos-perfil.js",
-          "line": 873
+          "line": 874
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 874
+          "line": 875
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 875
+          "line": 876
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 876
+          "line": 877
         },
         {
           "raw": "js/components/welcome/tutorial-bienvenida.js?v=tintin-20261117-editorial-1",
           "target": "js/components/welcome/tutorial-bienvenida.js",
-          "line": 944
+          "line": 945
         }
       ],
       "styles": [
@@ -19618,7 +19623,7 @@
           "line": 43
         },
         {
-          "raw": "css/generated/perfil-2.css?v=tintin-perfil-6ff809748c2e5107",
+          "raw": "css/generated/perfil-2.css?v=tintin-perfil-539f19eb4267e75a",
           "target": "css/generated/perfil-2.css",
           "line": 44
         },
@@ -19633,104 +19638,104 @@
           "line": 46
         },
         {
-          "raw": "css/pages/perfil.css?v=tintin-20261205-perfil-lectura-1",
+          "raw": "css/pages/perfil.css?v=tintin-20261205-perfil-vertical-1",
           "target": "css/pages/perfil.css",
           "line": 48
         },
         {
           "raw": "css/theme/superficies-marca-responsive-tintin.css?v=tintin-20260909-account-drawer-polish-1-brand-20261004-1-owner-pink-20261004-1-loads-20261007-1-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/theme/superficies-marca-responsive-tintin.css",
-          "line": 52
+          "line": 53
         },
         {
           "raw": "css/theme/pulido-marca-responsive-tintin.css?v=tintin-20260903-loader-white-brand-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1",
           "target": "css/theme/pulido-marca-responsive-tintin.css",
-          "line": 53
+          "line": 54
         },
         {
           "raw": "css/theme/seguridad-marca-responsive-tintin.css?v=tintin-20260803-brand-safety-1-brand-20261004-1-owner-pink-20261004-1-first-render-merge-20261010-1-palette-20261014-1-p1106",
           "target": "css/theme/seguridad-marca-responsive-tintin.css",
-          "line": 54
+          "line": 55
         },
         {
           "raw": "css/components/navigation/compartido/apariencia-global.css?v=tintin-20260817-footer-contrast-1-brand-20261004-1-owner-pink-20261004-1-footer-gradient-20261016-1",
           "target": "css/components/navigation/compartido/apariencia-global.css",
-          "line": 55
+          "line": 56
         },
         {
           "raw": "css/quality/experiencia-interfaz.css?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/quality/experiencia-interfaz.css",
-          "line": 56
+          "line": 57
         },
         {
           "raw": "css/quality/accesibilidad-global.css?v=tintin-20261122-hallmark-focus-1",
           "target": "css/quality/accesibilidad-global.css",
-          "line": 57
+          "line": 58
         },
         {
           "raw": "css/components/visual-studio-global-runtime.css?v=tintin-20260810-global-studio-4-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/components/visual-studio-global-runtime.css",
-          "line": 58
+          "line": 59
         },
         {
           "raw": "css/components/editor-visual-runtime.css?v=tintin-20261117-editorial-1",
           "target": "css/components/editor-visual-runtime.css",
-          "line": 59
+          "line": 60
         },
         {
           "raw": "css/components/notifications/notificaciones-sociales.css?v=tintin-20261117-editorial-1",
           "target": "css/components/notifications/notificaciones-sociales.css",
-          "line": 60
+          "line": 61
         },
         {
           "raw": "css/components/navigation/escritorio/encabezado-escritorio.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/escritorio/encabezado-escritorio.css",
-          "line": 61
+          "line": 62
         },
         {
           "raw": "css/components/navigation/tableta/encabezado-tableta.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/tableta/encabezado-tableta.css",
-          "line": 62
+          "line": 63
         },
         {
           "raw": "css/components/navigation/movil/encabezado-movil.css?v=tintin-20261010-mobile-single-selection-2-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/movil/encabezado-movil.css",
-          "line": 63
+          "line": 64
         },
         {
           "raw": "css/components/navigation/compartido/transiciones-navegacion.css?v=tintin-20260921-document-navigation-no-view-transition-css-1-brand-20261004-1-owner-pink-20261004-1",
           "target": "css/components/navigation/compartido/transiciones-navegacion.css",
-          "line": 64
+          "line": 65
         },
         {
           "raw": "css/components/navigation/compartido/paneles.css?v=tintin-20260916-surface-z-index-fallback-1-brand-20261004-1-owner-pink-20261004-1-domain-prepared-20261012-6-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/compartido/paneles.css",
-          "line": 65
+          "line": 66
         },
         {
           "raw": "css/components/navigation/compartido/superficie-notificaciones.css?v=tintin-20260918-header-system-solid-surfaces-1",
           "target": "css/components/navigation/compartido/superficie-notificaciones.css",
-          "line": 66
+          "line": 67
         },
         {
           "raw": "css/components/navigation/compartido/busqueda.css?v=tintin-20261030-busqueda-compacta-1-p1106",
           "target": "css/components/navigation/compartido/busqueda.css",
-          "line": 67
+          "line": 68
         },
         {
           "raw": "css/components/navigation/compartido/coherencia-visual.css?v=tintin-20261117-editorial-1",
           "target": "css/components/navigation/compartido/coherencia-visual.css",
-          "line": 68
+          "line": 69
         },
         {
           "raw": "assets-tintin/novak-signature/novak-credit.css?v=tintin-novak-20261102-2",
           "target": "assets-tintin/novak-signature/novak-credit.css",
-          "line": 69
+          "line": 70
         },
         {
           "raw": "css/components/novak-credit-site.css?v=tintin-20261117-editorial-1",
           "target": "css/components/novak-credit-site.css",
-          "line": 70
+          "line": 71
         }
       ],
       "images": [
@@ -19740,7 +19745,7 @@
           "target": "assets-tintin/images/general/logo.png",
           "alt": "TINTIN",
           "hasAlt": true,
-          "line": 883
+          "line": 884
         },
         {
           "tag": "img",
@@ -19748,7 +19753,7 @@
           "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
-          "line": 939
+          "line": 940
         }
       ],
       "links": [
@@ -19760,7 +19765,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 82
+          "line": 83
         },
         {
           "raw": "/admin",
@@ -19770,7 +19775,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 228
+          "line": 229
         },
         {
           "raw": "https://wa.me/595981299331?text=Hola%21+Necesito+ayuda+con+mi+pedido+%F0%9F%8C%B8",
@@ -19780,7 +19785,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 242
+          "line": 243
         },
         {
           "raw": "/catalogo",
@@ -19790,7 +19795,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 256
+          "line": 257
         },
         {
           "raw": "/checkout",
@@ -19800,7 +19805,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 257
+          "line": 258
         },
         {
           "raw": "/",
@@ -19810,7 +19815,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 258
+          "line": 259
         },
         {
           "raw": "/",
@@ -19820,7 +19825,7 @@
           "ariaLabel": "Ir al inicio de TINTIN",
           "title": "",
           "imageAlt": "TINTIN",
-          "line": 882
+          "line": 883
         },
         {
           "raw": "https://wa.me/595981299331",
@@ -19830,7 +19835,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 886
+          "line": 887
         },
         {
           "raw": "/catalogo",
@@ -19840,7 +19845,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 894
+          "line": 895
         },
         {
           "raw": "/catalogo?cat=collares",
@@ -19850,7 +19855,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 895
+          "line": 896
         },
         {
           "raw": "/catalogo?cat=earcuff",
@@ -19860,7 +19865,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 896
+          "line": 897
         },
         {
           "raw": "/catalogo?cat=gafas",
@@ -19870,7 +19875,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 897
+          "line": 898
         },
         {
           "raw": "/catalogo?cat=aros",
@@ -19880,7 +19885,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 898
+          "line": 899
         },
         {
           "raw": "/catalogo?cat=armcuff",
@@ -19890,7 +19895,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 899
+          "line": 900
         },
         {
           "raw": "/catalogo?cat=anillos",
@@ -19900,7 +19905,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 900
+          "line": 901
         },
         {
           "raw": "/catalogo?cat=joyeros",
@@ -19910,7 +19915,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 901
+          "line": 902
         },
         {
           "raw": "/catalogo?cat=pulseras",
@@ -19920,7 +19925,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 902
+          "line": 903
         },
         {
           "raw": "/catalogo?cat=relojes",
@@ -19930,7 +19935,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 903
+          "line": 904
         },
         {
           "raw": "/catalogo?cat=tobilleras",
@@ -19940,7 +19945,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 904
+          "line": 905
         },
         {
           "raw": "/catalogo?cat=bolsos",
@@ -19950,7 +19955,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 905
+          "line": 906
         },
         {
           "raw": "/about",
@@ -19960,7 +19965,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 912
+          "line": 913
         },
         {
           "raw": "/envios",
@@ -19970,7 +19975,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 913
+          "line": 914
         },
         {
           "raw": "/cambios-devoluciones",
@@ -19980,7 +19985,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 914
+          "line": 915
         },
         {
           "raw": "/preguntas-frecuentes",
@@ -19990,7 +19995,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 915
+          "line": 916
         },
         {
           "raw": "/terminos",
@@ -20000,7 +20005,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 916
+          "line": 917
         },
         {
           "raw": "/privacidad",
@@ -20010,7 +20015,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 917
+          "line": 918
         },
         {
           "raw": "/contact",
@@ -20020,7 +20025,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 924
+          "line": 925
         },
         {
           "raw": "tel:+595981299331",
@@ -20030,7 +20035,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 925
+          "line": 926
         },
         {
           "raw": "mailto:tintinaccs@gmail.com",
@@ -20040,7 +20045,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 926
+          "line": 927
         },
         {
           "raw": "https://instagram.com/tintinaccs",
@@ -20050,7 +20055,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 927
+          "line": 928
         },
         {
           "raw": "https://novak-web.inf-novakpy.workers.dev/#inicio",
@@ -20060,7 +20065,7 @@
           "ariaLabel": "Desarrollado por NOVAK, visitar su sitio",
           "title": "",
           "imageAlt": "NOVAK",
-          "line": 936
+          "line": 937
         }
       ],
       "references": [
@@ -20101,63 +20106,69 @@
           "exists": true
         },
         {
+          "raw": "js/pages/profile/navegar-pestanas.mjs?v=tintin-20261205-pestanas-1",
+          "target": "js/pages/profile/navegar-pestanas.mjs",
+          "line": 50,
+          "exists": true
+        },
+        {
           "raw": "js/theme/alternancia-secciones.js?v=tintin-client-fades-20261105-1",
           "target": "js/theme/alternancia-secciones.js",
-          "line": 50,
+          "line": 51,
           "exists": true
         },
         {
           "raw": "js/components/novak-credit.js?v=tintin-novak-20261103-2",
           "target": "js/components/novak-credit.js",
-          "line": 71,
+          "line": 72,
           "exists": true
         },
         {
           "raw": "js/components/images/galeria-producto.js?v=tintin-20261019-variant-links-1",
           "target": "js/components/images/galeria-producto.js",
-          "line": 270,
+          "line": 271,
           "exists": true
         },
         {
           "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
           "target": "tienda.js",
-          "line": 271,
+          "line": 272,
           "exists": true
         },
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 872,
+          "line": 873,
           "exists": true
         },
         {
           "raw": "js/pages/profile/pedidos-perfil.js?v=tintin-20261113-senas-saldos-1",
           "target": "js/pages/profile/pedidos-perfil.js",
-          "line": 873,
+          "line": 874,
           "exists": true
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 874,
+          "line": 875,
           "exists": true
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 875,
+          "line": 876,
           "exists": true
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 876,
+          "line": 877,
           "exists": true
         },
         {
           "raw": "js/components/welcome/tutorial-bienvenida.js?v=tintin-20261117-editorial-1",
           "target": "js/components/welcome/tutorial-bienvenida.js",
-          "line": 944,
+          "line": 945,
           "exists": true
         },
         {
@@ -20257,7 +20268,7 @@
           "exists": true
         },
         {
-          "raw": "css/generated/perfil-2.css?v=tintin-perfil-6ff809748c2e5107",
+          "raw": "css/generated/perfil-2.css?v=tintin-perfil-539f19eb4267e75a",
           "target": "css/generated/perfil-2.css",
           "line": 44,
           "exists": true
@@ -20275,7 +20286,7 @@
           "exists": true
         },
         {
-          "raw": "css/pages/perfil.css?v=tintin-20261205-perfil-lectura-1",
+          "raw": "css/pages/perfil.css?v=tintin-20261205-perfil-vertical-1",
           "target": "css/pages/perfil.css",
           "line": 48,
           "exists": true
@@ -20283,259 +20294,259 @@
         {
           "raw": "css/theme/superficies-marca-responsive-tintin.css?v=tintin-20260909-account-drawer-polish-1-brand-20261004-1-owner-pink-20261004-1-loads-20261007-1-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/theme/superficies-marca-responsive-tintin.css",
-          "line": 52,
+          "line": 53,
           "exists": true
         },
         {
           "raw": "css/theme/pulido-marca-responsive-tintin.css?v=tintin-20260903-loader-white-brand-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1",
           "target": "css/theme/pulido-marca-responsive-tintin.css",
-          "line": 53,
+          "line": 54,
           "exists": true
         },
         {
           "raw": "css/theme/seguridad-marca-responsive-tintin.css?v=tintin-20260803-brand-safety-1-brand-20261004-1-owner-pink-20261004-1-first-render-merge-20261010-1-palette-20261014-1-p1106",
           "target": "css/theme/seguridad-marca-responsive-tintin.css",
-          "line": 54,
+          "line": 55,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/apariencia-global.css?v=tintin-20260817-footer-contrast-1-brand-20261004-1-owner-pink-20261004-1-footer-gradient-20261016-1",
           "target": "css/components/navigation/compartido/apariencia-global.css",
-          "line": 55,
+          "line": 56,
           "exists": true
         },
         {
           "raw": "css/quality/experiencia-interfaz.css?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/quality/experiencia-interfaz.css",
-          "line": 56,
+          "line": 57,
           "exists": true
         },
         {
           "raw": "css/quality/accesibilidad-global.css?v=tintin-20261122-hallmark-focus-1",
           "target": "css/quality/accesibilidad-global.css",
-          "line": 57,
+          "line": 58,
           "exists": true
         },
         {
           "raw": "css/components/visual-studio-global-runtime.css?v=tintin-20260810-global-studio-4-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/components/visual-studio-global-runtime.css",
-          "line": 58,
+          "line": 59,
           "exists": true
         },
         {
           "raw": "css/components/editor-visual-runtime.css?v=tintin-20261117-editorial-1",
           "target": "css/components/editor-visual-runtime.css",
-          "line": 59,
+          "line": 60,
           "exists": true
         },
         {
           "raw": "css/components/notifications/notificaciones-sociales.css?v=tintin-20261117-editorial-1",
           "target": "css/components/notifications/notificaciones-sociales.css",
-          "line": 60,
+          "line": 61,
           "exists": true
         },
         {
           "raw": "css/components/navigation/escritorio/encabezado-escritorio.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/escritorio/encabezado-escritorio.css",
-          "line": 61,
+          "line": 62,
           "exists": true
         },
         {
           "raw": "css/components/navigation/tableta/encabezado-tableta.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/tableta/encabezado-tableta.css",
-          "line": 62,
+          "line": 63,
           "exists": true
         },
         {
           "raw": "css/components/navigation/movil/encabezado-movil.css?v=tintin-20261010-mobile-single-selection-2-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/movil/encabezado-movil.css",
-          "line": 63,
+          "line": 64,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/transiciones-navegacion.css?v=tintin-20260921-document-navigation-no-view-transition-css-1-brand-20261004-1-owner-pink-20261004-1",
           "target": "css/components/navigation/compartido/transiciones-navegacion.css",
-          "line": 64,
+          "line": 65,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/paneles.css?v=tintin-20260916-surface-z-index-fallback-1-brand-20261004-1-owner-pink-20261004-1-domain-prepared-20261012-6-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/compartido/paneles.css",
-          "line": 65,
+          "line": 66,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/superficie-notificaciones.css?v=tintin-20260918-header-system-solid-surfaces-1",
           "target": "css/components/navigation/compartido/superficie-notificaciones.css",
-          "line": 66,
+          "line": 67,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/busqueda.css?v=tintin-20261030-busqueda-compacta-1-p1106",
           "target": "css/components/navigation/compartido/busqueda.css",
-          "line": 67,
+          "line": 68,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/coherencia-visual.css?v=tintin-20261117-editorial-1",
           "target": "css/components/navigation/compartido/coherencia-visual.css",
-          "line": 68,
+          "line": 69,
           "exists": true
         },
         {
           "raw": "assets-tintin/novak-signature/novak-credit.css?v=tintin-novak-20261102-2",
           "target": "assets-tintin/novak-signature/novak-credit.css",
-          "line": 69,
+          "line": 70,
           "exists": true
         },
         {
           "raw": "css/components/novak-credit-site.css?v=tintin-20261117-editorial-1",
           "target": "css/components/novak-credit-site.css",
-          "line": 70,
+          "line": 71,
           "exists": true
         },
         {
           "raw": "assets-tintin/images/general/logo.png?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2",
           "target": "assets-tintin/images/general/logo.png",
-          "line": 883,
+          "line": 884,
           "exists": true
         },
         {
           "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
           "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
-          "line": 939,
+          "line": 940,
           "exists": true
         },
         {
           "raw": "/admin",
           "target": "admin.html",
-          "line": 228,
+          "line": 229,
           "exists": true
         },
         {
           "raw": "/catalogo",
           "target": "catalogo.html",
-          "line": 256,
+          "line": 257,
           "exists": true
         },
         {
           "raw": "/checkout",
           "target": "checkout.html",
-          "line": 257,
+          "line": 258,
           "exists": true
         },
         {
           "raw": "/catalogo",
           "target": "catalogo.html",
-          "line": 894,
+          "line": 895,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=collares",
           "target": "catalogo.html",
-          "line": 895,
+          "line": 896,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=earcuff",
           "target": "catalogo.html",
-          "line": 896,
+          "line": 897,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=gafas",
           "target": "catalogo.html",
-          "line": 897,
+          "line": 898,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=aros",
           "target": "catalogo.html",
-          "line": 898,
+          "line": 899,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=armcuff",
           "target": "catalogo.html",
-          "line": 899,
+          "line": 900,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=anillos",
           "target": "catalogo.html",
-          "line": 900,
+          "line": 901,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=joyeros",
           "target": "catalogo.html",
-          "line": 901,
+          "line": 902,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=pulseras",
           "target": "catalogo.html",
-          "line": 902,
+          "line": 903,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=relojes",
           "target": "catalogo.html",
-          "line": 903,
+          "line": 904,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=tobilleras",
           "target": "catalogo.html",
-          "line": 904,
+          "line": 905,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=bolsos",
           "target": "catalogo.html",
-          "line": 905,
+          "line": 906,
           "exists": true
         },
         {
           "raw": "/about",
           "target": "about.html",
-          "line": 912,
+          "line": 913,
           "exists": true
         },
         {
           "raw": "/envios",
           "target": "envios.html",
-          "line": 913,
+          "line": 914,
           "exists": true
         },
         {
           "raw": "/cambios-devoluciones",
           "target": "cambios-devoluciones.html",
-          "line": 914,
+          "line": 915,
           "exists": true
         },
         {
           "raw": "/preguntas-frecuentes",
           "target": "preguntas-frecuentes.html",
-          "line": 915,
+          "line": 916,
           "exists": true
         },
         {
           "raw": "/terminos",
           "target": "terminos.html",
-          "line": 916,
+          "line": 917,
           "exists": true
         },
         {
           "raw": "/privacidad",
           "target": "privacidad.html",
-          "line": 917,
+          "line": 918,
           "exists": true
         },
         {
           "raw": "/contact",
           "target": "contact.html",
-          "line": 924,
+          "line": 925,
           "exists": true
         }
       ],
@@ -20546,54 +20557,54 @@
         {
           "id": "profile-tab-resumen",
           "role": "tab",
-          "line": 100
+          "line": 101
         },
         {
           "id": "profile-tab-datos",
           "role": "tab",
-          "line": 101
+          "line": 102
         },
         {
           "id": "profile-tab-pedidos",
           "role": "tab",
-          "line": 102
+          "line": 103
         },
         {
           "id": "profile-tab-cuenta",
           "role": "tab",
-          "line": 103
+          "line": 104
         },
         {
           "id": "profile-tab-ayuda",
           "role": "tab",
-          "line": 104
+          "line": 105
         }
       ],
       "sections": [
         {
           "id": "profile-panel-resumen",
           "classes": "tt-profile-panel",
-          "line": 107
+          "line": 108
         },
         {
           "id": "profile-panel-datos",
           "classes": "tt-profile-panel",
-          "line": 115
+          "line": 116
         },
         {
           "id": "profile-panel-pedidos",
           "classes": "tt-profile-panel",
-          "line": 197
+          "line": 198
         },
         {
           "id": "profile-panel-cuenta",
           "classes": "tt-profile-panel",
-          "line": 211
+          "line": 212
         },
         {
           "id": "profile-panel-ayuda",
           "classes": "tt-profile-panel",
-          "line": 238
+          "line": 239
         }
       ],
       "buttons": [
@@ -20610,7 +20621,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 84
+          "line": 85
         },
         {
           "id": "",
@@ -20624,7 +20635,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 89
+          "line": 90
         },
         {
           "id": "profile-tab-resumen",
@@ -20640,7 +20651,7 @@
             "data-profile-tab": "resumen"
           },
           "hasSourceReference": true,
-          "line": 100
+          "line": 101
         },
         {
           "id": "profile-tab-datos",
@@ -20656,7 +20667,7 @@
             "data-profile-tab": "datos"
           },
           "hasSourceReference": true,
-          "line": 101
+          "line": 102
         },
         {
           "id": "profile-tab-pedidos",
@@ -20672,7 +20683,7 @@
             "data-profile-tab": "pedidos"
           },
           "hasSourceReference": true,
-          "line": 102
+          "line": 103
         },
         {
           "id": "profile-tab-cuenta",
@@ -20688,7 +20699,7 @@
             "data-profile-tab": "cuenta"
           },
           "hasSourceReference": true,
-          "line": 103
+          "line": 104
         },
         {
           "id": "profile-tab-ayuda",
@@ -20704,7 +20715,7 @@
             "data-profile-tab": "ayuda"
           },
           "hasSourceReference": true,
-          "line": 104
+          "line": 105
         },
         {
           "id": "btn-editar-perfil",
@@ -20718,7 +20729,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 120
+          "line": 121
         },
         {
           "id": "btn-guardar-perfil",
@@ -20733,7 +20744,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 152
+          "line": 153
         },
         {
           "id": "btn-cancelar-perfil",
@@ -20748,7 +20759,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 153
+          "line": 154
         },
         {
           "id": "btn-cambiar-ubicacion",
@@ -20763,7 +20774,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 161
+          "line": 162
         },
         {
           "id": "perfil-location-locate",
@@ -20777,7 +20788,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 185
+          "line": 186
         },
         {
           "id": "btn-guardar-ubicacion",
@@ -20792,7 +20803,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 190
+          "line": 191
         },
         {
           "id": "btn-cancelar-ubicacion",
@@ -20807,7 +20818,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 191
+          "line": 192
         },
         {
           "id": "btn-logout",
@@ -20822,7 +20833,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 234
+          "line": 235
         }
       ],
       "controls": [
@@ -20832,7 +20843,7 @@
           "name": "",
           "type": "file",
           "ariaLabel": "",
-          "line": 90,
+          "line": 91,
           "labeled": false
         },
         {
@@ -20841,7 +20852,7 @@
           "name": "",
           "type": "text",
           "ariaLabel": "",
-          "line": 127,
+          "line": 128,
           "labeled": true
         },
         {
@@ -20850,7 +20861,7 @@
           "name": "",
           "type": "tel",
           "ariaLabel": "",
-          "line": 132,
+          "line": 133,
           "labeled": true
         },
         {
@@ -20859,7 +20870,7 @@
           "name": "",
           "type": "text",
           "ariaLabel": "",
-          "line": 137,
+          "line": 138,
           "labeled": true
         },
         {
@@ -20868,7 +20879,7 @@
           "name": "",
           "type": "text",
           "ariaLabel": "",
-          "line": 147,
+          "line": 148,
           "labeled": true
         },
         {
@@ -20877,7 +20888,7 @@
           "name": "",
           "type": "text",
           "ariaLabel": "",
-          "line": 171,
+          "line": 172,
           "labeled": true
         },
         {
@@ -20886,7 +20897,7 @@
           "name": "",
           "type": "",
           "ariaLabel": "",
-          "line": 178,
+          "line": 179,
           "labeled": true
         },
         {
@@ -20895,7 +20906,7 @@
           "name": "",
           "type": "",
           "ariaLabel": "",
-          "line": 182,
+          "line": 183,
           "labeled": true
         }
       ]
@@ -38610,6 +38621,17 @@
           "line": 14
         }
       ]
+    },
+    {
+      "path": "js/pages/profile/navegar-pestanas.mjs",
+      "bytes": 1710,
+      "sha256": "072ee961dea70487f12da0230a230c9406301a70efdf393f3fe20dc9d52c41bd",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [],
+      "endpoints": []
     },
     {
       "path": "js/pages/profile/pedidos-perfil.js",
@@ -58078,8 +58100,8 @@
     },
     {
       "path": "tests/profile/initial-profile-render.spec.js",
-      "bytes": 17404,
-      "sha256": "1af8e97c9906c63cedc86d5a048a0c3da6d3939084d83a6dc1ad3f4cc8b3b3fc",
+      "bytes": 20902,
+      "sha256": "c51c0d7c68d5f7987345165f06e3b9d49a6336fecd24384eb6de93d338edddfa",
       "syntax": {
         "ok": true,
         "error": ""
@@ -58089,6 +58111,14 @@
         {
           "url": "https://lh3.googleusercontent.com/google.png",
           "line": 191
+        },
+        {
+          "url": "https://profile-keys.test/",
+          "line": 302
+        },
+        {
+          "url": "https://profile-keys.test/perfil",
+          "line": 306
         }
       ]
     },
@@ -66053,8 +66083,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 4705,
-      "sha256": "9dfa9dd4042e0ba6f9281af5e64f198b9d59cbd1f388da70b589e030c1ef2716"
+      "bytes": 722,
+      "sha256": "b4a6d45ef5e4057a60a3df38c12d5ff2438885150a16ed21104d786827a566ce"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66066,7 +66096,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "c87182c585425f55719d3f32c6d636c6a26cbc628fa01e3d28f63ef47694ae87"
+      "sha256": "c11e02a372caa6cd8237338d733aa9d672aad1ae7ef9cb0d398606d9abc51f5d"
     },
     {
       "path": "config/public-site.json",
@@ -66473,8 +66503,8 @@
     {
       "path": "css/generated/perfil-2.css",
       "extension": ".css",
-      "bytes": 173287,
-      "sha256": "6ff809748c2e5107ce40038a51e58a7906122b3ced1a457c97dd64e8192de360"
+      "bytes": 173516,
+      "sha256": "539f19eb4267e75a4fd53eac5408e6d0b1bfe67b5bac4be6555637a8c01e02cd"
     },
     {
       "path": "css/generated/perfil.css",
@@ -66635,8 +66665,8 @@
     {
       "path": "css/pages/perfil.css",
       "extension": ".css",
-      "bytes": 23808,
-      "sha256": "820571aabe3bb88eb562827195bb523042890137b8a69b12f300ee9f92c501f5"
+      "bytes": 24130,
+      "sha256": "cd385dd7128006c48a53e8534166b6934911ad5047dccf0b5af94a4caecf0fa7"
     },
     {
       "path": "css/pages/product/product-extras.css",
@@ -70899,6 +70929,12 @@
       "sha256": "69276da096e99db0b62a08caa993f110c4879fd0873ae08a1027d9ef5a52ae2b"
     },
     {
+      "path": "js/pages/profile/navegar-pestanas.mjs",
+      "extension": ".mjs",
+      "bytes": 1710,
+      "sha256": "072ee961dea70487f12da0230a230c9406301a70efdf393f3fe20dc9d52c41bd"
+    },
+    {
       "path": "js/pages/profile/pedidos-perfil.js",
       "extension": ".js",
       "bytes": 21816,
@@ -71267,8 +71303,8 @@
     {
       "path": "perfil.html",
       "extension": ".html",
-      "bytes": 64569,
-      "sha256": "5d183f1a05c5c2fc9ddebbfe590fcb72bb6f36c34324470441395a82f14841eb"
+      "bytes": 64677,
+      "sha256": "d8c3dfa0ad0a661f6f49ba085f53097d2a668dcab29a23486c40adf15b230d40"
     },
     {
       "path": "playwright.config.js",
@@ -72143,8 +72179,8 @@
     {
       "path": "scripts/cache-version-baseline.json",
       "extension": ".json",
-      "bytes": 84046,
-      "sha256": "4d86f31bb26c6efae611603954d57d90aa2b407a0cca1f547bf757be05f0b8e4"
+      "bytes": 84223,
+      "sha256": "66f4a0a47288ad209e68edceba506575431f3bcb8af3daf0e7dce8f2562d0172"
     },
     {
       "path": "scripts/ci-commands.js",
@@ -74687,8 +74723,8 @@
     {
       "path": "tests/profile/initial-profile-render.spec.js",
       "extension": ".js",
-      "bytes": 17404,
-      "sha256": "1af8e97c9906c63cedc86d5a048a0c3da6d3939084d83a6dc1ad3f4cc8b3b3fc"
+      "bytes": 20902,
+      "sha256": "c51c0d7c68d5f7987345165f06e3b9d49a6336fecd24384eb6de93d338edddfa"
     },
     {
       "path": "tests/profile/libreta-direcciones.test.mjs",
@@ -77499,14 +77535,14 @@
     },
     {
       "file": "perfil.html",
-      "line": 522,
+      "line": 523,
       "raw": "login.html",
       "target": "login.html",
       "exists": true
     },
     {
       "file": "perfil.html",
-      "line": 855,
+      "line": 856,
       "raw": "index.html",
       "target": "index.html",
       "exists": true
@@ -77576,7 +77612,7 @@
       "references": [
         {
           "file": "perfil.html",
-          "line": 522
+          "line": 523
         }
       ]
     },
@@ -78986,7 +79022,7 @@
           },
           {
             "file": "perfil.html",
-            "line": 535,
+            "line": 536,
             "operation": "doc"
           }
         ]
