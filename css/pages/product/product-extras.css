@@ -384,7 +384,7 @@ html body.tt-product-maintenance #tinsel-root .tinsel-box{
   html body.tt-product-maintenance :is(.tt-product-page, .tt-related-section) > .container {
     width: min(100%, 1580px);
     max-width: none;
-    padding-inline: clamp(24px, 2.5vw, 42px) !important;
+    padding-inline: clamp(24px, 2.5vw, 32px) !important;
   }
   /* No aumentar la foto en la misma medida que el panel de compra. */
   html:root body.tt-product-maintenance #product-grid {

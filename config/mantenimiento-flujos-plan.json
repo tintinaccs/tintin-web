@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "baseCommit": "3e20f9bb710783cbc1225e8de0be885297edfb0a",
-  "reason": "Ampliar los rieles existentes de Tintín sin duplicar hojas y separar lectura de edición explícita en los datos del perfil.",
+  "reason": "Ampliar rieles sin exceder el padding canónico y validar lectura, edición y persistencia del perfil sin alterar permisos.",
   "files": [
     {
       "path": "_headers",
@@ -11,7 +11,7 @@
     {
       "path": "about.html",
       "oldHash": "8700114f842edb84724914707bceb76802688e7e2883f43e37a4c36243eac5e2",
-      "newHash": "bd2156bcc3f49b11881492fe12efadea6c84d3915ce1e4be7b4336f4573c5734"
+      "newHash": "f0236272a96cb35e641e5c11953c7787a42ee09cc5476d3aedeee2ffc4635bd2"
     },
     {
       "path": "admin-images.html",
@@ -36,7 +36,7 @@
     {
       "path": "collections.html",
       "oldHash": "53d011fcd6b3008125841443778e4cbc62fb67adcb737c01bf753e2c677b2439",
-      "newHash": "1478c788f14e00690b42ce4b1f7fa967f65599daf261247c597012781c762177"
+      "newHash": "c696c8b420680e1d1eb4f516e88b92ba4c8c936abf119cb99826d2083ebc0b11"
     },
     {
       "path": "config/csp-runtime.js",
@@ -51,7 +51,7 @@
     {
       "path": "contact.html",
       "oldHash": "d64a85f9df0673460e0859c365c26a812facafebb4b5e29ab39afd851573c302",
-      "newHash": "632fc020815fc31994c889a75b1cb763140f61dafab7a7719901b0d643ddadde"
+      "newHash": "c8a10ef285f77e2da17fd6e8a930a5801a4375c717165f345a4d6aee00ee2038"
     },
     {
       "path": "css/pages/checkout/checkout.css",
@@ -61,22 +61,22 @@
     {
       "path": "css/pages/collections/collections-page.css",
       "oldHash": "0cde6a8f7b471817ffdfdfbe35589695c05006dbc608b0f0f35eebe1e37a17d9",
-      "newHash": "c577d25fd7a9f5848013214495df30863f9e94863f93947c940eeb37dcd13418"
+      "newHash": "bfabc9da0421b52bc43ce4b03530914c49dd300dc530a3c595ee6adfca74af03"
     },
     {
       "path": "css/pages/home/edicion-editorial-inicio.css",
       "oldHash": "35c5dfd07afff952fa25d370337a8239eaad3326c3d67e5c68c9d0f1db7b855a",
-      "newHash": "bcf73779fddc00aea223f3a4a83a0177ea560cfef54186e7586a8505b7e25752"
+      "newHash": "ccec8a80f1b1654a4f7826528d6588890c4e9a2450d47657f3095e8c79de533c"
     },
     {
       "path": "css/pages/product/product-extras.css",
       "oldHash": "0fc1b8360df91a4be1c969580bcb6d5a70ae3b3bc71e14eb215658bb5b514d4c",
-      "newHash": "da88e5fdce121aec742f1c917c1f20be57dcf00ebcc47c21531c21f6a65e5d82"
+      "newHash": "dcc5c03c5b95c66070c3efbde8ed19317f403de9c93f63c961d4840c4beaf757"
     },
     {
       "path": "index.html",
       "oldHash": "6a6647f255ae687152ac0717310281cdbf2877ae55c42b9557d522fe6f933d3d",
-      "newHash": "3c33676764f1689e2c8a6f8bfc04b8f3b0a711fd30f86b529e76b68f25b44c31"
+      "newHash": "f9471c10d43bd0d7a9a1e99f5a1c02de34d08ee4d1c8baccc9ebc330e8435ba6"
     },
     {
       "path": "perfil.html",
@@ -86,12 +86,12 @@
     {
       "path": "product.html",
       "oldHash": "844355c1a40cce253e6aaafab647ecb0e5fd1172e79e7b11cd74a36c71a22a7f",
-      "newHash": "56c9e2cfaa35d184b7bc498f6cc0478880db2858c1235710bc109e0091643374"
+      "newHash": "1189fb66eafd3c246771cec1975e36712a6ac2691826cb0511ff12f68ed7a004"
     },
     {
       "path": "scripts/cache-version-baseline.json",
       "oldHash": "31b9fab126fb91f69f790ae757291ffca0122a13e55f83c03785351cdd8b74d8",
-      "newHash": "7ca0b0c3a4fcd01fc9f0c7e6ab596ad879d835ab2b65e3865bdd40abd5dd2fe1"
+      "newHash": "4d86f31bb26c6efae611603954d57d90aa2b407a0cca1f547bf757be05f0b8e4"
     },
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",

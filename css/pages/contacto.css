@@ -26,7 +26,7 @@ body{background:var(--surface-soft,var(--pink-pale,#FFFFFF));}
   html:root body:has(.tt-contact-section):not(:has(.adm-main)) :is(.tt-page-hero, .tt-contact-section) > .container {
     width: min(100%, 1500px);
     max-width: none;
-    padding-inline: clamp(24px, 2.5vw, 44px);
+    padding-inline: clamp(24px, 2.5vw, 32px);
   }
   .tt-contact-intro { max-inline-size: 68ch; }
 }
