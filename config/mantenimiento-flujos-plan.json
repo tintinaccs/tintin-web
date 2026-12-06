@@ -1,18 +1,62 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "5006475ecd83145a77fa77102117e3f6cacfa4ec",
-  "reason": "Actualizar glob y la rama transitiva minimatch compatible sin cambiar Firebase, Monaco ni los controles de CI.",
+  "baseCommit": "f82259ed0931e2f13ca5fa30f3461afa94964e4c",
+  "reason": "Recuperar avisos de pedidos solo para las suscripciones que tuvieron fallos transitorios, con el alcance y los permisos originales.",
   "files": [
     {
-      "path": "package-lock.json",
-      "oldHash": "7f44f6a980a87852d1647ff052e9754d653179411f3d8e830267c6f4fdc6fc26",
-      "newHash": "b933b98bb512d5dabac47ef8fcb55983f4105cdbca31c660680878fcafb6e7fc"
+      "path": "admin.html",
+      "oldHash": "ea79f959bc7bb0a60bc05fd519d9a68f0c0ffb99af2cc9044965ce75a0a42f27",
+      "newHash": "a6b12398b58204f0e8fc0c2fa81c6b63e12a6ae3e82c1fae78cd0bdaf38a5ef6"
     },
     {
-      "path": "package.json",
-      "oldHash": "533d6499785f2d72894ff3adbf4cb49c9e86d3b7666dc0c14bd9866cf5015c5b",
-      "newHash": "9e235c6847b9d3cd615d5c88b9ee52f0d9c67a311cabfd5d0fc581b311573ca2"
+      "path": "cloudflare/nucleo-push.js",
+      "oldHash": "4f274dabd467eba9be13538c8290aae90607164bd640d8d85b2ec94482d7bf3b",
+      "newHash": "80c378fc5605e5b6b146641f8a137bbc2358bfec6ccfa2bc8a3694688ffb3d82"
+    },
+    {
+      "path": "cloudflare/servicio-push.js",
+      "oldHash": "0e304c5c09dd6c968e9ee78a695b8da2be435a754445fc03623521e06920168b",
+      "newHash": "4739de2acd563dc9b93961304a9aede3ab4cbc6909ee6ebeb72979241617b211"
+    },
+    {
+      "path": "functions/api/order-email-drain.js",
+      "oldHash": "3722b109cf6770d206629272b74d7e9ffffcb1db503bca8d169651f1105e7c58",
+      "newHash": "02ccfb20f9c22ba0df3474e686f97874520d70a006fa5c85da39112b1fd527ab"
+    },
+    {
+      "path": "js/admin/notifications/notificaciones-push-maestro.js",
+      "oldHash": "f44d329843947bddef4a5fcf440b9e46706450d90fe8c862ecf51041f8962b1e",
+      "newHash": "2827df6f1597824ea18fb49d6adc9f9a40b1a0bf55177d979e961f2977adac2a"
+    },
+    {
+      "path": "scripts/cache-version-baseline.json",
+      "oldHash": "46afd3d0ee0b8ebd1cd1d25749661b8e30acc7c6f387031e23773cd06767f56e",
+      "newHash": "7cd23ebddaa178fab3a748cc469f0f12ad886149530e62490f3d87896d5fe739"
     }
   ],
-  "affectedRecords": []
+  "affectedRecords": [
+    "apis-internas",
+    "apis-internas__apps-script__22",
+    "apis-internas__comentarios__39",
+    "apis-internas__correos__41",
+    "apis-internas__favoritos__37",
+    "apis-internas__firestore__21",
+    "apis-internas__likes__38",
+    "apis-internas__notificaciones__40",
+    "apis-internas__pedidos__32",
+    "apps-script",
+    "apps-script__google-sheets__24",
+    "apps-script__sheets-products-webhook__26",
+    "cf-functions__apis-internas__20",
+    "comentarios",
+    "favoritos",
+    "firestore__apps-script__23",
+    "google-sheets__apps-script__25",
+    "likes",
+    "pedidos",
+    "pedidos__inventario__33",
+    "sheets-products-webhook",
+    "sheets-products-webhook__firestore__27",
+    "super-panel__pedidos__35"
+  ]
 }

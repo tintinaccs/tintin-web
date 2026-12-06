@@ -222,10 +222,10 @@ async function loadTelemetry(page){
   window.subscribeAuthState=listener=>{listener(window.auth.currentUser);return()=>{};};
   window.apiUrl=name=>'/api/'+name;
   window.authenticatedFetch=(...args)=>window.fetch(...args);
-  window.telemetryCalls=[];window.mockSettings={enabled:true,foregroundSound:'default'};window.mockDevices=[];
+  window.telemetryCalls=[];window.mockSettings={enabled:true,foregroundSound:'default'};window.mockDevices=[];window.mockEvents=[];
   window.fetch=async(url,init={})=>{
    window.telemetryCalls.push({url,method:init.method,body:init.body});
-   const data=url.includes('push-config')?{enabled:true,vapidKey:'public-demo'}:{settings:window.mockSettings,devices:window.mockDevices,events:[]};
+   const data=url.includes('push-config')?{enabled:true,vapidKey:'public-demo'}:{settings:window.mockSettings,devices:window.mockDevices,events:window.mockEvents,status:'sent',successCount:2};
    return {ok:true,json:async()=>data};
   };
   window.timers=[];window.setInterval=fn=>{window.timers.push(fn);return window.timers.length;};
@@ -250,4 +250,20 @@ test('guardar preferencias push confirma el servidor y rehabilita el botón',asy
  await expect(page.locator('#push-master-notice')).toHaveText('Preferencias push guardadas.');
  await expect(page.locator('#btn-push-master-save')).toBeEnabled();
  expect(await page.evaluate(()=>window.telemetryCalls.filter(call=>call.method==='POST').map(call=>JSON.parse(call.body).action))).toEqual(['save-settings']);
+});
+
+test('solo el pedido parcial recuperable muestra la acción y distingue aceptación de visualización',async({page})=>{
+ await loadTelemetry(page);
+ await page.evaluate(()=>{
+   window.mockEvents=[
+     { type:'order.created', eventId:'order.created:fixture_partial', status:'partial',successCount:1,failureCount:1,retryable:true },
+     { type:'order.created', eventId:'order.created:fixture_old_partial', status:'partial',successCount:1,failureCount:1,retryable:false },
+   ];
+   for(const tick of window.timers)tick();
+ });
+ const retry=page.getByRole('button',{name:'Reintentar aviso'});
+ await expect(retry).toHaveCount(1);
+ await retry.click();
+ await expect(page.locator('#push-master-notice')).toContainText('No confirma que el sistema lo haya mostrado.');
+ expect(await page.evaluate(()=>window.telemetryCalls.filter(call=>call.method==='POST').map(call=>JSON.parse(call.body)))).toEqual([{action:'retry-order',eventId:'order.created:fixture_partial'}]);
 });

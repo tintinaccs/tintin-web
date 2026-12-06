@@ -2,13 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { sendToDevices, dispatchOrderPushEvent, retryOrderPushEvent, recordPushFailure } from '../../cloudflare/servicio-push.js';
+import { sendToDevices, dispatchOrderPushEvent, retryOrderPushEvent, recordPushFailure, drainOrderPushRetries } from '../../cloudflare/servicio-push.js';
 import { encodeFirestoreFields, decodeFirestoreFields } from '../../cloudflare/firebase-admin-ligero.js';
 const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const env = { TINTIN_PUSH_ENABLED: 'true', FIREBASE_SERVICE_ACCOUNT_JSON: JSON.stringify({ project_id: 'fixture', client_email: 'fixture@example.test', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }) }) };
 const eventId = 'order.created:fixture_order';
 const content = { title: 'Pedido', body: 'Nuevo pedido', data: {eventId} };
-function fixture({ event, failQuery = false, failClose = false, send } = {}) {
+const deviceOne = { id: 'one', token: 'fixture-device-one-long-enough', enabled: true };
+const deviceTwo = { id: 'two', token: 'fixture-device-two-long-enough', enabled: true };
+function fixture({ event, failQuery = false, failClose = false, send, devices = () => [deviceOne] } = {}) {
   let stored = event;
   let sent = 0;
   let revision = '2026-10-30T10:00:00.000Z';
@@ -19,7 +21,13 @@ function fixture({ event, failQuery = false, failClose = false, send } = {}) {
     if (u.hostname === 'fcm.googleapis.com') { sent++; return send ? send(JSON.parse(init.body).message.token, init.signal) : Response.json({name:'sent'}); }
     if (u.pathname.endsWith(':runQuery')) {
       if (failQuery) throw new Error('fixture query unavailable');
-      return Response.json([{document:{name:'devices/one',fields:encodeFirestoreFields({token:'fixture-device-token-long-enough',enabled:true})}}]);
+      const query = JSON.parse(init.body).structuredQuery;
+      if (query.from[0].collectionId === 'pushEvents') {
+        assert.equal(query.limit, 3);
+        return Response.json(stored?.retryOrderPush ? [{document:{name:'pushEvents/fixture',fields:encodeFirestoreFields(stored)}}] : []);
+      }
+      return Response.json(devices().map(({ id, ...fields }) =>
+        ({document:{name:'devices/'+id,fields:encodeFirestoreFields(fields)}})));
     }
     if (u.pathname.endsWith(':commit')) {
       if (stored) return Response.json({error:{status:'ALREADY_EXISTS'}},{status:409});
@@ -115,4 +123,63 @@ test('libera las respuestas de reserva y FCM para no agotar conexiones del worke
   return response;
  };
  await withMockFetch(store,async()=>{assert.equal((await dispatchOrderPushEvent(env,'order.created','fixture_order',eventId)).status,'sent');assert.equal(released,2);});
+});
+
+test('el scheduler recupera solo el dispositivo del pedido rechazado temporalmente', async () => {
+ const calls=[]; let rejectTwo=true;
+ const store=fixture({devices:()=>[deviceOne,deviceTwo],send:token=>{
+  calls.push(token);
+  if(token===deviceTwo.token&&rejectTwo)return Response.json({error:{status:'UNAVAILABLE'}},{status:503});
+  return Response.json({name:'accepted'});
+ }});
+ await withMockFetch(store,async()=>{
+  const first=await dispatchOrderPushEvent(env,'order.created','fixture_order',eventId);
+  assert.equal(first.status,'partial'); assert.equal(store.event.successCount,1);
+  assert.equal(store.event.pendingDeviceKeys.length,1);
+  assert.equal(store.event.retryOrderPush,true);
+  assert.ok(!JSON.stringify(store.event).includes(deviceTwo.token));
+  rejectTwo=false;
+  const result=await drainOrderPushRetries(env);
+  assert.deepEqual(result,{checked:1,noLongerPending:1,errors:0});
+  assert.deepEqual(calls,[deviceOne.token,deviceTwo.token,deviceTwo.token]);
+  assert.equal(store.event.status,'sent');assert.equal(store.event.successCount,2);
+  assert.equal(store.event.failureCount,0);assert.equal(store.event.retryOrderPush,false);
+  assert.equal((await drainOrderPushRetries(env)).checked,0);
+ });
+});
+
+test('el reintento no entrega pedidos previos a un token reemplazado o un equipo recién registrado', async () => {
+ const calls=[];let current=[deviceOne,deviceTwo];
+ const store=fixture({devices:()=>current,send:token=>{
+  calls.push(token);
+  return token===deviceTwo.token?Response.json({error:{status:'UNAVAILABLE'}},{status:503}):Response.json({name:'accepted'});
+ }});
+ await withMockFetch(store,async()=>{
+  assert.equal((await dispatchOrderPushEvent(env,'order.created','fixture_order',eventId)).status,'partial');
+  current=[deviceOne,{...deviceTwo,token:'fixture-reemplazo-device-unique'},{id:'new',token:'fixture-new-device-long-enough',enabled:true}];
+  await retryOrderPushEvent(env,eventId);
+  assert.deepEqual(calls,[deviceOne.token,deviceTwo.token]);
+  assert.equal(store.event.successCount,1);
+  assert.equal(store.event.failureCount,1);
+  assert.equal(store.event.retryOrderPush,false);
+ });
+});
+
+test('una respuesta permanente no revoca un token que se renovó mientras FCM respondía', async () => {
+ const snapshotRevision='2026-12-06T00:00:00.000Z';
+ let devicePatches=0;
+ const store=fixture({ send: () => Response.json({error:{status:'NOT_FOUND',details:[{errorCode:'UNREGISTERED'}]}},{status:404}) });
+ const baseFetch=store.fetch;
+ store.fetch=(url,init={})=>{
+  if(new URL(url).pathname.includes('/adminPushDevices/')){
+   if(init.method==='PATCH') devicePatches++;
+   return Response.json({ updateTime:snapshotRevision, fields:encodeFirestoreFields({...deviceOne,token:'fixture-token-replacement'}) });
+  }
+  return baseFetch(url,init);
+ };
+ await withMockFetch(store,async()=>{
+  const result=await dispatchOrderPushEvent(env,'order.created','fixture_order',eventId);
+  assert.equal(result.status,'failed');assert.equal(result.disabledCount,0);
+  assert.equal(devicePatches,0);assert.equal(store.event.retryOrderPush,false);
+ });
 });
