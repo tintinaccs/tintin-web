@@ -1,57 +1,13 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "d0b613e3e9b1a4c36f036e6b132bc1d3659d3d1c",
-  "reason": "Recuperar intención inicial de push de checkout con OIDC, reserva CAS conservadora y opt-in, validado con fixtures sin enviar notificaciones.",
+  "baseCommit": "4a075343dafa680daf581113220a762400ce5a0b",
+  "reason": "Validar el cambio exclusivo de cross-spawn 7.0.6 a 7.1.2 en herramientas de desarrollo, según #1448, y regenerar los manifiestos oficiales.",
   "files": [
     {
-      "path": ".github/workflows/drenar-cola-correo-pedidos.yml",
-      "oldHash": "3607aed7e5d4bdee80bb2dafe02853150c5c7119f7fe6a4e11ce410c4b1dc49b",
-      "newHash": "e470d0b1744b4eec46a1302aa6cbbce7370fc70960be784c5f74114a2f01b125"
-    },
-    {
-      "path": "cloudflare/firestore-admin-batch.js",
-      "oldHash": "9b453be7a24a73aaec46e43ab1bef62f425dcdfc4292445a90f76efa4f4c5bcd",
-      "newHash": "d857e4c8ee43cf39366f2eac28049156ed008a2a7931d1f9454958acaa854289"
-    },
-    {
-      "path": "cloudflare/order-admin-domain.js",
-      "oldHash": "5fea3ab35d5d3f5e4e9e8cd48f2e960ed56c26434778119d38e14b8316a33e8e",
-      "newHash": "7dde00e83c892af4ddaec30dbf63d71b7cb80267b2ebf2553a91109d60643fda"
-    },
-    {
-      "path": "cloudflare/servicio-push.js",
-      "oldHash": "4739de2acd563dc9b93961304a9aede3ab4cbc6909ee6ebeb72979241617b211",
-      "newHash": "29d9fe9e2741494d82efa92bb9546e943eb2bc41593f5559991cd1b8d2fafb5a"
-    },
-    {
-      "path": "functions/api/order-email-drain.js",
-      "oldHash": "02ccfb20f9c22ba0df3474e686f97874520d70a006fa5c85da39112b1fd527ab",
-      "newHash": "2581e8d43ee0200313d2fd2ee3771cd599c3a3bde6342b787feefad67c5506bd"
+      "path": "package-lock.json",
+      "oldHash": "b933b98bb512d5dabac47ef8fcb55983f4105cdbca31c660680878fcafb6e7fc",
+      "newHash": "2d483aff4fc1af99ed941dda8b6dab575e613ff39fa7ab72733cc96638907df3"
     }
   ],
-  "affectedRecords": [
-    "apis-internas",
-    "apis-internas__apps-script__22",
-    "apis-internas__comentarios__39",
-    "apis-internas__correos__41",
-    "apis-internas__favoritos__37",
-    "apis-internas__firestore__21",
-    "apis-internas__likes__38",
-    "apis-internas__notificaciones__40",
-    "apis-internas__pedidos__32",
-    "apps-script",
-    "apps-script__google-sheets__24",
-    "apps-script__sheets-products-webhook__26",
-    "cf-functions__apis-internas__20",
-    "comentarios",
-    "favoritos",
-    "firestore__apps-script__23",
-    "google-sheets__apps-script__25",
-    "likes",
-    "pedidos",
-    "pedidos__inventario__33",
-    "sheets-products-webhook",
-    "sheets-products-webhook__firestore__27",
-    "super-panel__pedidos__35"
-  ]
+  "affectedRecords": []
 }
