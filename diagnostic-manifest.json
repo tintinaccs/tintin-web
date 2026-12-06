@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "fc653e7d4dc938a7cbb0bf474a2a456ae8935dca938d9f9b1e6da9201dc0b99f",
+  "sourceFingerprint": "1206c96cd2c084a38f92b2251260b6cc9ec9b42a1b420cb83cd4cbc25fe42ca3",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,11 +9,11 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1874,
-    "textFiles": 1721,
-    "totalBytes": 63317088,
+    "files": 1878,
+    "textFiles": 1725,
+    "totalBytes": 63323457,
     "pages": 19,
-    "modules": 1231
+    "modules": 1235
   },
   "viewports": [
     {
@@ -29608,24 +29608,30 @@
     },
     {
       "path": "functions/catalogo.js",
-      "bytes": 2169,
-      "sha256": "8e3df5663f271794f4d80edf712cae04e459ca5d2fe2f28f45e5ac9965fc674a",
+      "bytes": 2341,
+      "sha256": "865f7917d83820b0a276ed189664a80761675714c8a4d0c66088e96e91037669",
       "syntax": {
         "ok": true,
         "error": ""
       },
       "imports": [
         {
+          "raw": "./lib/canonical-public-route.mjs",
+          "target": "functions/lib/canonical-public-route.mjs",
+          "dynamic": false,
+          "line": 1
+        },
+        {
           "raw": "../cloudflare/catalogo-publico-seo.mjs",
           "target": "cloudflare/catalogo-publico-seo.mjs",
           "dynamic": false,
-          "line": 1
+          "line": 2
         },
         {
           "raw": "./product.js",
           "target": "functions/product.js",
           "dynamic": false,
-          "line": 2
+          "line": 3
         }
       ],
       "endpoints": []
@@ -29639,6 +29645,24 @@
         "error": ""
       },
       "imports": [],
+      "endpoints": []
+    },
+    {
+      "path": "functions/lib/canonical-public-route.mjs",
+      "bytes": 1968,
+      "sha256": "52672e5cce1dd9934b7a2354fc0ce4c101136b0c776d0068ca595220358d97a0",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "../../js/core/store/seo-catalogo.mjs",
+          "target": "js/core/store/seo-catalogo.mjs",
+          "dynamic": false,
+          "line": 1
+        }
+      ],
       "endpoints": []
     },
     {
@@ -29708,6 +29732,42 @@
           "line": 101
         }
       ]
+    },
+    {
+      "path": "functions/nosotros.html.js",
+      "bytes": 81,
+      "sha256": "4796bc842c2db005ddaf9f34ef246463ad2977b56f97b1c3f6261b13ffcbf0ab",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "./lib/canonical-public-route.mjs",
+          "target": "functions/lib/canonical-public-route.mjs",
+          "dynamic": false,
+          "line": 1
+        }
+      ],
+      "endpoints": []
+    },
+    {
+      "path": "functions/nosotros.js",
+      "bytes": 81,
+      "sha256": "4796bc842c2db005ddaf9f34ef246463ad2977b56f97b1c3f6261b13ffcbf0ab",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "./lib/canonical-public-route.mjs",
+          "target": "functions/lib/canonical-public-route.mjs",
+          "dynamic": false,
+          "line": 1
+        }
+      ],
+      "endpoints": []
     },
     {
       "path": "functions/pages/[slug].js",
@@ -59902,6 +59962,83 @@
       "endpoints": []
     },
     {
+      "path": "tests/seo/catalog-aliases.test.mjs",
+      "bytes": 4067,
+      "sha256": "9acbf65e0b268998674cbf3e9584e8b255b501bad6de3a4de785648dbc368fde",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "node:test",
+          "target": null,
+          "dynamic": false,
+          "line": 1
+        },
+        {
+          "raw": "node:assert/strict",
+          "target": null,
+          "dynamic": false,
+          "line": 2
+        },
+        {
+          "raw": "../../functions/lib/canonical-public-route.mjs",
+          "target": "functions/lib/canonical-public-route.mjs",
+          "dynamic": false,
+          "line": 3
+        },
+        {
+          "raw": "../../functions/catalogo.js",
+          "target": "functions/catalogo.js",
+          "dynamic": false,
+          "line": 4
+        },
+        {
+          "raw": "../../functions/[page].js",
+          "target": "functions/[page].js",
+          "dynamic": false,
+          "line": 5
+        },
+        {
+          "raw": "../../functions/nosotros.js",
+          "target": "functions/nosotros.js",
+          "dynamic": false,
+          "line": 6
+        },
+        {
+          "raw": "../../functions/nosotros.html.js",
+          "target": "functions/nosotros.html.js",
+          "dynamic": false,
+          "line": 7
+        },
+        {
+          "raw": "node:fs",
+          "target": null,
+          "dynamic": true,
+          "line": 58
+        }
+      ],
+      "endpoints": [
+        {
+          "url": "https://tintinaccs.com/",
+          "line": 9
+        },
+        {
+          "url": "https://tintinaccesorios.pages.dev/catalogo.html",
+          "line": 48
+        },
+        {
+          "url": "https://preview.tintinaccesorios.pages.dev/nosotros.html",
+          "line": 49
+        },
+        {
+          "url": "https://www.tintinaccs.com/catalogo.html",
+          "line": 50
+        }
+      ]
+    },
+    {
       "path": "tests/seo/catalog-http.test.mjs",
       "bytes": 4803,
       "sha256": "37b53476a4fe5385540ec7927b8cf82b048f2f9a24df43eb9ee5dd7b91a6b76e",
@@ -68897,8 +69034,8 @@
     {
       "path": "functions/catalogo.js",
       "extension": ".js",
-      "bytes": 2169,
-      "sha256": "8e3df5663f271794f4d80edf712cae04e459ca5d2fe2f28f45e5ac9965fc674a"
+      "bytes": 2341,
+      "sha256": "865f7917d83820b0a276ed189664a80761675714c8a4d0c66088e96e91037669"
     },
     {
       "path": "functions/collections/[handle].js",
@@ -68943,6 +69080,12 @@
       "sha256": "8fdbc16cbd92e7d9bd06fb42abbab34e0f43ab964150d7c7fe30ea49ded1f12a"
     },
     {
+      "path": "functions/lib/canonical-public-route.mjs",
+      "extension": ".mjs",
+      "bytes": 1968,
+      "sha256": "52672e5cce1dd9934b7a2354fc0ce4c101136b0c776d0068ca595220358d97a0"
+    },
+    {
       "path": "functions/lib/github-actions-oidc.js",
       "extension": ".js",
       "bytes": 5263,
@@ -68959,6 +69102,18 @@
       "extension": ".js",
       "bytes": 4151,
       "sha256": "5c4ab9b58832d3116a987c3c15b5ace30281fd2e0b1524cf3b3c553f712f165a"
+    },
+    {
+      "path": "functions/nosotros.html.js",
+      "extension": ".js",
+      "bytes": 81,
+      "sha256": "4796bc842c2db005ddaf9f34ef246463ad2977b56f97b1c3f6261b13ffcbf0ab"
+    },
+    {
+      "path": "functions/nosotros.js",
+      "extension": ".js",
+      "bytes": 81,
+      "sha256": "4796bc842c2db005ddaf9f34ef246463ad2977b56f97b1c3f6261b13ffcbf0ab"
     },
     {
       "path": "functions/pages/[slug].js",
@@ -75013,6 +75168,12 @@
       "extension": ".mjs",
       "bytes": 999,
       "sha256": "48a99ec18826b6effe4d249ab3812f59ecb7cbc361106e44a73095e49f4ea34a"
+    },
+    {
+      "path": "tests/seo/catalog-aliases.test.mjs",
+      "extension": ".mjs",
+      "bytes": 4067,
+      "sha256": "9acbf65e0b268998674cbf3e9584e8b255b501bad6de3a4de785648dbc368fde"
     },
     {
       "path": "tests/seo/catalog-http.test.mjs",

@@ -1,3 +1,4 @@
+import {redirectPublicAlias} from './lib/canonical-public-route.mjs';
 import {loadPublicCatalog, renderCatalogHtml} from '../cloudflare/catalogo-publico-seo.mjs';
 import {resolveProductMetadataWithin} from './product.js';
 
@@ -5,8 +6,11 @@ import {resolveProductMetadataWithin} from './product.js';
 const CATALOG_METADATA_CEILING_MS = 3500;
 
 export async function onRequest(context) {
-  const {request, env} = context;
+  const {request} = context;
   if (!['GET','HEAD'].includes(request.method)) return new Response(null,{status:405,headers:{allow:'GET, HEAD'}});
+  const redirect = redirectPublicAlias(request);
+  if (redirect) return redirect;
+  const {env} = context;
   const assetHeaders = new Headers(request.headers);
   assetHeaders.delete('if-none-match');
   assetHeaders.delete('if-modified-since');
