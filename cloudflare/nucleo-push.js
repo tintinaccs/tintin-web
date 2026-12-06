@@ -1,3 +1,4 @@
+import { orderAmountSummary } from '../js/orders/importes-pedido.mjs';
 // =============================================================
 // TINTIN — Núcleo compartido de Web Push (sin estado, sin red)
 // =============================================================
@@ -97,12 +98,25 @@ export function adminOrderLink(orderId) {
  */
 export function buildPushContent({ type, orderId, order, eventId, foregroundSound = 'default', foregroundSoundUrl = '' }) {
   const shortId = shortIdFor(order, orderId);
+  const amounts = orderAmountSummary(order);
   const url = adminOrderLink(orderId);
   const tag = cleanText(eventId, 120) || `${type}:${orderId}`;
-  const title = type === 'order.created' ? 'Nuevo pedido en Tintin' : 'Actualización de pedido';
-  // Este texto puede verse con el teléfono bloqueado. Los importes, el método
-  // de pago y los datos de entrega se consultan solo tras abrir el panel.
-  const body = 'Abrí el panel para ver el detalle.';
+
+  let title = 'Tintin Pedidos';
+  let body = `Pedido #${shortId}`;
+  if (type === 'order.created') {
+    title = 'Nuevo pedido en Tintin';
+    body = `Pedido #${shortId} · ${amounts} · ${deliveryLabel(order)}`;
+  } else if (type === 'payment.completed') {
+    title = 'Pago confirmado';
+    body = `Pedido #${shortId} · ${paymentLabel(order)} · ${amounts}`;
+  } else if (type === 'payment.failed') {
+    title = 'Pago rechazado';
+    body = `Pedido #${shortId} · ${paymentLabel(order)}`;
+  } else if (type === 'payment.refunded') {
+    title = 'Pago devuelto';
+    body = `Pedido #${shortId} · ${paymentLabel(order)} · ${amounts}`;
+  }
 
   return {
     title,

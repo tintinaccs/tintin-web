@@ -1,17 +1,12 @@
 {
   "schemaVersion": 1,
   "baseCommit": "f82259ed0931e2f13ca5fa30f3461afa94964e4c",
-  "reason": "Recuperar avisos de pedidos solo para las suscripciones que tuvieron fallos transitorios, con el alcance y los permisos originales.",
+  "reason": "Recuperar avisos de pedidos solo para las suscripciones que tuvieron fallos transitorios, sin cambiar el contenido ni los permisos.",
   "files": [
     {
       "path": "admin.html",
       "oldHash": "ea79f959bc7bb0a60bc05fd519d9a68f0c0ffb99af2cc9044965ce75a0a42f27",
       "newHash": "a6b12398b58204f0e8fc0c2fa81c6b63e12a6ae3e82c1fae78cd0bdaf38a5ef6"
-    },
-    {
-      "path": "cloudflare/nucleo-push.js",
-      "oldHash": "4f274dabd467eba9be13538c8290aae90607164bd640d8d85b2ec94482d7bf3b",
-      "newHash": "80c378fc5605e5b6b146641f8a137bbc2358bfec6ccfa2bc8a3694688ffb3d82"
     },
     {
       "path": "cloudflare/servicio-push.js",

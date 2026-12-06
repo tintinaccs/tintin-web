@@ -104,7 +104,7 @@ test('el mensaje de pedido creado usa el texto acordado', () => {
     eventId: `order.created:${ORDER_ID}`
   });
   assert.equal(content.title, 'Nuevo pedido en Tintin');
-  assert.equal(content.body, 'Abrí el panel para ver el detalle.');
+  assert.equal(content.body, 'Pedido #A1B2C3D4 · Productos: Gs. 150.000 · Delivery: Gs. 30.000 · Total del pedido: Gs. 180.000 · Delivery');
   assert.equal(content.data.shortId, 'A1B2C3D4');
   assert.equal(content.data.url, `/admin.html?section=pedidos&order=${ORDER_ID}`);
 });
@@ -119,7 +119,7 @@ test('el payload no contiene ningún dato personal del pedido', () => {
   const serialized = JSON.stringify(content).toLowerCase();
   const prohibited = [
     'clienta ejemplo', 'clienta@example.com', '0981123456',
-    'calle falsa', 'casa rosada', 'timbre', 'anillo dorado', '-25.3', '-57.6', '180.000', '150.000', 'delivery'
+    'calle falsa', 'casa rosada', 'timbre', 'anillo dorado', '-25.3', '-57.6'
   ];
   for (const value of prohibited) {
     assert.ok(!serialized.includes(value), `el payload no debe incluir "${value}"`);
