@@ -183,3 +183,13 @@ test('una respuesta permanente no revoca un token que se renovó mientras FCM re
   assert.equal(devicePatches,0);assert.equal(store.event.retryOrderPush,false);
  });
 });
+
+
+test('los productores clásicos y la recuperación manual no pueden repetir una reserva inicial incierta',async()=>{
+ const store=fixture({event:{eventId,type:'order.created',orderId:'fixture_order',status:'initial_recovery_uncertain',attempts:1,updatedAt:'2020-01-01',successCount:0}});
+ await withMockFetch(store,async()=>{
+   assert.equal((await dispatchOrderPushEvent(env,'order.created','fixture_order',eventId)).error,'attempts_exhausted');
+   assert.equal((await retryOrderPushEvent(env,eventId)).error,'attempts_exhausted');
+   assert.equal(store.sent,0);
+ });
+});

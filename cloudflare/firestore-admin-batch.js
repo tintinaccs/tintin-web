@@ -25,8 +25,15 @@ function encodeWrite(write, prefix) {
   const updateMask = Array.isArray(write?.mergeFields) && write.mergeFields.length
     ? { updateMask: { fieldPaths: write.mergeFields.map(field => String(field)) } }
     : {};
+  // Limitado al asiento ya existente del checkout dirigido por servidor.
+  const orderPushTimestamp = /^auditLog\/EVT_[A-Za-z0-9_-]+$/.test(path) &&
+    write?.fields?.initialOrderPushVersion?.integerValue === '1';
+  const stamp = orderPushTimestamp ? 'initialOrderPushAt' :
+    write?.stampPolicy === true && path === 'pushSettings/global' ? 'initialEnabledSince' :
+    write?.stampSubscription === true && /^adminPushDevices\/[a-f0-9]{40}$/.test(path) ? 'initialSubscriptionActivatedAt' : '';
   return {
     update: { name: prefix + path, fields: write?.fields || {} },
+    ...(stamp ? { updateTransforms: [{ fieldPath: stamp, setToServerValue: 'REQUEST_TIME' }] } : {}),
     ...updateMask,
     ...currentDocument,
   };

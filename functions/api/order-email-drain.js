@@ -1,4 +1,5 @@
-import { drainOrderPushRetries } from '../../cloudflare/servicio-push.js';
+import { drainInitialOrderPush, drainOrderPushRetries } from '../../cloudflare/servicio-push.js';
+import { configuredEpoch } from '../../cloudflare/initial-order-push-intent.mjs';
 import { drainOrderEmailQueueScheduled } from '../../cloudflare/resiliencia-correo-pedido.js';
 import {
   GitHubActionsOidcError,
@@ -49,6 +50,10 @@ export async function onRequestPost(context) {
     return jsonResponse({ ok: false, error: code }, 401, limit.headers);
   }
 
+  if (new URL(request.url).searchParams.get('mode') === 'initial-push') {
+    return drainInitialPushResponse(env, limit.headers);
+  }
+  const initialPushStatus = configuredEpoch(env) ? { initialPushEnabled: true } : {};
   try {
     // Ambos trabajos conservan su resultado: un fallo de push no bloquea el
     // correo, y una incidencia de correo no impide recuperar avisos del pedido.
@@ -58,6 +63,7 @@ export async function onRequestPost(context) {
     const result = email.value;
     const payload = {
       ok: true,
+      ...initialPushStatus,
       checked: Number(result?.checked || 0),
       drained: Number(result?.drained || 0),
       deadLettered: Number(result?.deadLettered || 0),
@@ -76,12 +82,22 @@ export async function onRequestPost(context) {
     return jsonResponse(
       {
         ok: false,
+        ...initialPushStatus,
         error: configurationError ? 'backend_configuration_missing' : 'order_email_drain_failed',
         detail,
       },
       configurationError ? 503 : 502,
       limit.headers,
     );
+  }
+}
+
+export async function drainInitialPushResponse(env, headers, drain = drainInitialOrderPush) {
+  try {
+    return jsonResponse({ ok: true, ...await drain(env) }, 200, headers);
+  } catch {
+    console.error('initial_order_push_drain_failed');
+    return jsonResponse({ ok: false, error: 'initial_order_push_drain_failed' }, 502, headers);
   }
 }
 
