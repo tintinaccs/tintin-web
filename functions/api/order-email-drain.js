@@ -1,3 +1,4 @@
+import { drainOrderPushRetries } from '../../cloudflare/servicio-push.js';
 import { drainOrderEmailQueueScheduled } from '../../cloudflare/resiliencia-correo-pedido.js';
 import {
   GitHubActionsOidcError,
@@ -49,13 +50,19 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const result = await drainOrderEmailQueueScheduled(env, { limit: 25 });
+    // Ambos trabajos conservan su resultado: un fallo de push no bloquea el
+    // correo, y una incidencia de correo no impide recuperar avisos del pedido.
+    const [email] = await Promise.allSettled([drainOrderEmailQueueScheduled(env, { limit: 25 })]);
+    const [push] = await Promise.allSettled([drainOrderPushRetries(env)]);
+    if (email.status === 'rejected') throw email.reason;
+    const result = email.value;
     const payload = {
       ok: true,
       checked: Number(result?.checked || 0),
       drained: Number(result?.drained || 0),
       deadLettered: Number(result?.deadLettered || 0),
       remaining: Number(result?.remaining || 0),
+      push: push.status === 'fulfilled' ? push.value : { error: 'order_push_retry_failed' },
       source: 'github-actions-oidc',
       runId: String(claims?.run_id || '').slice(0, 40),
       runAttempt: String(claims?.run_attempt || '').slice(0, 20),

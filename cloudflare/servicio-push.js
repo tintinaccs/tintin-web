@@ -31,6 +31,8 @@ const FCM_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
 
 const PROCESSING_TAKEOVER_MS = 60 * 1000;
 const MAX_EVENT_ATTEMPTS = 5;
+const ORDER_PUSH_RETRY_WINDOW_MS = 60 * 60 * 1000;
+const SCHEDULED_PUSH_RETRY_LIMIT = 3;
 const PUSH_REQUEST_TIMEOUT_MS = 8000;
 const PUSH_CONCURRENCY = 6;
 const PUSH_SETTINGS_PATH = 'pushSettings/global';
@@ -393,14 +395,26 @@ export async function deviceStatus(env, { uid, deviceId }) {
   };
 }
 
-async function disableDeviceById(env, deviceDocId, reason) {
-  const now = new Date();
-  await patchDocument(env, `${PUSH_DEVICES_COLLECTION}/${deviceDocId}`, {
-    enabled: fsBool(false),
-    disabledReason: fsString(cleanText(reason, 60)),
-    disabledAt: fsTime(now),
-    updatedAt: fsTime(now)
-  }).catch(() => {});
+async function disableDeviceById(env, device, reason) {
+  try {
+    const path = `${PUSH_DEVICES_COLLECTION}/${device.id}`;
+    const snapshot = await firestoreFetch(env, `/${path}`);
+    if (!snapshot.ok || !snapshot.data.updateTime) return false;
+    const current = decodeFields(snapshot.data.fields || {});
+    // Si se renovó el token después del envío, la respuesta pertenece a la
+    // suscripción anterior. Nunca deshabilitar la nueva por ese resultado.
+    if (current.token !== device.token || current.enabled !== true) return false;
+    const now = new Date();
+    await patchDocument(env, path, {
+      enabled: fsBool(false),
+      disabledReason: fsString(cleanText(reason, 60)),
+      disabledAt: fsTime(now),
+      updatedAt: fsTime(now)
+    }, snapshot.data.updateTime);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // --- Envío a FCM -----------------------------------------------------------
@@ -427,7 +441,7 @@ async function sendToDevice(env, device, content) {
 }
 
 /** Envía a una lista de dispositivos y limpia los tokens definitivamente muertos. */
-export async function sendToDevices(env, devices, content) {
+export async function sendToDevices(env, devices, content, { onTransient, onPermanent } = {}) {
   let successCount = 0;
   let failureCount = 0;
   let disabledCount = 0;
@@ -447,8 +461,10 @@ export async function sendToDevices(env, devices, content) {
       failureCount += 1;
       lastError = cleanText(result.reason, 80);
       if (result.permanent) {
-        await disableDeviceById(env, device.id, result.reason);
-        disabledCount += 1;
+        onPermanent?.();
+        if (await disableDeviceById(env, device, result.reason)) disabledCount += 1;
+      } else {
+        await onTransient?.(device);
       }
     }
   }
@@ -494,7 +510,13 @@ async function claimEvent(env, { eventId, type, orderId }) {
   if (!snapshot.ok) throw new Error('No se pudo leer el evento de notificación.');
   const existing = decodeFields(snapshot.data.fields || {});
 
-  if (existing.status === 'sent' || Number(existing.successCount) > 0) return { claimed: false, duplicate: true, path };
+  // Los eventos viejos no identifican qué equipo recibió el aviso; nunca
+  // reenviarlos en bloque cuando ya hubo una aceptación.
+  const pending = type === 'order.created' && Array.isArray(existing.pendingDeviceKeys) ? existing.pendingDeviceKeys : null;
+  if (existing.status === 'sent' || (Number(existing.successCount) > 0 && !pending?.length)) {
+    return { claimed: false, duplicate: true, path };
+  }
+  if (pending && !pending.length && existing.status !== 'no_devices') return { claimed: false, exhausted: true, path };
 
   const attempts = Number(existing.attempts) || 0;
   const updatedAtMs = Date.parse(existing.updatedAt || '') || 0;
@@ -509,12 +531,15 @@ async function claimEvent(env, { eventId, type, orderId }) {
   await patchDocument(env, path, {
     status: fsString('processing'),
     attempts: fsInt(attempts + 1),
+    ...(pending && attempts + 1 === MAX_EVENT_ATTEMPTS ? { retryOrderPush: fsBool(false) } : {}),
     updatedAt: fsTime(now)
   }, snapshot.data.updateTime);
-  return { claimed: true, path, attempts: attempts + 1 };
+  return { claimed: true, path, attempts: attempts + 1, pending,
+    acceptedCount: Number(existing.successCount) || 0,
+    terminalFailureCount: Number(existing.terminalFailureCount) || 0 };
 }
 
-async function closeEvent(env, path, result) {
+async function closeEvent(env, path, result, retry = null) {
   const now = new Date();
   const status = eventStatusFrom(result);
   await patchDocument(env, path, {
@@ -523,6 +548,11 @@ async function closeEvent(env, path, result) {
     sentAt: fsTime(now),
     successCount: fsInt(result.successCount),
     failureCount: fsInt(result.failureCount),
+    ...(retry ? {
+      pendingDeviceKeys: { arrayValue: { values: retry.keys.map(fsString) } },
+      terminalFailureCount: fsInt(retry.terminalFailures),
+      retryOrderPush: fsBool(retry.automatic && retry.keys.length > 0 && retry.attempts < MAX_EVENT_ATTEMPTS),
+    } : {}),
     lastError: fsString(cleanText(result.lastError, 200))
   });
   return status;
@@ -568,6 +598,11 @@ export async function listRecentEvents(env, limit = 20) {
     attempts: Number(event.attempts) || 0,
     successCount: Number(event.successCount) || 0,
     failureCount: Number(event.failureCount) || 0,
+    retryable: event.type === 'order.created' && Number(event.attempts) < MAX_EVENT_ATTEMPTS && (
+      Boolean(event.pendingDeviceKeys?.length) || (!Number(event.successCount) &&
+        (!Array.isArray(event.pendingDeviceKeys) || event.status === 'no_devices') &&
+        ['failed', 'processing', 'no_devices'].includes(event.status))
+    ),
     lastError: cleanText(event.lastError, 200),
     updatedAt: cleanText(event.updatedAt, 40),
     createdAt: cleanText(event.createdAt, 40)
@@ -601,15 +636,44 @@ export async function dispatchOrderPushEvent(env, type, orderId, externalEventId
   }
 
   let deliveryResult;
+  let retry = null;
   try {
-    const devices = await listActiveDevices(env);
+    let devices = await listActiveDevices(env);
+    const orderCreated = type === 'order.created';
+    let keyByDevice;
+    let missing = 0;
+    if (orderCreated && devices.length) {
+      // No guardar tokens. La huella evita avisar sobre pedidos anteriores a
+      // quien acaba de registrarse o reemplazó un token/perfil en ese equipo.
+      keyByDevice = new Map(await Promise.all(devices.map(async device =>
+        [device, device.id + ':' + await tokenFingerprint(device.token)])));
+      if (claim.pending?.length) {
+        const eligible = new Set(claim.pending);
+        devices = devices.filter(device => eligible.has(keyByDevice.get(device)));
+        missing = claim.pending.length - devices.length;
+      }
+    } else if (orderCreated && claim.pending?.length) {
+      missing = claim.pending.length;
+    }
     const sound = soundForType(settings, type);
     const content = buildPushContent({ type, orderId, order, eventId, foregroundSound: sound.mode, foregroundSoundUrl: sound.url });
+    const pending = [];
+    let permanentFailures = 0;
     const result = devices.length
-      ? await sendToDevices(env, devices, content)
+      ? await sendToDevices(env, devices, content, orderCreated ? {
+        onTransient: device => pending.push(keyByDevice.get(device)),
+        onPermanent: () => { permanentFailures += 1; },
+      } : undefined)
       : { attempted: 0, successCount: 0, failureCount: 0, disabledCount: 0, lastError: '' };
+    if (orderCreated) {
+      retry = { keys: pending, terminalFailures: (claim.terminalFailureCount || 0) + permanentFailures + missing, attempts: claim.attempts, automatic: eventId === `order.created:${orderId}` };
+      result.successCount += claim.acceptedCount || 0;
+      result.failureCount = retry.terminalFailures + pending.length;
+      result.attempted = result.successCount + result.failureCount;
+      if (missing && !result.lastError) result.lastError = 'subscription_unavailable';
+    }
     deliveryResult = result;
-    const status = await closeEvent(env, claim.path, result);
+    const status = await closeEvent(env, claim.path, result, retry);
     return {
       ok: status === 'sent' || status === 'partial' || status === 'no_devices',
       duplicate: false,
@@ -618,13 +682,14 @@ export async function dispatchOrderPushEvent(env, type, orderId, externalEventId
       successCount: result.successCount,
       failureCount: result.failureCount,
       disabledCount: result.disabledCount,
+      pendingCount: retry?.keys.length || 0,
       lastError: sanitizeError(result.lastError, 120)
     };
   } catch (error) {
     await closeEvent(env, claim.path, {
-      ...(deliveryResult || { attempted: 1, successCount: 0, failureCount: 1 }),
+      ...(deliveryResult || { attempted: 1, successCount: claim.acceptedCount || 0, failureCount: Math.max(1, (claim.terminalFailureCount || 0) + (claim.pending?.length || 0)) }),
       lastError: sanitizeError(error, 200)
-    }).catch(() => {});
+    }, retry).catch(() => {});
     throw error;
   }
 }
@@ -637,6 +702,37 @@ export async function retryOrderPushEvent(env, eventId) {
     throw new Error('Evento de pedido inválido.');
   }
   return dispatchOrderPushEvent(env, event.type, event.orderId, id);
+}
+
+/** Reintentos acotados de pedidos recientes desde el scheduler autenticado existente. */
+export async function drainOrderPushRetries(env) {
+  const summary = { checked: 0, noLongerPending: 0, errors: 0 };
+  if (!pushEnabled(env) || !(await readPushSettings(env)).enabled) return summary;
+  const events = await runQuery(env, {
+    from: [{ collectionId: PUSH_EVENTS_COLLECTION }],
+    where: { fieldFilter: { field: { fieldPath: 'retryOrderPush' }, op: 'EQUAL', value: fsBool(true) } },
+    limit: SCHEDULED_PUSH_RETRY_LIMIT,
+  });
+  for (const event of events) {
+    summary.checked += 1;
+    if (event.type !== 'order.created' || event.eventId !== `order.created:${event.orderId}`) continue;
+    const created = Date.parse(event.createdAt || '');
+    if (!Number.isFinite(created) || Date.now() - created > ORDER_PUSH_RETRY_WINDOW_MS) {
+      // Caducidad del job; no altera la posibilidad de recuperación manual.
+      await patchDocument(env, `${PUSH_EVENTS_COLLECTION}/${event.id}`, { retryOrderPush: fsBool(false) });
+      summary.noLongerPending += 1;
+      continue;
+    }
+    try {
+      const result = await retryOrderPushEvent(env, event.eventId);
+      if (result.duplicate || (result.status && result.pendingCount === 0)) {
+        summary.noLongerPending += 1;
+      }
+    } catch {
+      summary.errors += 1;
+    }
+  }
+  return summary;
 }
 
 /** Notificación de prueba: contenido fijo del servidor y eventId siempre único. */
