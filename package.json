@@ -153,6 +153,7 @@
     "csso": "5.0.5",
     "firebase": "^13.4.0",
     "firebase-tools": "^15.37.0",
+    "glob": "14.0.7",
     "lightningcss": "1.33.0",
     "monaco-editor": "0.57.0",
     "parse5": "8.1.1",
@@ -176,10 +177,10 @@
     "firebase-tools": {
       "chokidar": "4.0.3"
     },
-    "glob@>=9.0.0 <14.0.2": "14.0.3",
     "rimraf": {
-      "glob": "14.0.3"
-    }
+      "glob": "14.0.7"
+    },
+    "glob@>=9.0.0 <14.0.7": "14.0.7"
   },
   "engines": {
     "node": ">=24.12.0 <25"
