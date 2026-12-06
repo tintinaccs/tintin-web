@@ -3,10 +3,22 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { removeFixtureScripts } = require('../../scripts/lib/html-layout-fixture');
 
-test('404 anidada conserva un footer compartido y un encabezado visible al cambiar de pantalla', async ({ page }) => {
+test('404 anidada conserva un footer compartido y un encabezado visible al cambiar de pantalla', async ({ page, baseURL }) => {
   const html = fs.readFileSync(path.join(__dirname, '../../404.html'), 'utf8');
+  // Ejercita el módulo de imágenes real con ajustes vacíos, sin depender del
+  // CDN de Firebase para comprobar el logo local y la resolución de rutas.
+  const origin = new URL(baseURL).origin;
+  await page.route(url => url.origin !== origin, route => route.abort());
+  await page.route('**/images/imagenes.js*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export const HERO_IMAGE_CONFIG_VERSION = 5;
+      export const HERO_IMAGE_FALLBACKS = {};
+      export const resolveSlotImage = () => '';
+      export function onImagesUpdate(callback) { callback({}); }`,
+  }));
   await page.route('**/__shell-audit/deep/missing', route => route.fulfill({ status: 404, contentType: 'text/html', body: html }));
-  await page.goto('/__shell-audit/deep/missing', { waitUntil: 'load' });
+  const response = await page.goto('/__shell-audit/deep/missing', { waitUntil: 'load' });
+  expect(response.status()).toBe(404);
   await expect(page.locator('body')).toHaveClass(/tt-public-shell-mounted/);
   const logo = page.locator('.tt-footer .tt-logo-img');
   await expect(logo).toHaveAttribute('data-tt-image-phase5', '1');
@@ -71,6 +83,21 @@ test('WhatsApp conserva texto legible en contacto y footer con el tema público'
   await expect(page.locator('.tt-footer-wa-text')).toHaveCSS('color', 'rgb(255, 255, 255)');
 });
 
+test('login revela la página y avisa si el SDK de Auth no se puede cargar', async ({ page, baseURL }) => {
+  const origin = new URL(baseURL).origin;
+  await page.route(url => url.origin !== origin, route => route.abort());
+  await page.clock.install();
+  await page.goto('/login.html', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.login-page')).toBeHidden();
+  await page.clock.fastForward(16_000);
+  await expect(page.locator('.login-page')).toBeVisible();
+  await expect(page.locator('#login-error')).toHaveAttribute('role', 'alert');
+  await expect(page.locator('#login-error')).toContainText(/recargá la página/i);
+  await expect(page.locator('#btn-google')).toBeDisabled();
+  await expect(page.locator('#btn-send-otp')).toBeDisabled();
+  await expect(page.locator('.login-form-side')).toHaveAttribute('data-tt-flow-block', 'light');
+});
+
 // Detener los módulos permite medir el documento con sus estilos definitivos
 // antes de Auth/API. Luego se ejecuta el runtime real de cada página local.
 for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
@@ -103,6 +130,9 @@ for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
         await page.waitForLoadState('load');
         await expect(page.locator('body'), url).toHaveClass(/tt-public-shell-mounted/);
         await page.waitForFunction(() => !document.getElementById('tt-loader') || getComputedStyle(document.getElementById('tt-loader')).display === 'none', null, { timeout: 15000 });
+        if (url === '/login.html') {
+          await expect(page.locator('.login-form-side')).toHaveAttribute('data-tt-flow-block', 'light', { timeout: 20_000 });
+        }
         // Los estilos de mantenimiento deben estar aplicados también en esta
         // fase. Un solo frame final no detectaba la cascada tardía anterior.
         await page.waitForTimeout(250);

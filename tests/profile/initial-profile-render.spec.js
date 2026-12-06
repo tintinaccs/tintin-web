@@ -57,7 +57,10 @@ async function fixture(page, width, securityReady = true) {
     const subscribeAuthState = callback => { window.changeUser = user => { auth.currentUser = user; callback(user); }; };
     const readAuthHandoff = () => window.handoff;
     const createAuthHandoff = () => {};
-    const logoutSession = async () => {};
+    const logoutSession = async () => {
+      window.logoutAttempts = (window.logoutAttempts || 0) + 1;
+      if (window.logoutFailure) throw new Error('offline');
+    };
     const doc = (_db, _collection, uid) => uid;
     const getDoc = uid => new Promise((resolve, reject) => { (window.profileReads ||= {})[uid] = {resolve, reject}; });
     const getUserRole = (_uid, _email, profile) => Promise.resolve(profile?.testRole || 'client');
@@ -178,6 +181,8 @@ test('cambiar de cuenta descarta caché, lecturas tardías y permisos anteriores
 
 test('error conserva datos, impide guardar y permite reintentar', async ({ page }) => {
   await fixture(page, 390);
+  const addAddress = page.getByRole('button', { name: 'Agregar dirección' });
+  await expect(addAddress).toBeDisabled();
   await page.evaluate(() => {
     window.handoff = { uid: 'client', profile: { name: 'Ana guardada' } };
     window.changeUser(window.profileUser('client'));
@@ -188,11 +193,13 @@ test('error conserva datos, impide guardar y permite reintentar', async ({ page 
   });
   await expect(page.locator('#perfil-nombre')).toHaveValue('Ana guardada');
   await expect(page.locator('#btn-guardar-perfil')).toBeDisabled();
+  await expect(addAddress).toBeDisabled();
   await expect(page.locator('#btn-reintentar-perfil')).toBeVisible();
   await page.locator('#btn-reintentar-perfil').click();
   await page.evaluate(() => window.resolveProfile('client', { name: 'Ana recuperada' }));
   await expect(page.locator('#perfil-nombre-display')).toHaveText('Ana recuperada');
   await expect(page.locator('#btn-guardar-perfil')).toBeEnabled();
+  await expect(addAddress).toBeEnabled();
 });
 
 test('App Check tardío recupera el perfil sin recargar ni abrir escrituras antes de tiempo', async ({ page }) => {
@@ -213,6 +220,43 @@ test('App Check tardío recupera el perfil sin recargar ni abrir escrituras ante
   await page.evaluate(() => window.resolveProfile('client', { name: 'Ana recuperada' }));
   await expect(page.locator('#perfil-nombre-display')).toHaveText('Ana recuperada');
   await expect(page.locator('#btn-guardar-perfil')).toBeEnabled();
+});
+
+test('Cerrar sesión sigue disponible cuando no se puede leer el perfil', async ({ page }) => {
+  await fixture(page, 390, false);
+  await page.addScriptTag({ content: read('js/pages/profile/mantenimiento-perfil.js') });
+  await page.evaluate(() => {
+    document.documentElement.classList.add('profile-auth-pending');
+    window.logoutFailure = true;
+    window.changeUser(window.profileUser('client'));
+    document.getElementById('profile-panel-datos').hidden = true;
+    document.getElementById('profile-panel-cuenta').hidden = false;
+  });
+  await expect(page.locator('#btn-reintentar-perfil')).toBeVisible();
+  const logout = page.getByRole('button', { name: 'Cerrar sesión' });
+  await logout.click();
+  await expect(page.locator('#perfil-toast')).toBeVisible();
+  await expect(page.locator('#perfil-toast')).toHaveText('No pudimos cerrar tu sesión. Volvé a intentarlo.');
+  await expect(logout).toBeEnabled();
+  expect(await page.evaluate(() => window.logoutAttempts)).toBe(1);
+  await page.evaluate(() => { window.logoutFailure = false; });
+  await logout.click();
+  await expect(page).toHaveURL(/\/index\.html$/);
+});
+
+test('Cuenta y seguridad elimina los datos de la sesión anterior mientras espera la nueva', async ({ page }) => {
+  await fixture(page, 390);
+  await page.evaluate(() => window.changeUser(window.profileUser('old')));
+  await expect.poll(() => page.evaluate(() => Boolean(window.profileReads?.old))).toBe(true);
+  await page.evaluate(() => window.resolveProfile('old', {
+    name: 'Cuenta anterior', createdAt: '2024-02-10T15:00:00Z', lastLogin: '2025-02-10T15:00:00Z',
+  }));
+  await expect(page.locator('#perfil-alta')).toHaveText(/2024/);
+  await expect(page.locator('#perfil-ultimo-ingreso')).toHaveText(/2025/);
+  await page.evaluate(() => window.changeUser(window.profileUser('new')));
+  for (const id of ['perfil-metodo', 'perfil-metodos', 'perfil-alta', 'perfil-ultimo-ingreso']) {
+    await expect(page.locator('#' + id)).toHaveText('—');
+  }
 });
 
 for (const width of [320,390,768,1024,1280,1440,1920]) {

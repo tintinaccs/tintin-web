@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="tt-parity-safe">
 <head>
-  <meta name="tintin-page-revision" content="2f0a7776e29397b46aad64128a485c12b698a18c2becd8536e9c9dcf0f37fcd7">
+  <meta name="tintin-page-revision" content="af3ae2dc37cee1a1e9f923e9f72e8612eef72d390ebb70dcaae77a3d72ce807a">
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>window.TT_PAGE_LOADER_WAIT = true;</script>
@@ -9,7 +9,7 @@
   <script defer src="js/components/color/logotipo-marca.js?v=tintin-20261008-producto-superficies-1-logos-bottom-20261015-1-footer-transparente-20261015-1-footer-opuesto-20261015-1"></script>
 <script src="js/cargador-pagina.js?v=tintin-20261205-catalog-state-1"></script>
   <script src="js/components/navigation/compatibilidad/inicio-control-paneles.js?v=tintin-20261205-nav-inmediata-2" defer></script>
-  <script src="js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2" defer></script>
+  <script src="js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1" defer></script>
   <title>Mi Perfil | Tintin Accesorios &amp; Relojes</title>
   <meta name="robots" content="noindex, nofollow, noarchive"><link rel="icon" type="image/x-icon" href="favicon.ico?v=tintin-20261111-favicon-2">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=tintin-20261111-favicon-2">
@@ -22,7 +22,7 @@
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="js/core/firebase/firebase.js?v=tintin-20261017-domain-cutover-1">
   <link rel="modulepreload" href="js/components/navigation/compartido/barrera-arranque-shell.js?v=tintin-20260915-session-shell-2">
-  <link rel="modulepreload" href="js/components/navigation/entrada-navegacion-publica.js?v=tintin-20261205-shell-ancho-2">
+  <link rel="modulepreload" href="js/components/navigation/entrada-navegacion-publica.js?v=tintin-20261205-shell-state-1">
   <link rel="stylesheet" id="tt-perfil-css-bundle" href="css/generated/perfil.css?v=tintin-perfil-c9eddd0213466e77">
   <link rel="tt-bundled-stylesheet" href="css/core/montserrat.css?v=tintin-20260811-cls-desktop-stable-2" disabled data-tt-style-bundle="tt-perfil-css-bundle">
   <meta name="description" content="Mi perfil en Tintin Accesorios. Gestioná tu cuenta, pedidos y datos." />
@@ -159,7 +159,7 @@
     <div class="perfil-body">
       <div class="perfil-section-title"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Mis direcciones guardadas (hasta 5)</div>
       <div id="perfil-location-content"></div>
-      <button type="button" class="perfil-btn perfil-btn-outline" id="btn-cambiar-ubicacion" style="margin-top:12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Agregar dirección</button>
+      <button type="button" class="perfil-btn perfil-btn-outline" id="btn-cambiar-ubicacion" disabled style="margin-top:12px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Agregar dirección</button>
       <div id="perfil-location-editor" hidden>
         <div class="tt-profile-address-intro">
           <h3>Nueva dirección</h3>
@@ -214,10 +214,10 @@
     <div class="perfil-body">
       <div class="perfil-section-title">Datos de la cuenta</div>
       <div style="font-size:13px;color:var(--text-muted);line-height:1.9">
-        Acceso de esta sesión: <strong id="perfil-metodo"></strong><br />
-        Métodos vinculados: <strong id="perfil-metodos"></strong><br />
-        Miembro desde: <strong id="perfil-alta"></strong><br />
-        Último ingreso: <strong id="perfil-ultimo-ingreso"></strong>
+        Acceso de esta sesión: <strong id="perfil-metodo">—</strong><br />
+        Métodos vinculados: <strong id="perfil-metodos">—</strong><br />
+        Miembro desde: <strong id="perfil-alta">—</strong><br />
+        Último ingreso: <strong id="perfil-ultimo-ingreso">—</strong>
       </div>
     </div>
   </div>
@@ -269,7 +269,7 @@
 
 <!-- Scripts -->
 <script src="js/components/images/galeria-producto.js?v=tintin-20261019-variant-links-1" defer></script>
-<script src="tienda.js?v=tintin-20261205-search-recovery-1"></script>
+<script src="tienda.js?v=tintin-20261205-catalog-state-1"></script>
 
 <script type="module">
 import { auth, db, appCheckReady } from "./js/core/firebase/firebase.js?v=tintin-20261017-domain-cutover-1";
@@ -319,6 +319,13 @@ function escapeHtmlPerfil(s) {
 // Libreta de direcciones (hasta 5). La primera es la principal y es la que el
 // checkout precarga sola (`savedLocation`); `savedLocations` guarda la lista.
 let addressBook = [];
+function updateAddAddressButton() {
+  const button = document.getElementById('btn-cambiar-ubicacion');
+  const full = addressBook.length >= MAX_SAVED_LOCATIONS;
+  button.disabled = !profileConfirmed || full;
+  button.title = full ? `Ya guardaste ${MAX_SAVED_LOCATIONS} direcciones. Eliminá una para agregar otra.` : '';
+}
+
 function renderSavedLocation(list) {
   addressBook = Array.isArray(list) ? list : [];
   const el = document.getElementById('perfil-location-content');
@@ -345,12 +352,7 @@ function renderSavedLocation(list) {
       </div>`;
   }
   renderSavedMapPreviews(el, addressBook);
-  const addButton = document.getElementById('btn-cambiar-ubicacion');
-  if (addButton) {
-    const full = addressBook.length >= MAX_SAVED_LOCATIONS;
-    addButton.disabled = full;
-    addButton.title = full ? `Ya guardaste ${MAX_SAVED_LOCATIONS} direcciones. Eliminá una para agregar otra.` : '';
-  }
+  updateAddAddressButton();
 }
 
 /** Fecha legible a partir de un Timestamp de Firestore (o nada). */
@@ -423,6 +425,13 @@ let usernameEditable = false;
 let stopProfileUpdates = null;
 let stopProfileEditor = null;
 
+document.getElementById('btn-logout').onclick = () =>
+  logoutSession().then(() => { window.location.href = 'index.html'; })
+    .catch(() => {
+      window.TintinReleaseProfileButton?.('btn-logout');
+      toast('No pudimos cerrar tu sesión. Volvé a intentarlo.');
+    });
+
 function updateProfileRole(profile, user, generation) {
   void getUserRole(user.uid, user.email, profile).then(role => {
     if (generation !== profileGeneration || auth.currentUser?.uid !== user.uid) return;
@@ -480,6 +489,7 @@ function setProfileReadState(state, message) {
   document.getElementById('btn-guardar-perfil').disabled = state !== 'ready';
   document.getElementById('btn-reintentar-perfil').hidden = state !== 'error';
   document.getElementById('btn-editar-perfil').disabled = state === 'blocked';
+  updateAddAddressButton();
   if (state === 'blocked' && profileEditing) cancelProfileEditing();
 }
 
@@ -495,6 +505,7 @@ window.addEventListener('tintin:app-check-ready', event => {
 
 async function loadProfile(user, attempt = 0) {
     const generation = ++profileGeneration;
+    profileConfirmed = false;
     stopProfileUpdates?.();
     stopProfileUpdates = null;
     stopProfileEditor?.();
@@ -507,11 +518,13 @@ async function loadProfile(user, attempt = 0) {
       document.getElementById('perfil-role-card').style.display = 'none';
       document.getElementById('link-admin-panel').style.display = 'none';
       document.getElementById('perfil-username').disabled = false;
+      for (const id of ['perfil-metodo', 'perfil-metodos', 'perfil-alta', 'perfil-ultimo-ingreso']) {
+        document.getElementById(id).textContent = '—';
+      }
     }
     usernameEditable = false;
     document.getElementById('perfil-username-field').hidden = true;
     activeProfileUid = user?.uid || null;
-    profileConfirmed = false;
     document.getElementById('btn-guardar-perfil').onclick = null;
     document.getElementById('perfil-location-content').onclick = null;
     document.getElementById('btn-cambiar-ubicacion').onclick = null;
@@ -523,6 +536,9 @@ async function loadProfile(user, attempt = 0) {
       window.location.replace('login.html?from=%2Fperfil');
       return;
     }
+    // Auth ya confirmó la sesión. Sus acciones siguen disponibles aun si
+    // App Check o Firestore todavía no permiten leer los datos del perfil.
+    document.documentElement.classList.remove('profile-auth-pending');
     // Una presentación local sólo se usa después de confirmar el mismo UID
     // por Auth. Nunca decide bloqueo/rol ni habilita escrituras.
     const handoff = readAuthHandoff();
@@ -851,16 +867,6 @@ async function loadProfile(user, attempt = 0) {
     } finally { release(); }
   };
 
-  // Logout
-  document.getElementById('btn-logout').onclick = () =>
-    logoutSession().then(() => { window.location.href = 'index.html'; })
-      .catch(() => {
-        window.TintinReleaseProfileButton?.('btn-logout');
-        toast('No pudimos cerrar tu sesión. Volvé a intentarlo.');
-      });
-
-  // La sesión ya fue confirmada y el contenido fue hidratado con sus datos.
-  document.documentElement.classList.remove('profile-auth-pending');
   setProfileReadState('ready', 'Tu cuenta está actualizada.');
   hideLoading();
 

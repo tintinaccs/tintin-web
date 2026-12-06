@@ -42,6 +42,45 @@ async function stubSession(page, user = { uid: 'u', email: ADMIN_EMAIL, isAnonym
     'export const markExplicitLogout=()=>{};export const clearAuthHandoff=()=>{};export const createAuthHandoff=()=>null;export const readAuthHandoff=()=>null;')));
 }
 
+test('el control de edición recibe foco visible y solo se activa con su enlace', async ({ page }) => {
+  await stubSession(page);
+  await page.route('**/js/core/auth/roles.js*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export const SUPER_ADMIN = ${JSON.stringify(ADMIN_EMAIL)}; export const getUserRole = async () => 'superadmin';`,
+  }));
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.route(`${baseUrl}/badge-fixture*`, route => route.fulfill({
+    contentType: 'text/html',
+    body: `<!doctype html><html lang="es"><body>
+      <button id="before">Control anterior</button>
+      <section style="margin-top:1000px;height:300px" data-tt-editable="index" data-tt-section="trust">
+        <p>Texto de prueba de solo lectura</p>
+      </section>
+      <script type="module" src="/js/core/auth/insignia-edicion.js"></script>
+    </body></html>`,
+  }));
+  await page.goto(`${baseUrl}/badge-fixture`);
+  const edit = page.getByRole('link', { name: 'Editar esta sección' });
+  await expect(edit).toBeAttached();
+
+  await page.locator('#before').focus();
+  await page.keyboard.press('Tab');
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveCSS('opacity', '1');
+  await expect(edit).toBeInViewport();
+  await expect(page).not.toHaveURL(/ttEdit/);
+
+  const readOnly = page.getByText('Texto de prueba de solo lectura');
+  await readOnly.hover();
+  await readOnly.click();
+  await expect(page).not.toHaveURL(/ttEdit/);
+  await expect(readOnly).not.toHaveAttribute('contenteditable', /.+/);
+  await edit.focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/ttEdit=1&ttSection=trust$/);
+});
+
 test('Super Admin edita texto, mueve casillas y publica; Cancelar no publica', async ({ page }) => {
   await stubSession(page);
   const posts = [];

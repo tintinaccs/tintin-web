@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="tt-parity-safe">
 <head>
-  <meta name="tintin-page-revision" content="26f5446ee3e5f8e7330dd6f779cdc69706fad65f0210848da08d25aa0c47dd1d">
+  <meta name="tintin-page-revision" content="3c0a135eb83860ef07c248b590d48becea6263a69cea683341b1329def40ab20">
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>window.TT_PAGE_LOADER_WAIT = true;</script>
@@ -9,7 +9,7 @@
   <script defer src="js/components/color/logotipo-marca.js?v=tintin-20261008-producto-superficies-1-logos-bottom-20261015-1-footer-transparente-20261015-1-footer-opuesto-20261015-1"></script>
 <script src="js/cargador-pagina.js?v=tintin-20261205-catalog-state-1"></script>
   <script src="js/components/navigation/compatibilidad/inicio-control-paneles.js?v=tintin-20261205-nav-inmediata-2" defer></script>
-  <script src="js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2" defer></script>
+  <script src="js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1" defer></script>
   <title>Ingresar | Tintin Accesorios &amp; Relojes</title>
   <meta name="robots" content="noindex, nofollow, noarchive"><link rel="icon" type="image/x-icon" href="favicon.ico?v=tintin-20261111-favicon-2">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=tintin-20261111-favicon-2">
@@ -24,7 +24,7 @@
   <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js" crossorigin>
   <link rel="modulepreload" href="js/core/firebase/firebase.js?v=tintin-20261017-domain-cutover-1">
   <link rel="modulepreload" href="js/components/navigation/compartido/barrera-arranque-shell.js?v=tintin-20260915-session-shell-2">
-  <link rel="modulepreload" href="js/components/navigation/entrada-navegacion-publica.js?v=tintin-20261205-shell-ancho-2">
+  <link rel="modulepreload" href="js/components/navigation/entrada-navegacion-publica.js?v=tintin-20261205-shell-state-1">
   <link rel="preconnect" href="https://www.google.com" crossorigin>
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="stylesheet" id="tt-login-css-bundle" href="css/generated/login.css?v=tintin-login-8629bf986c7ef35f">
@@ -51,7 +51,38 @@
   <link rel="tt-bundled-stylesheet" href="css/quality/contraste.css?v=tintin-20260927-visual-1-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-footer-gradient-20261016-1" disabled data-tt-style-bundle="tt-login-css-bundle-2">
   <link rel="tt-bundled-stylesheet" href="css/theme/sistema-superficies-tintin.css?v=tintin-20261117-editorial-1" disabled data-tt-style-bundle="tt-login-css-bundle-2">
   <style>html.login-auth-pending .login-page,html.login-auth-pending .tt-footer{visibility:hidden!important}</style>
-  <script>document.documentElement.classList.add('login-auth-pending');</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('login-auth-pending');
+      const disabledControls = [];
+      let startupError;
+      // Los imports del SDK pueden fallar antes de que se ejecute el módulo de acceso.
+      const startupTimeout = window.setTimeout(() => {
+        if (!root.classList.contains('login-auth-pending')) return;
+        document.querySelectorAll('.login-box :is(button, input, select):enabled').forEach(control => {
+          control.disabled = true;
+          disabledControls.push(control);
+        });
+        startupError = document.getElementById('login-error');
+        if (startupError) {
+          startupError.textContent = 'No pudimos cargar el acceso. Revisá tu conexión y recargá la página para volver a intentar.';
+          startupError.setAttribute('role', 'alert');
+          startupError.classList.add('show');
+        }
+        root.classList.remove('login-auth-pending');
+        window.ttPageReady?.();
+      }, 15000);
+      window.addEventListener('tintin:login-auth-watchdog-ready', () => {
+        window.clearTimeout(startupTimeout);
+        disabledControls.forEach(control => { control.disabled = false; });
+        if (startupError) {
+          startupError.classList.remove('show');
+          startupError.textContent = '';
+        }
+      }, { once: true });
+    })();
+  </script>
   <script id="tt-section-flow-runtime" src="js/theme/alternancia-secciones.js?v=tintin-client-fades-20261105-1" defer></script>
   <!-- Estructura pública disponible desde el primer render -->
   <link rel="stylesheet" id="tt-login-css-bundle-3" href="css/generated/login-3.css?v=tintin-login-692767af3c0c6c8f">
@@ -313,6 +344,7 @@ window.setTimeout(() => {
   revealLoginSurface();
   showError('El acceso está tardando más de lo esperado. Revisá tu conexión o recargá para volver a intentarlo.');
 }, AUTH_NETWORK_DEADLINE_MS);
+window.dispatchEvent(new Event('tintin:login-auth-watchdog-ready'));
 function setOverlayText(text) { window.TintinLoader && window.TintinLoader.setText(text); }
 
 function showError(html) {
@@ -1371,7 +1403,7 @@ document.getElementById('btn-verify-otp').onclick = async () => {
 </script>
 <script type="module" src="js/analytics/analitica.js?v=tintin-20261117-activity-2"></script>
 <script src="js/components/images/galeria-producto.js?v=tintin-20261019-variant-links-1" defer></script>
-<script src="tienda.js?v=tintin-20261205-search-recovery-1" defer></script>
+<script src="tienda.js?v=tintin-20261205-catalog-state-1" defer></script>
   <script type="module" src="js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1"></script>
 
 <footer data-novak-footer><div id="tt-footer-ending" class="tt-footer-ending">

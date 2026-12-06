@@ -34,6 +34,7 @@ function buildCard(item) {
   const source = instagramImage(item.thumbnail);
   if (source) {
     const image = document.createElement('img');
+    image.addEventListener('error', () => image.remove(), { once: true });
     image.src = source; image.alt = ''; image.width = 640; image.height = 640; image.loading = 'lazy'; image.decoding = 'async';
     card.append(image);
   }

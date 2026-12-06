@@ -3,8 +3,6 @@ const collectionsGrid = document.getElementById('colls-page-grid');
 const featuredGrid = document.getElementById('collections-featured-grid');
 const collectionsStatus = document.getElementById('collections-grid-status');
 const featuredStatus = document.getElementById('collections-featured-status');
-// El carrito público usa el mismo coordinador de identidad que checkout y perfil.
-const cartSyncPromise = import('../../components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2');
 let liveProducts = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
 let collectionsReady = false;
 let productsReady = false;
@@ -236,7 +234,7 @@ featuredGrid?.addEventListener('click', async event => {
   button.setAttribute('aria-busy', 'true');
   button.textContent = 'Agregando...';
   try {
-    const cartSync = await cartSyncPromise;
+    const cartSync = await import('../../components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2');
     const result = await cartSync.addToCart({
       id: product.id,
       name: product.name,

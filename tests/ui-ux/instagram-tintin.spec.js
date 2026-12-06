@@ -115,6 +115,17 @@ async function openHome(page,{width,height,respond}){
  await page.addScriptTag({type:'module',url:'/js/components/social/instagram-tintin.js'});
  await page.locator('#instagram').scrollIntoViewIfNeeded();
 }
+
+test('una miniatura vencida deja visible el enlace y la descripción de la publicación', async ({ page }) => {
+ await page.route(feedPosts[0].thumbnail, route => route.fulfill({ status: 404, body: '' }));
+ await openHome(page, { width: 390, height: 844, respond: feedResponse([feedPosts[0]]) });
+ const card = page.getByRole('link', { name: /Nueva colección de pulseras/ });
+ await expect(card).toBeVisible();
+ await expect(card).toHaveAttribute('href', feedPosts[0].url);
+ await expect(card.locator('img')).toHaveCount(0);
+ await expect(card.getByText('Nueva colección de pulseras')).toBeVisible();
+});
+
 for(const [width,height,columns] of [[390,844,2],[820,1180,3],[1366,768,4]]){
  test(`Inicio muestra fotos, carruseles y videos en ${columns} columnas cuadradas, sin saltos ni scroll horizontal a ${width}x${height}`,async({page})=>{
   let release;const gate=new Promise(resolve=>{release=resolve;});

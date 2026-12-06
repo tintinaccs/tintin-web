@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "fc653e7d4dc938a7cbb0bf474a2a456ae8935dca938d9f9b1e6da9201dc0b99f",
+  "sourceFingerprint": "87205fce010b818eaf3aa2f3826ec77543bb279770c55a7de2fa706ddda32812",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,11 +9,11 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1874,
-    "textFiles": 1721,
-    "totalBytes": 63317088,
+    "files": 1875,
+    "textFiles": 1722,
+    "totalBytes": 63332493,
     "pages": 19,
-    "modules": 1231
+    "modules": 1232
   },
   "viewports": [
     {
@@ -81,8 +81,8 @@
         "guest",
         "client"
       ],
-      "bytes": 17734,
-      "sha256": "d286822302a187a06fe11d31eb1774e151f47ca15ec66e8f85a2171518fa8e63",
+      "bytes": 17732,
+      "sha256": "42341c69b8c1ee234b8bd52e7ac90bfb96d2b7e344c4d1ff6c59cc9379fb65e2",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -119,7 +119,7 @@
           "line": 10
         },
         {
-          "raw": "/js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "/js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -149,7 +149,7 @@
           "line": 192
         },
         {
-          "raw": "/tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "/tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 193
         },
@@ -717,7 +717,7 @@
           "exists": true
         },
         {
-          "raw": "/js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "/js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -753,7 +753,7 @@
           "exists": true
         },
         {
-          "raw": "/tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "/tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 193,
           "exists": true
@@ -1170,8 +1170,8 @@
         "guest",
         "client"
       ],
-      "bytes": 30954,
-      "sha256": "b18f7b2f64affdcbbd923c5b674f6e1884e3c2f004e19f53abc4837d1587d639",
+      "bytes": 30962,
+      "sha256": "24a0af5abb765f9bb28039ee19d38b116f2d9b073ba0c271abf1bd899b79e947",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -1221,7 +1221,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -1236,7 +1236,7 @@
           "line": 78
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 283
         },
@@ -1256,7 +1256,7 @@
           "line": 286
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 338
         },
@@ -1271,7 +1271,7 @@
           "line": 340
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-thumbnail-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 341
         }
@@ -1813,7 +1813,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -1831,7 +1831,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 283,
           "exists": true
@@ -1855,7 +1855,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 338,
           "exists": true
@@ -1873,7 +1873,7 @@
           "exists": true
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-thumbnail-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 341,
           "exists": true
@@ -9326,8 +9326,8 @@
         "guest",
         "client"
       ],
-      "bytes": 21627,
-      "sha256": "e554323ea57b1d222ef2a2f5d1a252c79c16a3679a620821c2fbd2a1acd859d1",
+      "bytes": 21630,
+      "sha256": "2aa344bf83c234e8575ed7372d296b4136538c095355fdb80fc8f55cd395feeb",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -9371,7 +9371,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -9386,7 +9386,7 @@
           "line": 74
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 205
         },
@@ -9406,7 +9406,7 @@
           "line": 208
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 213
         },
@@ -9909,7 +9909,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -9927,7 +9927,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 205,
           "exists": true
@@ -9951,7 +9951,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 213,
           "exists": true
@@ -10332,8 +10332,8 @@
         "guest",
         "client"
       ],
-      "bytes": 79191,
-      "sha256": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1",
+      "bytes": 79152,
+      "sha256": "3b5ba7076e09923066ee9eaa34167f45ede721e44c0f8fc450daf70c5ca1ac56",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -10389,7 +10389,7 @@
           "line": 11
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12
         },
@@ -10409,44 +10409,44 @@
           "line": 638
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 639
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 644
         },
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 1253
+          "line": 1251
         },
         {
           "raw": "js/components/reviews/valoraciones-catalogo.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/reviews/valoraciones-catalogo.js",
-          "line": 1254
+          "line": 1252
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 1255
+          "line": 1253
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 1256
+          "line": 1254
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 1257
+          "line": 1255
         },
         {
           "raw": "js/visual-builder-bootstrap.js?v=tintin-20261117-editorial-1",
           "target": "js/visual-builder-bootstrap.js",
-          "line": 1258
+          "line": 1256
         }
       ],
       "styles": [
@@ -10942,7 +10942,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12,
           "exists": true
@@ -10966,13 +10966,13 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 639,
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 644,
           "exists": true
@@ -10980,37 +10980,37 @@
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 1253,
+          "line": 1251,
           "exists": true
         },
         {
           "raw": "js/components/reviews/valoraciones-catalogo.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/reviews/valoraciones-catalogo.js",
-          "line": 1254,
+          "line": 1252,
           "exists": true
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 1255,
+          "line": 1253,
           "exists": true
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 1256,
+          "line": 1254,
           "exists": true
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 1257,
+          "line": 1255,
           "exists": true
         },
         {
           "raw": "js/visual-builder-bootstrap.js?v=tintin-20261117-editorial-1",
           "target": "js/visual-builder-bootstrap.js",
-          "line": 1258,
+          "line": 1256,
           "exists": true
         },
         {
@@ -11667,8 +11667,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 138042,
-      "sha256": "d1178567427aea14fce1cd5a98c90cfa6477cc3be3e904753aad2848a6a6d146",
+      "bytes": 138040,
+      "sha256": "faa122a0d1acf565a97e4accaa2eb1d82b6cbaccaa5254e51008aff8c2e37428",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -11718,7 +11718,7 @@
           "line": 11
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12
         },
@@ -11753,7 +11753,7 @@
           "line": 2077
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 2078
         },
@@ -12316,7 +12316,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12,
           "exists": true
@@ -12358,7 +12358,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 2078,
           "exists": true
@@ -13255,8 +13255,8 @@
         "guest",
         "client"
       ],
-      "bytes": 23429,
-      "sha256": "63540bfa9fc117a705f31671796c341dfab802ede3f8187980f152e4ae7c28f8",
+      "bytes": 23437,
+      "sha256": "b76212605f47ac97f9d4f8f35372e917b7b19f1072af0889a2aadb9448927001",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -13306,7 +13306,7 @@
           "line": 11
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12
         },
@@ -13326,12 +13326,12 @@
           "line": 229
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 230
         },
         {
-          "raw": "js/pages/collections/pagina-colecciones.js?v=tintin-20261117-activity-2",
+          "raw": "js/pages/collections/pagina-colecciones.js?v=tintin-20261205-catalog-state-1",
           "target": "js/pages/collections/pagina-colecciones.js",
           "line": 231
         },
@@ -13351,7 +13351,7 @@
           "line": 234
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 239
         },
@@ -13864,7 +13864,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12,
           "exists": true
@@ -13888,13 +13888,13 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 230,
           "exists": true
         },
         {
-          "raw": "js/pages/collections/pagina-colecciones.js?v=tintin-20261117-activity-2",
+          "raw": "js/pages/collections/pagina-colecciones.js?v=tintin-20261205-catalog-state-1",
           "target": "js/pages/collections/pagina-colecciones.js",
           "line": 231,
           "exists": true
@@ -13918,7 +13918,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 239,
           "exists": true
@@ -14305,8 +14305,8 @@
         "guest",
         "client"
       ],
-      "bytes": 28961,
-      "sha256": "0023f46cf75b2022fcb7d2cb696c754cff65e12a8222fdc079c293f66ac212c8",
+      "bytes": 28964,
+      "sha256": "bdb79498171ba3220f301b30a7a6815d9edad90c5c64d63a18d8d3df501765f9",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -14356,7 +14356,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -14371,7 +14371,7 @@
           "line": 76
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 253
         },
@@ -14391,7 +14391,7 @@
           "line": 296
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 301
         },
@@ -14949,7 +14949,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -14967,7 +14967,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 253,
           "exists": true
@@ -14991,7 +14991,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 301,
           "exists": true
@@ -15439,8 +15439,8 @@
         "guest",
         "client"
       ],
-      "bytes": 25308,
-      "sha256": "f132d7f6f05b33cefa02676b82ffa97670860639fbb3f879912391720bf108ea",
+      "bytes": 25311,
+      "sha256": "65712e5fa2755987727b0746eca404ed803ee68f9ab9c6eb917e5405a64094fd",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -15490,7 +15490,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -15505,7 +15505,7 @@
           "line": 81
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 205
         },
@@ -15525,7 +15525,7 @@
           "line": 208
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 213
         },
@@ -16033,7 +16033,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -16051,7 +16051,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 205,
           "exists": true
@@ -16075,7 +16075,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 213,
           "exists": true
@@ -16502,8 +16502,8 @@
         "guest",
         "client"
       ],
-      "bytes": 48159,
-      "sha256": "2bfa381ee3e813c9aa332d420bf2b6b24ac56255866886f92b8ef9e96980b452",
+      "bytes": 48169,
+      "sha256": "b23c783c4e7745dd1a75632aa5cda3c2555e85e400adade0a4b2c458d4259643",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -16564,7 +16564,7 @@
           "line": 26
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 27
         },
@@ -16584,7 +16584,7 @@
           "line": 445
         },
         {
-          "raw": "tienda-inicio.min.js?v=tintin-home-8ece0b964edf550f",
+          "raw": "tienda-inicio.min.js?v=tintin-home-f1e75cb73056c618",
           "target": "tienda-inicio.min.js",
           "line": 446
         },
@@ -16624,7 +16624,7 @@
           "line": 453
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 458
         },
@@ -16644,7 +16644,7 @@
           "line": 527
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-thumbnail-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 528
         }
@@ -17534,7 +17534,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 27,
           "exists": true
@@ -17558,7 +17558,7 @@
           "exists": true
         },
         {
-          "raw": "tienda-inicio.min.js?v=tintin-home-8ece0b964edf550f",
+          "raw": "tienda-inicio.min.js?v=tintin-home-f1e75cb73056c618",
           "target": "tienda-inicio.min.js",
           "line": 446,
           "exists": true
@@ -17606,7 +17606,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 458,
           "exists": true
@@ -17630,7 +17630,7 @@
           "exists": true
         },
         {
-          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-idle-1",
+          "raw": "js/components/social/instagram-tintin.js?v=tintin-20261205-instagram-thumbnail-1",
           "target": "js/components/social/instagram-tintin.js",
           "line": 528,
           "exists": true
@@ -18368,8 +18368,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 80109,
-      "sha256": "efb789d3b18bf77c43759b9296693f7220662fc8217e354e23366e3ac5f3e37f",
+      "bytes": 81486,
+      "sha256": "77fd016ac2099a2c3485ca5e568736d0b91f9114d07f3e9a9a275bec4c45dad1",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -18378,7 +18378,7 @@
         "htmlLang": "es",
         "h1Count": 1,
         "h1Lines": [
-          96
+          127
         ]
       },
       "duplicateIds": [],
@@ -18396,7 +18396,7 @@
           "error": ""
         },
         {
-          "line": 194,
+          "line": 225,
           "module": true,
           "ok": true,
           "error": ""
@@ -18425,39 +18425,39 @@
           "line": 11
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12
         },
         {
           "raw": "js/theme/alternancia-secciones.js?v=tintin-client-fades-20261105-1",
           "target": "js/theme/alternancia-secciones.js",
-          "line": 55
+          "line": 86
         },
         {
           "raw": "js/components/novak-credit.js?v=tintin-novak-20261103-2",
           "target": "js/components/novak-credit.js",
-          "line": 81
+          "line": 112
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 1372
+          "line": 1404
         },
         {
           "raw": "js/components/images/galeria-producto.js?v=tintin-20261019-variant-links-1",
           "target": "js/components/images/galeria-producto.js",
-          "line": 1373
+          "line": 1405
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
-          "line": 1374
+          "line": 1406
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 1375
+          "line": 1407
         }
       ],
       "styles": [
@@ -18569,122 +18569,122 @@
         {
           "raw": "css/generated/login-3.css?v=tintin-login-692767af3c0c6c8f",
           "target": "css/generated/login-3.css",
-          "line": 57
+          "line": 88
         },
         {
           "raw": "css/theme/superficies-marca-responsive-tintin.css?v=tintin-20260909-account-drawer-polish-1-brand-20261004-1-owner-pink-20261004-1-loads-20261007-1-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/theme/superficies-marca-responsive-tintin.css",
-          "line": 58
+          "line": 89
         },
         {
           "raw": "css/theme/pulido-marca-responsive-tintin.css?v=tintin-20260903-loader-white-brand-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1",
           "target": "css/theme/pulido-marca-responsive-tintin.css",
-          "line": 59
+          "line": 90
         },
         {
           "raw": "css/theme/seguridad-marca-responsive-tintin.css?v=tintin-20260803-brand-safety-1-brand-20261004-1-owner-pink-20261004-1-first-render-merge-20261010-1-palette-20261014-1-p1106",
           "target": "css/theme/seguridad-marca-responsive-tintin.css",
-          "line": 60
+          "line": 91
         },
         {
           "raw": "css/components/navigation/compartido/apariencia-global.css?v=tintin-20261205-shell-ancho-2",
           "target": "css/components/navigation/compartido/apariencia-global.css",
-          "line": 61
+          "line": 92
         },
         {
           "raw": "css/quality/experiencia-interfaz.css?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/quality/experiencia-interfaz.css",
-          "line": 62
+          "line": 93
         },
         {
           "raw": "css/quality/accesibilidad-global.css?v=tintin-20261122-hallmark-focus-1",
           "target": "css/quality/accesibilidad-global.css",
-          "line": 63
+          "line": 94
         },
         {
           "raw": "css/components/visual-studio-global-runtime.css?v=tintin-20260810-global-studio-4-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/components/visual-studio-global-runtime.css",
-          "line": 64
+          "line": 95
         },
         {
           "raw": "css/components/editor-visual-runtime.css?v=tintin-20261117-editorial-1",
           "target": "css/components/editor-visual-runtime.css",
-          "line": 65
+          "line": 96
         },
         {
           "raw": "css/components/notifications/notificaciones-sociales.css?v=tintin-20261117-editorial-1",
           "target": "css/components/notifications/notificaciones-sociales.css",
-          "line": 66
+          "line": 97
         },
         {
           "raw": "css/components/navigation/escritorio/encabezado-escritorio.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/escritorio/encabezado-escritorio.css",
-          "line": 67
+          "line": 98
         },
         {
           "raw": "css/components/navigation/tableta/encabezado-tableta.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/tableta/encabezado-tableta.css",
-          "line": 68
+          "line": 99
         },
         {
           "raw": "css/components/navigation/movil/encabezado-movil.css?v=tintin-20261010-mobile-single-selection-2-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/movil/encabezado-movil.css",
-          "line": 69
+          "line": 100
         },
         {
           "raw": "css/components/navigation/compartido/transiciones-navegacion.css?v=tintin-20260921-document-navigation-no-view-transition-css-1-brand-20261004-1-owner-pink-20261004-1",
           "target": "css/components/navigation/compartido/transiciones-navegacion.css",
-          "line": 70
+          "line": 101
         },
         {
           "raw": "css/components/navigation/compartido/paneles.css?v=tintin-20260916-surface-z-index-fallback-1-brand-20261004-1-owner-pink-20261004-1-domain-prepared-20261012-6-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/compartido/paneles.css",
-          "line": 71
+          "line": 102
         },
         {
           "raw": "css/components/navigation/compartido/superficie-notificaciones.css?v=tintin-20260918-header-system-solid-surfaces-1",
           "target": "css/components/navigation/compartido/superficie-notificaciones.css",
-          "line": 72
+          "line": 103
         },
         {
           "raw": "css/components/navigation/compartido/busqueda.css?v=tintin-20261030-busqueda-compacta-1-p1106",
           "target": "css/components/navigation/compartido/busqueda.css",
-          "line": 73
+          "line": 104
         },
         {
           "raw": "css/components/navigation/compartido/coherencia-visual.css?v=tintin-20261117-editorial-1",
           "target": "css/components/navigation/compartido/coherencia-visual.css",
-          "line": 74
+          "line": 105
         },
         {
           "raw": "css/pages/login/login-maintenance.css?v=tintin-20261031-seo-espacios-2-p1106",
           "target": "css/pages/login/login-maintenance.css",
-          "line": 75
+          "line": 106
         },
         {
           "raw": "css/pages/login/login-fluid-responsive.css?v=tintin-20260803-login-fluid-1-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/pages/login/login-fluid-responsive.css",
-          "line": 76
+          "line": 107
         },
         {
           "raw": "css/pages/login/login-onboarding-flow.css?v=tintin-20261001-registration-white-cards-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/pages/login/login-onboarding-flow.css",
-          "line": 77
+          "line": 108
         },
         {
           "raw": "css/pages/login/login-onboarding-form-layout.css?v=tintin-20261021-workspace-account-1-p1106",
           "target": "css/pages/login/login-onboarding-form-layout.css",
-          "line": 78
+          "line": 109
         },
         {
           "raw": "assets-tintin/novak-signature/novak-credit.css?v=tintin-novak-20261102-2",
           "target": "assets-tintin/novak-signature/novak-credit.css",
-          "line": 79
+          "line": 110
         },
         {
           "raw": "css/components/novak-credit-site.css?v=tintin-20261117-editorial-1",
           "target": "css/components/novak-credit-site.css",
-          "line": 80
+          "line": 111
         }
       ],
       "images": [
@@ -18694,7 +18694,7 @@
           "target": "assets-tintin/images/general/logo.png",
           "alt": "Tintin Accesorios y Relojes",
           "hasAlt": true,
-          "line": 90
+          "line": 121
         },
         {
           "tag": "img",
@@ -18702,7 +18702,7 @@
           "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
-          "line": 1383
+          "line": 1415
         }
       ],
       "links": [
@@ -18714,7 +18714,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 159
+          "line": 190
         },
         {
           "raw": "/",
@@ -18724,7 +18724,7 @@
           "ariaLabel": "Volver a la tienda",
           "title": "",
           "imageAlt": "",
-          "line": 168
+          "line": 199
         },
         {
           "raw": "https://novak-web.inf-novakpy.workers.dev/#inicio",
@@ -18734,7 +18734,7 @@
           "ariaLabel": "Desarrollado por NOVAK, visitar su sitio",
           "title": "",
           "imageAlt": "NOVAK",
-          "line": 1380
+          "line": 1412
         }
       ],
       "references": [
@@ -18763,7 +18763,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12,
           "exists": true
@@ -18771,37 +18771,37 @@
         {
           "raw": "js/theme/alternancia-secciones.js?v=tintin-client-fades-20261105-1",
           "target": "js/theme/alternancia-secciones.js",
-          "line": 55,
+          "line": 86,
           "exists": true
         },
         {
           "raw": "js/components/novak-credit.js?v=tintin-novak-20261103-2",
           "target": "js/components/novak-credit.js",
-          "line": 81,
+          "line": 112,
           "exists": true
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 1372,
+          "line": 1404,
           "exists": true
         },
         {
           "raw": "js/components/images/galeria-producto.js?v=tintin-20261019-variant-links-1",
           "target": "js/components/images/galeria-producto.js",
-          "line": 1373,
+          "line": 1405,
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
-          "line": 1374,
+          "line": 1406,
           "exists": true
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 1375,
+          "line": 1407,
           "exists": true
         },
         {
@@ -18933,157 +18933,157 @@
         {
           "raw": "css/generated/login-3.css?v=tintin-login-692767af3c0c6c8f",
           "target": "css/generated/login-3.css",
-          "line": 57,
+          "line": 88,
           "exists": true
         },
         {
           "raw": "css/theme/superficies-marca-responsive-tintin.css?v=tintin-20260909-account-drawer-polish-1-brand-20261004-1-owner-pink-20261004-1-loads-20261007-1-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/theme/superficies-marca-responsive-tintin.css",
-          "line": 58,
+          "line": 89,
           "exists": true
         },
         {
           "raw": "css/theme/pulido-marca-responsive-tintin.css?v=tintin-20260903-loader-white-brand-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1",
           "target": "css/theme/pulido-marca-responsive-tintin.css",
-          "line": 59,
+          "line": 90,
           "exists": true
         },
         {
           "raw": "css/theme/seguridad-marca-responsive-tintin.css?v=tintin-20260803-brand-safety-1-brand-20261004-1-owner-pink-20261004-1-first-render-merge-20261010-1-palette-20261014-1-p1106",
           "target": "css/theme/seguridad-marca-responsive-tintin.css",
-          "line": 60,
+          "line": 91,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/apariencia-global.css?v=tintin-20261205-shell-ancho-2",
           "target": "css/components/navigation/compartido/apariencia-global.css",
-          "line": 61,
+          "line": 92,
           "exists": true
         },
         {
           "raw": "css/quality/experiencia-interfaz.css?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2-palette-20261014-1-p1106",
           "target": "css/quality/experiencia-interfaz.css",
-          "line": 62,
+          "line": 93,
           "exists": true
         },
         {
           "raw": "css/quality/accesibilidad-global.css?v=tintin-20261122-hallmark-focus-1",
           "target": "css/quality/accesibilidad-global.css",
-          "line": 63,
+          "line": 94,
           "exists": true
         },
         {
           "raw": "css/components/visual-studio-global-runtime.css?v=tintin-20260810-global-studio-4-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/components/visual-studio-global-runtime.css",
-          "line": 64,
+          "line": 95,
           "exists": true
         },
         {
           "raw": "css/components/editor-visual-runtime.css?v=tintin-20261117-editorial-1",
           "target": "css/components/editor-visual-runtime.css",
-          "line": 65,
+          "line": 96,
           "exists": true
         },
         {
           "raw": "css/components/notifications/notificaciones-sociales.css?v=tintin-20261117-editorial-1",
           "target": "css/components/notifications/notificaciones-sociales.css",
-          "line": 66,
+          "line": 97,
           "exists": true
         },
         {
           "raw": "css/components/navigation/escritorio/encabezado-escritorio.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/escritorio/encabezado-escritorio.css",
-          "line": 67,
+          "line": 98,
           "exists": true
         },
         {
           "raw": "css/components/navigation/tableta/encabezado-tableta.css?v=tintin-20261010-whatsapp-release-5-palette-20261014-1-logos-bottom-20261015-1-p1106",
           "target": "css/components/navigation/tableta/encabezado-tableta.css",
-          "line": 68,
+          "line": 99,
           "exists": true
         },
         {
           "raw": "css/components/navigation/movil/encabezado-movil.css?v=tintin-20261010-mobile-single-selection-2-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/movil/encabezado-movil.css",
-          "line": 69,
+          "line": 100,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/transiciones-navegacion.css?v=tintin-20260921-document-navigation-no-view-transition-css-1-brand-20261004-1-owner-pink-20261004-1",
           "target": "css/components/navigation/compartido/transiciones-navegacion.css",
-          "line": 70,
+          "line": 101,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/paneles.css?v=tintin-20260916-surface-z-index-fallback-1-brand-20261004-1-owner-pink-20261004-1-domain-prepared-20261012-6-palette-20261014-1-nav-20261028-2-p1106",
           "target": "css/components/navigation/compartido/paneles.css",
-          "line": 71,
+          "line": 102,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/superficie-notificaciones.css?v=tintin-20260918-header-system-solid-surfaces-1",
           "target": "css/components/navigation/compartido/superficie-notificaciones.css",
-          "line": 72,
+          "line": 103,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/busqueda.css?v=tintin-20261030-busqueda-compacta-1-p1106",
           "target": "css/components/navigation/compartido/busqueda.css",
-          "line": 73,
+          "line": 104,
           "exists": true
         },
         {
           "raw": "css/components/navigation/compartido/coherencia-visual.css?v=tintin-20261117-editorial-1",
           "target": "css/components/navigation/compartido/coherencia-visual.css",
-          "line": 74,
+          "line": 105,
           "exists": true
         },
         {
           "raw": "css/pages/login/login-maintenance.css?v=tintin-20261031-seo-espacios-2-p1106",
           "target": "css/pages/login/login-maintenance.css",
-          "line": 75,
+          "line": 106,
           "exists": true
         },
         {
           "raw": "css/pages/login/login-fluid-responsive.css?v=tintin-20260803-login-fluid-1-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/pages/login/login-fluid-responsive.css",
-          "line": 76,
+          "line": 107,
           "exists": true
         },
         {
           "raw": "css/pages/login/login-onboarding-flow.css?v=tintin-20261001-registration-white-cards-2-brand-20261004-1-owner-pink-20261004-1-palette-20261014-1-p1106",
           "target": "css/pages/login/login-onboarding-flow.css",
-          "line": 77,
+          "line": 108,
           "exists": true
         },
         {
           "raw": "css/pages/login/login-onboarding-form-layout.css?v=tintin-20261021-workspace-account-1-p1106",
           "target": "css/pages/login/login-onboarding-form-layout.css",
-          "line": 78,
+          "line": 109,
           "exists": true
         },
         {
           "raw": "assets-tintin/novak-signature/novak-credit.css?v=tintin-novak-20261102-2",
           "target": "assets-tintin/novak-signature/novak-credit.css",
-          "line": 79,
+          "line": 110,
           "exists": true
         },
         {
           "raw": "css/components/novak-credit-site.css?v=tintin-20261117-editorial-1",
           "target": "css/components/novak-credit-site.css",
-          "line": 80,
+          "line": 111,
           "exists": true
         },
         {
           "raw": "assets-tintin/images/general/logo.png?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2",
           "target": "assets-tintin/images/general/logo.png",
-          "line": 90,
+          "line": 121,
           "exists": true
         },
         {
           "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
           "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
-          "line": 1383,
+          "line": 1415,
           "exists": true
         }
       ],
@@ -19094,7 +19094,7 @@
           "id": "login-exit-modal",
           "role": "dialog",
           "classes": "login-exit-modal",
-          "line": 181
+          "line": 212
         }
       ],
       "tabs": [],
@@ -19112,7 +19112,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 103
+          "line": 134
         },
         {
           "id": "btn-send-otp",
@@ -19126,7 +19126,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 121
+          "line": 152
         },
         {
           "id": "btn-paste-otp",
@@ -19140,7 +19140,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 133
+          "line": 164
         },
         {
           "id": "btn-verify-otp",
@@ -19154,7 +19154,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 136
+          "line": 167
         },
         {
           "id": "btn-resend-otp",
@@ -19168,7 +19168,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 137
+          "line": 168
         },
         {
           "id": "btn-change-email",
@@ -19182,7 +19182,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 138
+          "line": 169
         },
         {
           "id": "btn-save-profile",
@@ -19196,7 +19196,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 162
+          "line": 193
         },
         {
           "id": "btn-exit-continue",
@@ -19210,7 +19210,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 189
+          "line": 220
         },
         {
           "id": "btn-exit-logout",
@@ -19224,7 +19224,7 @@
           "inlineHandler": false,
           "dataAction": {},
           "hasSourceReference": true,
-          "line": 190
+          "line": 221
         }
       ],
       "controls": [
@@ -19234,7 +19234,7 @@
           "name": "",
           "type": "email",
           "ariaLabel": "",
-          "line": 120,
+          "line": 151,
           "labeled": true
         },
         {
@@ -19243,7 +19243,7 @@
           "name": "",
           "type": "text",
           "ariaLabel": "",
-          "line": 130,
+          "line": 161,
           "labeled": true
         },
         {
@@ -19252,7 +19252,7 @@
           "name": "",
           "type": "text",
           "ariaLabel": "",
-          "line": 145,
+          "line": 176,
           "labeled": true
         },
         {
@@ -19261,7 +19261,7 @@
           "name": "",
           "type": "hidden",
           "ariaLabel": "",
-          "line": 150,
+          "line": 181,
           "labeled": true
         },
         {
@@ -19270,7 +19270,7 @@
           "name": "",
           "type": "tel",
           "ariaLabel": "",
-          "line": 154,
+          "line": 185,
           "labeled": true
         }
       ]
@@ -19419,8 +19419,8 @@
         "agent",
         "viewer"
       ],
-      "bytes": 64591,
-      "sha256": "06b8bbeff736e2ff54f6b88e7d7eaea262d3ddef393133af8788ef8db73fe348",
+      "bytes": 64908,
+      "sha256": "81ec579a9f9c4adc61632d6c1587c5fd070c43a34c568c70e0ac3af3b5a80f19",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -19476,7 +19476,7 @@
           "line": 11
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12
         },
@@ -19506,39 +19506,39 @@
           "line": 271
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 272
         },
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 873
+          "line": 879
         },
         {
           "raw": "js/pages/profile/pedidos-perfil.js?v=tintin-20261113-senas-saldos-1",
           "target": "js/pages/profile/pedidos-perfil.js",
-          "line": 874
+          "line": 880
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 875
+          "line": 881
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 876
+          "line": 882
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 877
+          "line": 883
         },
         {
           "raw": "js/components/welcome/tutorial-bienvenida.js?v=tintin-20261117-editorial-1",
           "target": "js/components/welcome/tutorial-bienvenida.js",
-          "line": 945
+          "line": 951
         }
       ],
       "styles": [
@@ -19745,7 +19745,7 @@
           "target": "assets-tintin/images/general/logo.png",
           "alt": "TINTIN",
           "hasAlt": true,
-          "line": 884
+          "line": 890
         },
         {
           "tag": "img",
@@ -19753,7 +19753,7 @@
           "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
           "alt": "NOVAK",
           "hasAlt": true,
-          "line": 940
+          "line": 946
         }
       ],
       "links": [
@@ -19825,7 +19825,7 @@
           "ariaLabel": "Ir al inicio de TINTIN",
           "title": "",
           "imageAlt": "TINTIN",
-          "line": 883
+          "line": 889
         },
         {
           "raw": "https://wa.me/595981299331",
@@ -19835,7 +19835,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 887
+          "line": 893
         },
         {
           "raw": "/catalogo",
@@ -19845,7 +19845,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 895
+          "line": 901
         },
         {
           "raw": "/catalogo?cat=collares",
@@ -19855,7 +19855,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 896
+          "line": 902
         },
         {
           "raw": "/catalogo?cat=earcuff",
@@ -19865,7 +19865,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 897
+          "line": 903
         },
         {
           "raw": "/catalogo?cat=gafas",
@@ -19875,7 +19875,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 898
+          "line": 904
         },
         {
           "raw": "/catalogo?cat=aros",
@@ -19885,7 +19885,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 899
+          "line": 905
         },
         {
           "raw": "/catalogo?cat=armcuff",
@@ -19895,7 +19895,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 900
+          "line": 906
         },
         {
           "raw": "/catalogo?cat=anillos",
@@ -19905,7 +19905,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 901
+          "line": 907
         },
         {
           "raw": "/catalogo?cat=joyeros",
@@ -19915,7 +19915,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 902
+          "line": 908
         },
         {
           "raw": "/catalogo?cat=pulseras",
@@ -19925,7 +19925,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 903
+          "line": 909
         },
         {
           "raw": "/catalogo?cat=relojes",
@@ -19935,7 +19935,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 904
+          "line": 910
         },
         {
           "raw": "/catalogo?cat=tobilleras",
@@ -19945,7 +19945,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 905
+          "line": 911
         },
         {
           "raw": "/catalogo?cat=bolsos",
@@ -19955,7 +19955,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 906
+          "line": 912
         },
         {
           "raw": "/about",
@@ -19965,7 +19965,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 913
+          "line": 919
         },
         {
           "raw": "/envios",
@@ -19975,7 +19975,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 914
+          "line": 920
         },
         {
           "raw": "/cambios-devoluciones",
@@ -19985,7 +19985,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 915
+          "line": 921
         },
         {
           "raw": "/preguntas-frecuentes",
@@ -19995,7 +19995,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 916
+          "line": 922
         },
         {
           "raw": "/terminos",
@@ -20005,7 +20005,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 917
+          "line": 923
         },
         {
           "raw": "/privacidad",
@@ -20015,7 +20015,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 918
+          "line": 924
         },
         {
           "raw": "/contact",
@@ -20025,7 +20025,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 925
+          "line": 931
         },
         {
           "raw": "tel:+595981299331",
@@ -20035,7 +20035,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 926
+          "line": 932
         },
         {
           "raw": "mailto:tintinaccs@gmail.com",
@@ -20045,7 +20045,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 927
+          "line": 933
         },
         {
           "raw": "https://instagram.com/tintinaccs",
@@ -20055,7 +20055,7 @@
           "ariaLabel": "",
           "title": "",
           "imageAlt": "",
-          "line": 928
+          "line": 934
         },
         {
           "raw": "https://novak-web.inf-novakpy.workers.dev/#inicio",
@@ -20065,7 +20065,7 @@
           "ariaLabel": "Desarrollado por NOVAK, visitar su sitio",
           "title": "",
           "imageAlt": "NOVAK",
-          "line": 937
+          "line": 943
         }
       ],
       "references": [
@@ -20094,7 +20094,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12,
           "exists": true
@@ -20130,7 +20130,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 272,
           "exists": true
@@ -20138,37 +20138,37 @@
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 873,
+          "line": 879,
           "exists": true
         },
         {
           "raw": "js/pages/profile/pedidos-perfil.js?v=tintin-20261113-senas-saldos-1",
           "target": "js/pages/profile/pedidos-perfil.js",
-          "line": 874,
+          "line": 880,
           "exists": true
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 875,
+          "line": 881,
           "exists": true
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 876,
+          "line": 882,
           "exists": true
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 877,
+          "line": 883,
           "exists": true
         },
         {
           "raw": "js/components/welcome/tutorial-bienvenida.js?v=tintin-20261117-editorial-1",
           "target": "js/components/welcome/tutorial-bienvenida.js",
-          "line": 945,
+          "line": 951,
           "exists": true
         },
         {
@@ -20408,13 +20408,13 @@
         {
           "raw": "assets-tintin/images/general/logo.png?v=tintin-20261004-final-integration-2-master-20261007-1-encomienda-20261008-1-checkout-20261008-2",
           "target": "assets-tintin/images/general/logo.png",
-          "line": 884,
+          "line": 890,
           "exists": true
         },
         {
           "raw": "/assets-tintin/novak-signature/novak-mark-compact.svg",
           "target": "assets-tintin/novak-signature/novak-mark-compact.svg",
-          "line": 940,
+          "line": 946,
           "exists": true
         },
         {
@@ -20438,115 +20438,115 @@
         {
           "raw": "/catalogo",
           "target": "catalogo.html",
-          "line": 895,
+          "line": 901,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=collares",
           "target": "catalogo.html",
-          "line": 896,
+          "line": 902,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=earcuff",
           "target": "catalogo.html",
-          "line": 897,
+          "line": 903,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=gafas",
           "target": "catalogo.html",
-          "line": 898,
+          "line": 904,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=aros",
           "target": "catalogo.html",
-          "line": 899,
+          "line": 905,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=armcuff",
           "target": "catalogo.html",
-          "line": 900,
+          "line": 906,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=anillos",
           "target": "catalogo.html",
-          "line": 901,
+          "line": 907,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=joyeros",
           "target": "catalogo.html",
-          "line": 902,
+          "line": 908,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=pulseras",
           "target": "catalogo.html",
-          "line": 903,
+          "line": 909,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=relojes",
           "target": "catalogo.html",
-          "line": 904,
+          "line": 910,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=tobilleras",
           "target": "catalogo.html",
-          "line": 905,
+          "line": 911,
           "exists": true
         },
         {
           "raw": "/catalogo?cat=bolsos",
           "target": "catalogo.html",
-          "line": 906,
+          "line": 912,
           "exists": true
         },
         {
           "raw": "/about",
           "target": "about.html",
-          "line": 913,
+          "line": 919,
           "exists": true
         },
         {
           "raw": "/envios",
           "target": "envios.html",
-          "line": 914,
+          "line": 920,
           "exists": true
         },
         {
           "raw": "/cambios-devoluciones",
           "target": "cambios-devoluciones.html",
-          "line": 915,
+          "line": 921,
           "exists": true
         },
         {
           "raw": "/preguntas-frecuentes",
           "target": "preguntas-frecuentes.html",
-          "line": 916,
+          "line": 922,
           "exists": true
         },
         {
           "raw": "/terminos",
           "target": "terminos.html",
-          "line": 917,
+          "line": 923,
           "exists": true
         },
         {
           "raw": "/privacidad",
           "target": "privacidad.html",
-          "line": 918,
+          "line": 924,
           "exists": true
         },
         {
           "raw": "/contact",
           "target": "contact.html",
-          "line": 925,
+          "line": 931,
           "exists": true
         }
       ],
@@ -20924,8 +20924,8 @@
         "guest",
         "client"
       ],
-      "bytes": 25510,
-      "sha256": "e851fcffb515e5c7f94fa33fe20a000af6218e80ad5ebf2686668003b3d9a7cd",
+      "bytes": 25513,
+      "sha256": "b50666ee131d73deeefa55b15aaa80f0bd690b5a88d1654c3217a3395eb40635",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -20969,7 +20969,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -20984,7 +20984,7 @@
           "line": 75
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 230
         },
@@ -21004,7 +21004,7 @@
           "line": 233
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 238
         },
@@ -21507,7 +21507,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -21525,7 +21525,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 230,
           "exists": true
@@ -21549,7 +21549,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 238,
           "exists": true
@@ -21930,8 +21930,8 @@
         "guest",
         "client"
       ],
-      "bytes": 27645,
-      "sha256": "52c4a689179c0e0a36443a53eafac54e7870cae98120cd80fc0db910a02f2ac6",
+      "bytes": 27648,
+      "sha256": "4ea5b0fc6eefdf36ee53bcd11f31c655275965447af5a7f780201d40f36c338d",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -21975,7 +21975,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -21990,7 +21990,7 @@
           "line": 75
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 246
         },
@@ -22020,7 +22020,7 @@
           "line": 260
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 261
         },
@@ -22643,7 +22643,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -22661,7 +22661,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 246,
           "exists": true
@@ -22697,7 +22697,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 261,
           "exists": true
@@ -23095,8 +23095,8 @@
         "guest",
         "client"
       ],
-      "bytes": 29145,
-      "sha256": "02d79e3b9eaa32804525bf489258f49400bab30757565df7bf1f51ea5f818262",
+      "bytes": 29148,
+      "sha256": "cc96150d4b5500e172017c2d4afd32dcb7117d51b93691df2e84bbe932649657",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -23140,7 +23140,7 @@
           "line": 11
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12
         },
@@ -23150,7 +23150,7 @@
           "line": 64
         },
         {
-          "raw": "js/core/store/estado-productos.js?v=tintin-20261117-activity-2",
+          "raw": "js/core/store/estado-productos.js?v=tintin-20261205-catalog-state-1",
           "target": "js/core/store/estado-productos.js",
           "line": 65
         },
@@ -23170,7 +23170,7 @@
           "line": 333
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 334
         },
@@ -23763,7 +23763,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 12,
           "exists": true
@@ -23775,7 +23775,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/store/estado-productos.js?v=tintin-20261117-activity-2",
+          "raw": "js/core/store/estado-productos.js?v=tintin-20261205-catalog-state-1",
           "target": "js/core/store/estado-productos.js",
           "line": 65,
           "exists": true
@@ -23799,7 +23799,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 334,
           "exists": true
@@ -24425,8 +24425,8 @@
         "guest",
         "client"
       ],
-      "bytes": 24978,
-      "sha256": "71378b81ff02c40f1f81107e9ba41a02df31a6d0739d1ef9fd77bce457d360e1",
+      "bytes": 24981,
+      "sha256": "96d9517e91028b359217e80f069e217cd7dc2c3766bd7a25b226e6b4b133271c",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -24463,7 +24463,7 @@
           "line": 10
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11
         },
@@ -24478,7 +24478,7 @@
           "line": 75
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 227
         },
@@ -24508,7 +24508,7 @@
           "line": 232
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 233
         },
@@ -25151,7 +25151,7 @@
           "exists": true
         },
         {
-          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-ancho-2",
+          "raw": "js/inicio-navegacion-publica.js?v=tintin-20261205-shell-state-1",
           "target": "js/inicio-navegacion-publica.js",
           "line": 11,
           "exists": true
@@ -25169,7 +25169,7 @@
           "exists": true
         },
         {
-          "raw": "tienda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "tienda.js?v=tintin-20261205-catalog-state-1",
           "target": "tienda.js",
           "line": 227,
           "exists": true
@@ -25205,7 +25205,7 @@
           "exists": true
         },
         {
-          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261117-editorial-1",
+          "raw": "js/core/auth/insignia-edicion.js?v=tintin-20261205-foco-editorial-1",
           "target": "js/core/auth/insignia-edicion.js",
           "line": 233,
           "exists": true
@@ -27261,7 +27261,7 @@
     {
       "path": "config/csp-runtime.js",
       "bytes": 261205,
-      "sha256": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0",
+      "sha256": "5481065696b21a4a8301282a68062f624aa012f4e7f4902b3e6d3f3c7bcf0190",
       "syntax": {
         "ok": true,
         "error": ""
@@ -28333,8 +28333,8 @@
     },
     {
       "path": "functions/api/instagram-feed.js",
-      "bytes": 3829,
-      "sha256": "92ff587fdd653f0e0763bb2d4d141ddd91c61064ba3c8db66725b051c175fbb7",
+      "bytes": 4003,
+      "sha256": "b28b048cf9566271d816b75fb4229051266671d63f1d854da7d9ce296a725d97",
       "syntax": {
         "ok": true,
         "error": ""
@@ -33471,8 +33471,8 @@
     },
     {
       "path": "js/cargador-mantenimiento-pagina.js",
-      "bytes": 3402,
-      "sha256": "7d3e6fd9a977ff1c149914816ed5da745a88a0c9a88ccb2d09a34d359bf72cb0",
+      "bytes": 3406,
+      "sha256": "cac30c73f63b56a8121c06e8447953b80d10f94ba98ccfc8fb91374ef682177e",
       "syntax": {
         "ok": true,
         "error": ""
@@ -34334,8 +34334,8 @@
     },
     {
       "path": "js/components/navigation/compartido/acordeon-pie-pagina.js",
-      "bytes": 1644,
-      "sha256": "183c4dbc36a85ddbef97fc8befce34590b2c024d19f06256bff6c9b75d934cf0",
+      "bytes": 1916,
+      "sha256": "0d5b7a1c122de78cafcb10e3138a4afc09d69902f5b976c4baf980d30660c213",
       "syntax": {
         "ok": true,
         "error": ""
@@ -34408,8 +34408,8 @@
     },
     {
       "path": "js/components/navigation/compartido/carga-navegacion.js",
-      "bytes": 15794,
-      "sha256": "4b1784fd88f44596a858a063c6833bdfa553c5b6ad6d456fc068ef0cd80559b7",
+      "bytes": 15802,
+      "sha256": "8dd337bbef0f11117cda216527b370cb55fe16eeaa32a4477716d49065eaea97",
       "syntax": {
         "ok": true,
         "error": ""
@@ -34446,7 +34446,7 @@
           "line": 147
         },
         {
-          "raw": "./control-busqueda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "./control-busqueda.js?v=tintin-20261205-catalog-state-1",
           "target": "js/components/navigation/compartido/control-busqueda.js",
           "dynamic": true,
           "line": 178
@@ -34484,8 +34484,8 @@
     },
     {
       "path": "js/components/navigation/compartido/control-busqueda.js",
-      "bytes": 14262,
-      "sha256": "640fba366d19fa7896eaffc5d9563bb6607a8965827512d5d34d0f86843b07b6",
+      "bytes": 14267,
+      "sha256": "b97200f6a77bc60756084b034951111dd73d76bb62dcb894bdf2388e8ce5c708",
       "syntax": {
         "ok": true,
         "error": ""
@@ -34790,8 +34790,8 @@
     },
     {
       "path": "js/components/navigation/entrada-navegacion-publica.js",
-      "bytes": 11650,
-      "sha256": "1961c622feb54c8a709d7c2c1e04d5daf03ba0516e6bb1303e4a53b16f5068e9",
+      "bytes": 11625,
+      "sha256": "041fb505afa44ed564bb52197589d78416556e288e66515465c4bfe83b6a91f3",
       "syntax": {
         "ok": true,
         "error": ""
@@ -34858,7 +34858,7 @@
           "line": 10
         },
         {
-          "raw": "./compartido/carga-navegacion.js?v=tintin-20261205-scroll-responsive-1",
+          "raw": "./compartido/carga-navegacion.js?v=tintin-20261205-catalog-state-1",
           "target": "js/components/navigation/compartido/carga-navegacion.js",
           "dynamic": false,
           "line": 11
@@ -34882,7 +34882,7 @@
           "line": 14
         },
         {
-          "raw": "./compartido/acordeon-pie-pagina.js?v=tintin-20260916-final-production-stability-footer-1",
+          "raw": "./compartido/acordeon-pie-pagina.js?v=tintin-20261205-footer-focus-1",
           "target": "js/components/navigation/compartido/acordeon-pie-pagina.js",
           "dynamic": true,
           "line": 44
@@ -35183,8 +35183,8 @@
     },
     {
       "path": "js/components/social/instagram-tintin.js",
-      "bytes": 8923,
-      "sha256": "c10aa47de47e5f196d78a9bcade4274a3c33a245183fd4d3913bf380d5527d7f",
+      "bytes": 8998,
+      "sha256": "6bbf43bec27ac4e47eb1fafba5079b69893d9253381ac5566e8247985746fb7a",
       "syntax": {
         "ok": true,
         "error": ""
@@ -35425,8 +35425,8 @@
     },
     {
       "path": "js/core/auth/insignia-edicion.js",
-      "bytes": 6143,
-      "sha256": "83e4de0a573719f4c9d24277b528d4c62aabb5c7f0a47342fe8896dddbeb36a8",
+      "bytes": 6756,
+      "sha256": "affdad0efd13b0f42dfac8f4dcbdb0bd989141ca7ffdd1957a6e1099f7f5eea4",
       "syntax": {
         "ok": true,
         "error": ""
@@ -35454,13 +35454,13 @@
           "raw": "./permisos-roles.js?v=tintin-20261108-appcheck-fallo-1",
           "target": "js/core/auth/permisos-roles.js",
           "dynamic": true,
-          "line": 120
+          "line": 129
         },
         {
           "raw": "../store/modo-edicion-sitio.js?v=tintin-20261117-editorial-1",
           "target": "js/core/store/modo-edicion-sitio.js",
           "dynamic": true,
-          "line": 154
+          "line": 163
         }
       ],
       "endpoints": []
@@ -36328,8 +36328,8 @@
     },
     {
       "path": "js/core/store/estado-productos.js",
-      "bytes": 33361,
-      "sha256": "b2198815e0d93cbacb2af3cedfd07eef2a236faa661df28a5451a3e0a164e161",
+      "bytes": 33366,
+      "sha256": "bb3dcbaf7e0c7c3f190fa06f69b7dcd5ef4af49471974ab2a6f6cb2e082e2df8",
       "syntax": {
         "ok": true,
         "error": ""
@@ -36396,7 +36396,7 @@
           "line": 19
         },
         {
-          "raw": "../../cargador-mantenimiento-pagina.js?v=tintin-20261117-activity-2",
+          "raw": "../../cargador-mantenimiento-pagina.js?v=tintin-20261205-catalog-state-1",
           "target": "js/cargador-mantenimiento-pagina.js",
           "dynamic": false,
           "line": 4
@@ -37155,7 +37155,7 @@
     {
       "path": "js/inicio-navegacion-publica.js",
       "bytes": 1881,
-      "sha256": "dde32b07b09ccc78ce54116616598a367f863f066054c0871f1fffe8ba07791a",
+      "sha256": "2f3efd649d456ce54d06e98c9454d6bb46ed93945609891eba8c4cfbcd38c5a6",
       "syntax": {
         "ok": true,
         "error": ""
@@ -37389,8 +37389,8 @@
     },
     {
       "path": "js/pages/catalog/mantenimiento-catalogo.js",
-      "bytes": 10708,
-      "sha256": "c5b438e15d19ebff414085dfd1417ac90fc4d8eaaeba9fda356bb5dc39afb8cc",
+      "bytes": 10662,
+      "sha256": "603eee3193775b47214b96226875f34893188fec7c4bd8f30b1a17ee688a75db",
       "syntax": {
         "ok": true,
         "error": ""
@@ -37406,7 +37406,7 @@
       "endpoints": [
         {
           "url": "https://tintinaccs.com/",
-          "line": 179
+          "line": 178
         }
       ]
     },
@@ -37961,8 +37961,8 @@
     },
     {
       "path": "js/pages/collections/pagina-colecciones.js",
-      "bytes": 10915,
-      "sha256": "6c9f92e003ac6b4d66672c4b0813d95d78af4761755105f7c5426cbb65d2dedf",
+      "bytes": 10790,
+      "sha256": "bde0c015b565625e6b6f58730a39ca6e69d3ae7700402feed089d6e383a73157",
       "syntax": {
         "ok": true,
         "error": ""
@@ -37972,7 +37972,7 @@
           "raw": "../../components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2",
           "target": "js/components/cart/sincronizacion-carrito.js",
           "dynamic": true,
-          "line": 7
+          "line": 237
         }
       ],
       "endpoints": []
@@ -44461,8 +44461,8 @@
     },
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
-      "bytes": 31081,
-      "sha256": "50785ed4994a10ca395636b6c800a900a7f2d5339274bb2bbc9d43adab549400",
+      "bytes": 31079,
+      "sha256": "ebd8cc9ffadb3b85a0b4a8aa6956c279f1d469a8877399223de18f8fc330a93e",
       "syntax": {
         "ok": true,
         "error": ""
@@ -49116,6 +49116,33 @@
         {
           "url": "https://example.com/image/upload/v123/photo.webp",
           "line": 21
+        }
+      ]
+    },
+    {
+      "path": "tests/catalog/loading-state.spec.js",
+      "bytes": 4525,
+      "sha256": "8fa904bc71e9013231fe028c7005a0d6377024b0142ff50cb664e639ee06c4dd",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "../../cloudflare/catalogo-publico-seo.mjs",
+          "target": "cloudflare/catalogo-publico-seo.mjs",
+          "dynamic": true,
+          "line": 91
+        }
+      ],
+      "endpoints": [
+        {
+          "url": "https://**/",
+          "line": 27
+        },
+        {
+          "url": "https://tintinaccs.com/catalogo",
+          "line": 92
         }
       ]
     },
@@ -54668,8 +54695,8 @@
     },
     {
       "path": "tests/navigation/header-responsive.spec.js",
-      "bytes": 43129,
-      "sha256": "afcf864767e6ba950d7874d585cd3f5aadccad870cfba2eb140b1f49bf3ff16b",
+      "bytes": 43594,
+      "sha256": "3a2d6737af1330d67c9083109dec0606a2068ed2d4e6cc802720b8de5635a3fd",
       "syntax": {
         "ok": true,
         "error": ""
@@ -54678,7 +54705,7 @@
       "endpoints": [
         {
           "url": "http://www.w3.org/2000/svg",
-          "line": 553
+          "line": 561
         }
       ]
     },
@@ -55002,8 +55029,8 @@
     },
     {
       "path": "tests/navigation/public-initial-layout.spec.js",
-      "bytes": 15557,
-      "sha256": "37ddbf4d588ce0c45978743a2bbbeb8efa73ceec0e3876e81d0da1aff89049f9",
+      "bytes": 17265,
+      "sha256": "b77010366406f83cfc5d4b067f1ac7fc3eb1f2c230752498b00bc9fd39c783b2",
       "syntax": {
         "ok": true,
         "error": ""
@@ -55012,19 +55039,19 @@
       "endpoints": [
         {
           "url": "https://entry.test/$%7Bfile%7D",
-          "line": 223
+          "line": 253
         },
         {
           "url": "https://entry.test/about",
-          "line": 224
+          "line": 254
         },
         {
           "url": "https://entry.test/contact.html",
-          "line": 239
+          "line": 269
         },
         {
           "url": "https://entry.test/envios.html",
-          "line": 241
+          "line": 271
         }
       ]
     },
@@ -58100,8 +58127,8 @@
     },
     {
       "path": "tests/profile/initial-profile-render.spec.js",
-      "bytes": 22632,
-      "sha256": "ac90498d6e5ed1fd70cc39e5e01beb564bd528491cdab11613a67e2e2cb4d1bb",
+      "bytes": 24959,
+      "sha256": "d66b84ad2efc3abc7c9a6a81dbf8462771da2a6b36a5c12e2876180d4a690bf7",
       "syntax": {
         "ok": true,
         "error": ""
@@ -58110,15 +58137,15 @@
       "endpoints": [
         {
           "url": "https://lh3.googleusercontent.com/google.png",
-          "line": 223
+          "line": 267
         },
         {
           "url": "https://profile-keys.test/",
-          "line": 334
+          "line": 378
         },
         {
           "url": "https://profile-keys.test/perfil",
-          "line": 338
+          "line": 382
         }
       ]
     },
@@ -58501,8 +58528,8 @@
     },
     {
       "path": "tests/profile/profile-save-reservations.test.mjs",
-      "bytes": 6734,
-      "sha256": "40fdcfe605a790b670a4239c789fdd6327345861dfb6e3853f7e6c9ed66de1e2",
+      "bytes": 6792,
+      "sha256": "223dc10fe59b15abbef1c8017c405b48d2bf940ed949a3eeadc9f9ca20195fc3",
       "syntax": {
         "ok": true,
         "error": ""
@@ -60311,8 +60338,8 @@
     },
     {
       "path": "tests/social/instagram-feed.test.mjs",
-      "bytes": 8542,
-      "sha256": "0e20afc0813dff1af0b6f6a633e100dcaf3d9eccdf8006ffc113bfe2f4ed50c9",
+      "bytes": 9919,
+      "sha256": "03c705d4f1d04583551bb79c4bb1f0e78fff9203bfcea36b5d8157c8d05a7a2c",
       "syntax": {
         "ok": true,
         "error": ""
@@ -62591,8 +62618,8 @@
     },
     {
       "path": "tests/ui-ux/instagram-tintin.spec.js",
-      "bytes": 23573,
-      "sha256": "525a674fbf2d50bedfc8887d50a12f232aeae897451d237301b594f98ed58f24",
+      "bytes": 24182,
+      "sha256": "6d2171cf89bc0b47dd250c72be76f3da0ca49b33130c93f3ffdc8fb70ead8cf3",
       "syntax": {
         "ok": true,
         "error": ""
@@ -62665,19 +62692,19 @@
         },
         {
           "url": "https://evil.example/p/x/",
-          "line": 181
+          "line": 192
         },
         {
           "url": "https://www.instagram.com/tintinaccs/",
-          "line": 193
+          "line": 204
         },
         {
           "url": "https://www.instagram.com/reel/video1/embed/",
-          "line": 231
+          "line": 242
         },
         {
           "url": "https://www.instagram.com/reel/preload/",
-          "line": 257
+          "line": 268
         }
       ]
     },
@@ -63977,8 +64004,8 @@
     },
     {
       "path": "tests/visual-builder/modo-edicion-sitio.spec.js",
-      "bytes": 8678,
-      "sha256": "4ab7851f5970320d98202a9348445db15e0edbabd9c74f2b54a35aae012463d6",
+      "bytes": 10414,
+      "sha256": "471e892e21884c78a643b91f3586d563a11855358e8ad6332d4d6bf4b021f966",
       "syntax": {
         "ok": true,
         "error": ""
@@ -64576,8 +64603,8 @@
     },
     {
       "path": "tienda-inicio.min.js",
-      "bytes": 93651,
-      "sha256": "8ece0b964edf550f78da57d48b215a10de2f3d6e87686c9d60d4c40b30886e85",
+      "bytes": 93649,
+      "sha256": "f1e75cb73056c61878737f2c73beb38426de6af5fd808c447fe5e085fc4b8486",
       "syntax": {
         "ok": true,
         "error": ""
@@ -64590,7 +64617,7 @@
           "line": 1
         },
         {
-          "raw": "./js/components/navigation/compartido/control-busqueda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "./js/components/navigation/compartido/control-busqueda.js?v=tintin-20261205-catalog-state-1",
           "target": "js/components/navigation/compartido/control-busqueda.js",
           "dynamic": true,
           "line": 1
@@ -64633,8 +64660,8 @@
     },
     {
       "path": "tienda.js",
-      "bytes": 144827,
-      "sha256": "4b13c9de6a08789f952761585b2acbcdafe43c25e03c38cbd3e4f409783b709b",
+      "bytes": 144825,
+      "sha256": "f71f83504247b67efb4b15fedfab81b1a86338f3b8c36c36e04161f87fda3c66",
       "syntax": {
         "ok": true,
         "error": ""
@@ -64647,7 +64674,7 @@
           "line": 290
         },
         {
-          "raw": "./js/components/navigation/compartido/control-busqueda.js?v=tintin-20261205-search-recovery-1",
+          "raw": "./js/components/navigation/compartido/control-busqueda.js?v=tintin-20261205-catalog-state-1",
           "target": "js/components/navigation/compartido/control-busqueda.js",
           "dynamic": true,
           "line": 654
@@ -64823,8 +64850,8 @@
     {
       "path": "404.html",
       "extension": ".html",
-      "bytes": 17734,
-      "sha256": "d286822302a187a06fe11d31eb1774e151f47ca15ec66e8f85a2171518fa8e63"
+      "bytes": 17732,
+      "sha256": "42341c69b8c1ee234b8bd52e7ac90bfb96d2b7e344c4d1ff6c59cc9379fb65e2"
     },
     {
       "path": "DESIGN.md",
@@ -64848,7 +64875,7 @@
       "path": "_headers",
       "extension": "",
       "bytes": 4607,
-      "sha256": "ca613cfcb1208cd81bbef9ad17da93bd3e974c034a3398625938fec285115eb1"
+      "sha256": "e794198c751551176031851b418a5fc50a5d0268a05a7b737609bbdd072d7958"
     },
     {
       "path": "_redirects",
@@ -64865,8 +64892,8 @@
     {
       "path": "about.html",
       "extension": ".html",
-      "bytes": 30954,
-      "sha256": "b18f7b2f64affdcbbd923c5b674f6e1884e3c2f004e19f53abc4837d1587d639"
+      "bytes": 30962,
+      "sha256": "24a0af5abb765f9bb28039ee19d38b116f2d9b073ba0c271abf1bd899b79e947"
     },
     {
       "path": "admin-images.html",
@@ -65717,20 +65744,20 @@
     {
       "path": "cambios-devoluciones.html",
       "extension": ".html",
-      "bytes": 21627,
-      "sha256": "e554323ea57b1d222ef2a2f5d1a252c79c16a3679a620821c2fbd2a1acd859d1"
+      "bytes": 21630,
+      "sha256": "2aa344bf83c234e8575ed7372d296b4136538c095355fdb80fc8f55cd395feeb"
     },
     {
       "path": "catalogo.html",
       "extension": ".html",
-      "bytes": 79191,
-      "sha256": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1"
+      "bytes": 79152,
+      "sha256": "3b5ba7076e09923066ee9eaa34167f45ede721e44c0f8fc450daf70c5ca1ac56"
     },
     {
       "path": "checkout.html",
       "extension": ".html",
-      "bytes": 138042,
-      "sha256": "d1178567427aea14fce1cd5a98c90cfa6477cc3be3e904753aad2848a6a6d146"
+      "bytes": 138040,
+      "sha256": "faa122a0d1acf565a97e4accaa2eb1d82b6cbaccaa5254e51008aff8c2e37428"
     },
     {
       "path": "cierre-produccion-2026-09-17.md",
@@ -66059,8 +66086,8 @@
     {
       "path": "collections.html",
       "extension": ".html",
-      "bytes": 23429,
-      "sha256": "63540bfa9fc117a705f31671796c341dfab802ede3f8187980f152e4ae7c28f8"
+      "bytes": 23437,
+      "sha256": "b76212605f47ac97f9d4f8f35372e917b7b19f1072af0889a2aadb9448927001"
     },
     {
       "path": "config/account-contract.json",
@@ -66071,26 +66098,26 @@
     {
       "path": "config/ci-stages.json",
       "extension": ".json",
-      "bytes": 8522,
-      "sha256": "0d871cade56b4401f08b6737aca278977a4f90a90a77ca14c860541960b71759"
+      "bytes": 8558,
+      "sha256": "e9aa712a472cce38b95fd0683dbe26fe2e35915e46a9f6b2785433b0949bb6e9"
     },
     {
       "path": "config/csp-runtime.js",
       "extension": ".js",
       "bytes": 261205,
-      "sha256": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0"
+      "sha256": "5481065696b21a4a8301282a68062f624aa012f4e7f4902b3e6d3f3c7bcf0190"
     },
     {
       "path": "config/csp-runtime.json",
       "extension": ".json",
       "bytes": 261120,
-      "sha256": "e12d8d29b8d72fca15b84120a8bf2ed50d60de8ce16379335b83edfe2eb1dabd"
+      "sha256": "6dc5e2f4d159039e80990bf7ec2f39f2910b53099ad150ba58698fcb2530a0af"
     },
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 6934,
-      "sha256": "365a0bd64687c28e75af93dadb2e164be38f6fa828cf69c24aef55dd3e296bdf"
+      "bytes": 8654,
+      "sha256": "db55b5cd18a7a329f2bcfe2f4e06170b7ec014525093ec71248a832c7a33c5c5"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66102,7 +66129,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "72a34030018e9bf93e690f06e5aecc0e283898f5cce30580379b82ff30a8319e"
+      "sha256": "52b8fffbf37caf6cac739b24471bdbb47dd8428580b30bc9893c16071d4eecf4"
     },
     {
       "path": "config/public-site.json",
@@ -66119,8 +66146,8 @@
     {
       "path": "contact.html",
       "extension": ".html",
-      "bytes": 28961,
-      "sha256": "0023f46cf75b2022fcb7d2cb696c754cff65e12a8222fdc079c293f66ac212c8"
+      "bytes": 28964,
+      "sha256": "bdb79498171ba3220f301b30a7a6815d9edad90c5c64d63a18d8d3df501765f9"
     },
     {
       "path": "css/admin/admin-color-tokens.css",
@@ -68453,8 +68480,8 @@
     {
       "path": "envios.html",
       "extension": ".html",
-      "bytes": 25308,
-      "sha256": "f132d7f6f05b33cefa02676b82ffa97670860639fbb3f879912391720bf108ea"
+      "bytes": 25311,
+      "sha256": "65712e5fa2755987727b0746eca404ed803ee68f9ab9c6eb917e5405a64094fd"
     },
     {
       "path": "estado-final-visual-frontend.md",
@@ -68675,8 +68702,8 @@
     {
       "path": "functions/api/instagram-feed.js",
       "extension": ".js",
-      "bytes": 3829,
-      "sha256": "92ff587fdd653f0e0763bb2d4d141ddd91c61064ba3c8db66725b051c175fbb7"
+      "bytes": 4003,
+      "sha256": "b28b048cf9566271d816b75fb4229051266671d63f1d854da7d9ce296a725d97"
     },
     {
       "path": "functions/api/local-commerce-webhook.js",
@@ -69005,8 +69032,8 @@
     {
       "path": "index.html",
       "extension": ".html",
-      "bytes": 48159,
-      "sha256": "2bfa381ee3e813c9aa332d420bf2b6b24ac56255866886f92b8ef9e96980b452"
+      "bytes": 48169,
+      "sha256": "b23c783c4e7745dd1a75632aa5cda3c2555e85e400adade0a4b2c458d4259643"
     },
     {
       "path": "js/admin/admin-app.js",
@@ -69635,8 +69662,8 @@
     {
       "path": "js/cargador-mantenimiento-pagina.js",
       "extension": ".js",
-      "bytes": 3402,
-      "sha256": "7d3e6fd9a977ff1c149914816ed5da745a88a0c9a88ccb2d09a34d359bf72cb0"
+      "bytes": 3406,
+      "sha256": "cac30c73f63b56a8121c06e8447953b80d10f94ba98ccfc8fb91374ef682177e"
     },
     {
       "path": "js/cargador-pagina.js",
@@ -69875,8 +69902,8 @@
     {
       "path": "js/components/navigation/compartido/acordeon-pie-pagina.js",
       "extension": ".js",
-      "bytes": 1644,
-      "sha256": "183c4dbc36a85ddbef97fc8befce34590b2c024d19f06256bff6c9b75d934cf0"
+      "bytes": 1916,
+      "sha256": "0d5b7a1c122de78cafcb10e3138a4afc09d69902f5b976c4baf980d30660c213"
     },
     {
       "path": "js/components/navigation/compartido/apariencia-global.js",
@@ -69905,8 +69932,8 @@
     {
       "path": "js/components/navigation/compartido/carga-navegacion.js",
       "extension": ".js",
-      "bytes": 15794,
-      "sha256": "4b1784fd88f44596a858a063c6833bdfa553c5b6ad6d456fc068ef0cd80559b7"
+      "bytes": 15802,
+      "sha256": "8dd337bbef0f11117cda216527b370cb55fe16eeaa32a4477716d49065eaea97"
     },
     {
       "path": "js/components/navigation/compartido/compatibilidad-cuenta-movil.js",
@@ -69923,8 +69950,8 @@
     {
       "path": "js/components/navigation/compartido/control-busqueda.js",
       "extension": ".js",
-      "bytes": 14262,
-      "sha256": "640fba366d19fa7896eaffc5d9563bb6607a8965827512d5d34d0f86843b07b6"
+      "bytes": 14267,
+      "sha256": "b97200f6a77bc60756084b034951111dd73d76bb62dcb894bdf2388e8ce5c708"
     },
     {
       "path": "js/components/navigation/compartido/control-paneles.js",
@@ -70037,8 +70064,8 @@
     {
       "path": "js/components/navigation/entrada-navegacion-publica.js",
       "extension": ".js",
-      "bytes": 11650,
-      "sha256": "1961c622feb54c8a709d7c2c1e04d5daf03ba0516e6bb1303e4a53b16f5068e9"
+      "bytes": 11625,
+      "sha256": "041fb505afa44ed564bb52197589d78416556e288e66515465c4bfe83b6a91f3"
     },
     {
       "path": "js/components/navigation/escritorio/encabezado-escritorio.js",
@@ -70121,8 +70148,8 @@
     {
       "path": "js/components/social/instagram-tintin.js",
       "extension": ".js",
-      "bytes": 8923,
-      "sha256": "c10aa47de47e5f196d78a9bcade4274a3c33a245183fd4d3913bf380d5527d7f"
+      "bytes": 8998,
+      "sha256": "6bbf43bec27ac4e47eb1fafba5079b69893d9253381ac5566e8247985746fb7a"
     },
     {
       "path": "js/components/welcome/configuracion-bienvenida.js",
@@ -70193,8 +70220,8 @@
     {
       "path": "js/core/auth/insignia-edicion.js",
       "extension": ".js",
-      "bytes": 6143,
-      "sha256": "83e4de0a573719f4c9d24277b528d4c62aabb5c7f0a47342fe8896dddbeb36a8"
+      "bytes": 6756,
+      "sha256": "affdad0efd13b0f42dfac8f4dcbdb0bd989141ca7ffdd1957a6e1099f7f5eea4"
     },
     {
       "path": "js/core/auth/navegacion-autenticacion.js",
@@ -70385,8 +70412,8 @@
     {
       "path": "js/core/store/estado-productos.js",
       "extension": ".js",
-      "bytes": 33361,
-      "sha256": "b2198815e0d93cbacb2af3cedfd07eef2a236faa661df28a5451a3e0a164e161"
+      "bytes": 33366,
+      "sha256": "bb3dcbaf7e0c7c3f190fa06f69b7dcd5ef4af49471974ab2a6f6cb2e082e2df8"
     },
     {
       "path": "js/core/store/iniciar-contenido-sitio.js",
@@ -70578,7 +70605,7 @@
       "path": "js/inicio-navegacion-publica.js",
       "extension": ".js",
       "bytes": 1881,
-      "sha256": "dde32b07b09ccc78ce54116616598a367f863f066054c0871f1fffe8ba07791a"
+      "sha256": "2f3efd649d456ce54d06e98c9454d6bb46ed93945609891eba8c4cfbcd38c5a6"
     },
     {
       "path": "js/orders/caja-pedido.mjs",
@@ -70637,8 +70664,8 @@
     {
       "path": "js/pages/catalog/mantenimiento-catalogo.js",
       "extension": ".js",
-      "bytes": 10708,
-      "sha256": "c5b438e15d19ebff414085dfd1417ac90fc4d8eaaeba9fda356bb5dc39afb8cc"
+      "bytes": 10662,
+      "sha256": "603eee3193775b47214b96226875f34893188fec7c4bd8f30b1a17ee688a75db"
     },
     {
       "path": "js/pages/catalog/politica-exhibicion-catalogo.js",
@@ -70775,8 +70802,8 @@
     {
       "path": "js/pages/collections/pagina-colecciones.js",
       "extension": ".js",
-      "bytes": 10915,
-      "sha256": "6c9f92e003ac6b4d66672c4b0813d95d78af4761755105f7c5426cbb65d2dedf"
+      "bytes": 10790,
+      "sha256": "bde0c015b565625e6b6f58730a39ca6e69d3ae7700402feed089d6e383a73157"
     },
     {
       "path": "js/pages/collections/presentacion-colecciones.js",
@@ -71105,8 +71132,8 @@
     {
       "path": "login.html",
       "extension": ".html",
-      "bytes": 80109,
-      "sha256": "efb789d3b18bf77c43759b9296693f7220662fc8217e354e23366e3ac5f3e37f"
+      "bytes": 81486,
+      "sha256": "77fd016ac2099a2c3485ca5e568736d0b91f9114d07f3e9a9a275bec4c45dad1"
     },
     {
       "path": "maintenance/00-cronograma-general.txt",
@@ -71297,20 +71324,20 @@
     {
       "path": "package-lock.json",
       "extension": ".json",
-      "bytes": 338858,
-      "sha256": "7f44f6a980a87852d1647ff052e9754d653179411f3d8e830267c6f4fdc6fc26"
+      "bytes": 337091,
+      "sha256": "ea745b63e874d8ed38dbb4d2a6527319bf6f65503e1fcb3cc9729f1130ed5cb7"
     },
     {
       "path": "package.json",
       "extension": ".json",
-      "bytes": 19631,
-      "sha256": "533d6499785f2d72894ff3adbf4cb49c9e86d3b7666dc0c14bd9866cf5015c5b"
+      "bytes": 19590,
+      "sha256": "8625d62125a090cf5362d93905bf577d1bafefd0f6550f2a36f600c96383a49e"
     },
     {
       "path": "perfil.html",
       "extension": ".html",
-      "bytes": 64591,
-      "sha256": "06b8bbeff736e2ff54f6b88e7d7eaea262d3ddef393133af8788ef8db73fe348"
+      "bytes": 64908,
+      "sha256": "81ec579a9f9c4adc61632d6c1587c5fd070c43a34c568c70e0ac3af3b5a80f19"
     },
     {
       "path": "playwright.config.js",
@@ -71333,14 +71360,14 @@
     {
       "path": "preguntas-frecuentes.html",
       "extension": ".html",
-      "bytes": 25510,
-      "sha256": "e851fcffb515e5c7f94fa33fe20a000af6218e80ad5ebf2686668003b3d9a7cd"
+      "bytes": 25513,
+      "sha256": "b50666ee131d73deeefa55b15aaa80f0bd690b5a88d1654c3217a3395eb40635"
     },
     {
       "path": "privacidad.html",
       "extension": ".html",
-      "bytes": 27645,
-      "sha256": "52c4a689179c0e0a36443a53eafac54e7870cae98120cd80fc0db910a02f2ac6"
+      "bytes": 27648,
+      "sha256": "4ea5b0fc6eefdf36ee53bcd11f31c655275965447af5a7f780201d40f36c338d"
     },
     {
       "path": "procedimiento-migracion-shopify-2026-09-18.md",
@@ -71351,8 +71378,8 @@
     {
       "path": "product.html",
       "extension": ".html",
-      "bytes": 29145,
-      "sha256": "02d79e3b9eaa32804525bf489258f49400bab30757565df7bf1f51ea5f818262"
+      "bytes": 29148,
+      "sha256": "cc96150d4b5500e172017c2d4afd32dcb7117d51b93691df2e84bbe932649657"
     },
     {
       "path": "robots.txt",
@@ -72186,7 +72213,7 @@
       "path": "scripts/cache-version-baseline.json",
       "extension": ".json",
       "bytes": 84146,
-      "sha256": "46afd3d0ee0b8ebd1cd1d25749661b8e30acc7c6f387031e23773cd06767f56e"
+      "sha256": "c05bb78f667a398455f19a9a3b500bb0558aabfe0c60db8da112bd2ae6bb597c"
     },
     {
       "path": "scripts/ci-commands.js",
@@ -72587,8 +72614,8 @@
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
       "extension": ".js",
-      "bytes": 31081,
-      "sha256": "50785ed4994a10ca395636b6c800a900a7f2d5339274bb2bbc9d43adab549400"
+      "bytes": 31079,
+      "sha256": "ebd8cc9ffadb3b85a0b4a8aa6956c279f1d469a8877399223de18f8fc330a93e"
     },
     {
       "path": "scripts/sincronizar-monaco-local.mjs",
@@ -72671,8 +72698,8 @@
     {
       "path": "terminos.html",
       "extension": ".html",
-      "bytes": 24978,
-      "sha256": "71378b81ff02c40f1f81107e9ba41a02df31a6d0739d1ef9fd77bce457d360e1"
+      "bytes": 24981,
+      "sha256": "96d9517e91028b359217e80f069e217cd7dc2c3766bd7a25b226e6b4b133271c"
     },
     {
       "path": "tests/accounts/account-contract.test.mjs",
@@ -73303,6 +73330,12 @@
       "extension": ".mjs",
       "bytes": 1369,
       "sha256": "1a11c6f3dc543520b70af7c53ccfa40d397ec151311c296937324d76ca1f563d"
+    },
+    {
+      "path": "tests/catalog/loading-state.spec.js",
+      "extension": ".js",
+      "bytes": 4525,
+      "sha256": "8fa904bc71e9013231fe028c7005a0d6377024b0142ff50cb664e639ee06c4dd"
     },
     {
       "path": "tests/catalog/master-presentation.spec.js",
@@ -74147,8 +74180,8 @@
     {
       "path": "tests/navigation/header-responsive.spec.js",
       "extension": ".js",
-      "bytes": 43129,
-      "sha256": "afcf864767e6ba950d7874d585cd3f5aadccad870cfba2eb140b1f49bf3ff16b"
+      "bytes": 43594,
+      "sha256": "3a2d6737af1330d67c9083109dec0606a2068ed2d4e6cc802720b8de5635a3fd"
     },
     {
       "path": "tests/navigation/home-collection-links.test.mjs",
@@ -74219,8 +74252,8 @@
     {
       "path": "tests/navigation/public-initial-layout.spec.js",
       "extension": ".js",
-      "bytes": 15557,
-      "sha256": "37ddbf4d588ce0c45978743a2bbbeb8efa73ceec0e3876e81d0da1aff89049f9"
+      "bytes": 17265,
+      "sha256": "b77010366406f83cfc5d4b067f1ac7fc3eb1f2c230752498b00bc9fd39c783b2"
     },
     {
       "path": "tests/navigation/section-flow-generator.test.mjs",
@@ -74729,8 +74762,8 @@
     {
       "path": "tests/profile/initial-profile-render.spec.js",
       "extension": ".js",
-      "bytes": 22632,
-      "sha256": "ac90498d6e5ed1fd70cc39e5e01beb564bd528491cdab11613a67e2e2cb4d1bb"
+      "bytes": 24959,
+      "sha256": "d66b84ad2efc3abc7c9a6a81dbf8462771da2a6b36a5c12e2876180d4a690bf7"
     },
     {
       "path": "tests/profile/libreta-direcciones.test.mjs",
@@ -74789,8 +74822,8 @@
     {
       "path": "tests/profile/profile-save-reservations.test.mjs",
       "extension": ".mjs",
-      "bytes": 6734,
-      "sha256": "40fdcfe605a790b670a4239c789fdd6327345861dfb6e3853f7e6c9ed66de1e2"
+      "bytes": 6792,
+      "sha256": "223dc10fe59b15abbef1c8017c405b48d2bf940ed949a3eeadc9f9ca20195fc3"
     },
     {
       "path": "tests/profile/welcome-notification.test.mjs",
@@ -75059,8 +75092,8 @@
     {
       "path": "tests/social/instagram-feed.test.mjs",
       "extension": ".mjs",
-      "bytes": 8542,
-      "sha256": "0e20afc0813dff1af0b6f6a633e100dcaf3d9eccdf8006ffc113bfe2f4ed50c9"
+      "bytes": 9919,
+      "sha256": "03c705d4f1d04583551bb79c4bb1f0e78fff9203bfcea36b5d8157c8d05a7a2c"
     },
     {
       "path": "tests/sync/admin-catalog-delete-preflight.test.mjs",
@@ -75551,8 +75584,8 @@
     {
       "path": "tests/ui-ux/instagram-tintin.spec.js",
       "extension": ".js",
-      "bytes": 23573,
-      "sha256": "525a674fbf2d50bedfc8887d50a12f232aeae897451d237301b594f98ed58f24"
+      "bytes": 24182,
+      "sha256": "6d2171cf89bc0b47dd250c72be76f3da0ca49b33130c93f3ffdc8fb70ead8cf3"
     },
     {
       "path": "tests/ui-ux/inventory-regressions.test.mjs",
@@ -75851,8 +75884,8 @@
     {
       "path": "tests/visual-builder/modo-edicion-sitio.spec.js",
       "extension": ".js",
-      "bytes": 8678,
-      "sha256": "4ab7851f5970320d98202a9348445db15e0edbabd9c74f2b54a35aae012463d6"
+      "bytes": 10414,
+      "sha256": "471e892e21884c78a643b91f3586d563a11855358e8ad6332d4d6bf4b021f966"
     },
     {
       "path": "tests/visual-builder/orden-casillas.test.mjs",
@@ -75947,14 +75980,14 @@
     {
       "path": "tienda-inicio.min.js",
       "extension": ".js",
-      "bytes": 93651,
-      "sha256": "8ece0b964edf550f78da57d48b215a10de2f3d6e87686c9d60d4c40b30886e85"
+      "bytes": 93649,
+      "sha256": "f1e75cb73056c61878737f2c73beb38426de6af5fd808c447fe5e085fc4b8486"
     },
     {
       "path": "tienda.js",
       "extension": ".js",
-      "bytes": 144827,
-      "sha256": "4b13c9de6a08789f952761585b2acbcdafe43c25e03c38cbd3e4f409783b709b"
+      "bytes": 144825,
+      "sha256": "f71f83504247b67efb4b15fedfab81b1a86338f3b8c36c36e04161f87fda3c66"
     },
     {
       "path": "vendor/onnxruntime-web-1.22.0/PROCEDENCIA.json",
@@ -76596,7 +76629,7 @@
     },
     {
       "file": "js/core/auth/insignia-edicion.js",
-      "line": 67,
+      "line": 71,
       "raw": "admin.html",
       "target": "admin.html",
       "exists": true
@@ -77422,135 +77455,135 @@
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/index.html",
       "target": "index.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/product.html",
       "target": "product.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/catalogo.html",
       "target": "catalogo.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/collections.html",
       "target": "collections.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/perfil.html",
       "target": "perfil.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/checkout.html",
       "target": "checkout.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/contact.html",
       "target": "contact.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/about.html",
       "target": "about.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/envios.html",
       "target": "envios.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/cambios-devoluciones.html",
       "target": "cambios-devoluciones.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/preguntas-frecuentes.html",
       "target": "preguntas-frecuentes.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/privacidad.html",
       "target": "privacidad.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 388,
+      "line": 420,
       "raw": "/terminos.html",
       "target": "terminos.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 455,
+      "line": 487,
       "raw": "admin.html",
       "target": "admin.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 468,
+      "line": 500,
       "raw": "index.html",
       "target": "index.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 468,
+      "line": 500,
       "raw": "index.html",
       "target": "index.html",
       "exists": true
     },
     {
       "file": "login.html",
-      "line": 588,
+      "line": 620,
       "raw": "index.html",
       "target": "index.html",
       "exists": true
     },
     {
       "file": "perfil.html",
-      "line": 523,
+      "line": 429,
+      "raw": "index.html",
+      "target": "index.html",
+      "exists": true
+    },
+    {
+      "file": "perfil.html",
+      "line": 536,
       "raw": "login.html",
       "target": "login.html",
-      "exists": true
-    },
-    {
-      "file": "perfil.html",
-      "line": 856,
-      "raw": "index.html",
-      "target": "index.html",
       "exists": true
     },
     {
@@ -77591,7 +77624,7 @@
       "references": [
         {
           "file": "js/core/auth/insignia-edicion.js",
-          "line": 67
+          "line": 71
         }
       ]
     },
@@ -77609,7 +77642,7 @@
       "references": [
         {
           "file": "login.html",
-          "line": 468
+          "line": 500
         }
       ]
     },
@@ -77618,7 +77651,7 @@
       "references": [
         {
           "file": "perfil.html",
-          "line": 523
+          "line": 536
         }
       ]
     },
@@ -77701,7 +77734,7 @@
     },
     {
       "file": "js/components/social/instagram-tintin.js",
-      "line": 110,
+      "line": 111,
       "target": "/api/instagram-feed",
       "method": "GET"
     },
@@ -77755,13 +77788,13 @@
     },
     {
       "file": "login.html",
-      "line": 257,
+      "line": 288,
       "target": "/api/notifications",
       "method": "POST"
     },
     {
       "file": "login.html",
-      "line": 693,
+      "line": 725,
       "target": "/api/phone-availability",
       "method": "POST"
     }
@@ -79013,22 +79046,22 @@
           },
           {
             "file": "login.html",
-            "line": 485,
+            "line": 517,
             "operation": "doc"
           },
           {
             "file": "login.html",
-            "line": 509,
+            "line": 541,
             "operation": "doc"
           },
           {
             "file": "login.html",
-            "line": 1000,
+            "line": 1032,
             "operation": "doc"
           },
           {
             "file": "perfil.html",
-            "line": 536,
+            "line": 552,
             "operation": "doc"
           }
         ]
