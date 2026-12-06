@@ -10,7 +10,11 @@
 // Nada de este archivo llega al navegador y nada de acá se registra con
 // tokens, claves ni datos personales adentro.
 
-import { getGoogleAccessToken, parseServiceAccount } from './firebase-admin-ligero.js';
+import { getGoogleAccessToken, parseServiceAccount, firestoreAdminCommit } from './firebase-admin-ligero.js';
+import { INITIAL_RECOVERY_PENDING, INITIAL_RECOVERY_MAX_DEVICES, configuredEpoch, initialPushStampAction, runConfiguredInitialOrderPushRecovery } from './initial-order-push-intent.mjs';
+import { createInitialOrderPushStore } from './initial-order-push-store.mjs';
+import { firestoreAdminBatchCommit } from './firestore-admin-batch.js';
+import { SUPERADMIN_EMAIL } from './seguridad-cloudinary.js';
 import {
   PUSH_DEVICES_COLLECTION,
   PUSH_EVENTS_COLLECTION,
@@ -46,9 +50,13 @@ function documentsUrl(projectId) {
   return `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents`;
 }
 
-async function firestoreFetch(env, path, init = {}) {
+function pushTimeout(deadline) {
+  const own = AbortSignal.timeout(PUSH_REQUEST_TIMEOUT_MS);
+  return deadline ? AbortSignal.any([own, deadline]) : own;
+}
+async function firestoreFetch(env, path, init = {}, deadline) {
   const sa = parseServiceAccount(env);
-  const signal = AbortSignal.timeout(PUSH_REQUEST_TIMEOUT_MS);
+  const signal = pushTimeout(deadline);
   const accessToken = await getGoogleAccessToken(env, [FIRESTORE_SCOPE], { signal });
   const response = await fetch(`${documentsUrl(sa.project_id)}${path}`, {
     ...init,
@@ -143,9 +151,9 @@ async function createDocumentIfAbsent(env, path, fields) {
   throw new Error('No se pudo registrar el evento de notificación.');
 }
 
-async function runQuery(env, structuredQuery) {
+async function runQuery(env, structuredQuery, { raw = false, deadline } = {}) {
   const sa = parseServiceAccount(env);
-  const signal = AbortSignal.timeout(PUSH_REQUEST_TIMEOUT_MS);
+  const signal = pushTimeout(deadline);
   const accessToken = await getGoogleAccessToken(env, [FIRESTORE_SCOPE], { signal });
   const response = await fetch(`${documentsUrl(sa.project_id)}:runQuery`, {
     method: 'POST',
@@ -157,7 +165,7 @@ async function runQuery(env, structuredQuery) {
   const rows = await response.json().catch(() => []);
   return (Array.isArray(rows) ? rows : [])
     .filter(row => row?.document)
-    .map(row => ({
+    .map(row => raw ? row.document : ({
       id: String(row.document.name).split('/').pop(),
       ...decodeFields(row.document.fields || {})
     }));
@@ -230,7 +238,7 @@ export async function savePushSettings(env, { enabled, foregroundSound, foregrou
   const reviewUrl = toneUrl(foregroundSoundReview, foregroundSoundReviewUrl);
   const likeUrl = toneUrl(foregroundSoundLike, foregroundSoundLikeUrl);
   const now = new Date();
-  await patchDocument(env, PUSH_SETTINGS_PATH, {
+  const fields = {
     enabled: fsBool(enabled !== false),
     foregroundSound: fsString(mode),
     foregroundSoundUrl: fsString(url),
@@ -242,7 +250,19 @@ export async function savePushSettings(env, { enabled, foregroundSound, foregrou
     foregroundSoundLikeUrl: fsString(likeUrl),
     updatedAt: fsTime(now),
     updatedBy: fsString(cleanText(updatedBy, 160))
-  });
+  };
+  const epoch = configuredEpoch(env);
+  if (epoch) {
+    const previous = await getRecoveryDocument(env, PUSH_SETTINGS_PATH);
+    const old = decodeFields(previous?.fields);
+    const action = initialPushStampAction({ epoch, kind: 'policy',
+      previous: { enabled: old.enabled, epoch: old.initialPolicyEpoch, enabledSince: old.initialEnabledSince },
+      next: { enabled: enabled !== false } });
+    fields.initialPolicyEpoch = fsString(action === 'disable' ? '' : epoch);
+    await commitRecoveryStamp(env, PUSH_SETTINGS_PATH, fields, previous, { stampPolicy: action === 'stamp' });
+  } else {
+    await patchDocument(env, PUSH_SETTINGS_PATH, fields);
+  }
   return readPushSettings(env);
 }
 
@@ -333,7 +353,10 @@ export async function findDeviceByToken(env, token) {
 export async function registerDevice(env, { uid, email, deviceId, deviceLabel, token, platform, userAgent }) {
   const docId = await deviceDocumentId(uid, deviceId);
   const now = new Date();
-  const existing = await getDocument(env, `${PUSH_DEVICES_COLLECTION}/${docId}`);
+  const path = `${PUSH_DEVICES_COLLECTION}/${docId}`;
+  const epoch = configuredEpoch(env);
+  const previous = epoch ? await getRecoveryDocument(env, path) : null;
+  const existing = epoch ? decodeFields(previous?.fields) : await getDocument(env, path);
 
   // Si Firebase entregó un token nuevo para el mismo dispositivo, cualquier
   // otro documento que todavía guarde ese token queda inactivo: así el mismo
@@ -363,7 +386,19 @@ export async function registerDevice(env, { uid, email, deviceId, deviceLabel, t
     lastSeenAt: fsTime(now),
     createdAt: fsTime(existing?.createdAt ? new Date(existing.createdAt) : now)
   };
-  await patchDocument(env, `${PUSH_DEVICES_COLLECTION}/${docId}`, fields);
+  if (epoch) {
+    const key = `${docId}:${await tokenFingerprint(token)}`;
+    const action = initialPushStampAction({ epoch, kind: 'device',
+      previous: { enabled: existing.enabled, epoch: existing.initialSubscriptionEpoch,
+        key: existing.initialSubscriptionKey, uid: existing.uid,
+        subscriptionActivatedAt: existing.initialSubscriptionActivatedAt },
+      next: { enabled: true, key, uid } });
+    fields.initialSubscriptionEpoch = fsString(epoch);
+    fields.initialSubscriptionKey = fsString(key);
+    await commitRecoveryStamp(env, path, fields, previous, { stampSubscription: action === 'stamp' });
+  } else {
+    await patchDocument(env, path, fields);
+  }
   return { deviceDocId: docId, tokenPreview: await tokenFingerprint(token) };
 }
 
@@ -419,9 +454,9 @@ async function disableDeviceById(env, device, reason) {
 
 // --- Envío a FCM -----------------------------------------------------------
 
-async function sendToDevice(env, device, content) {
+async function sendToDevice(env, device, content, deadline) {
   const sa = parseServiceAccount(env);
-  const signal = AbortSignal.timeout(PUSH_REQUEST_TIMEOUT_MS);
+  const signal = pushTimeout(deadline);
   const accessToken = await getGoogleAccessToken(env, [FCM_SCOPE], { signal });
   const response = await fetch(
     `https://fcm.googleapis.com/v1/projects/${sa.project_id}/messages:send`,
@@ -509,6 +544,10 @@ async function claimEvent(env, { eventId, type, orderId }) {
   const snapshot = await firestoreFetch(env, `/${path}`);
   if (!snapshot.ok) throw new Error('No se pudo leer el evento de notificación.');
   const existing = decodeFields(snapshot.data.fields || {});
+
+  if (existing.status === INITIAL_RECOVERY_PENDING || (existing.recoveryMode === 'initial-one-shot' && existing.status !== 'sent')) {
+    return { claimed: false, exhausted: true, path };
+  }
 
   // Los eventos viejos no identifican qué equipo recibió el aviso; nunca
   // reenviarlos en bloque cuando ya hubo una aceptación.
@@ -598,7 +637,7 @@ export async function listRecentEvents(env, limit = 20) {
     attempts: Number(event.attempts) || 0,
     successCount: Number(event.successCount) || 0,
     failureCount: Number(event.failureCount) || 0,
-    retryable: event.type === 'order.created' && Number(event.attempts) < MAX_EVENT_ATTEMPTS && (
+    retryable: event.type === 'order.created' && event.recoveryMode !== 'initial-one-shot' && Number(event.attempts) < MAX_EVENT_ATTEMPTS && (
       Boolean(event.pendingDeviceKeys?.length) || (!Number(event.successCount) &&
         (!Array.isArray(event.pendingDeviceKeys) || event.status === 'no_devices') &&
         ['failed', 'processing', 'no_devices'].includes(event.status))
@@ -733,6 +772,85 @@ export async function drainOrderPushRetries(env) {
     }
   }
   return summary;
+}
+
+async function getRecoveryDocument(env, path, deadline) {
+  const result = await firestoreFetch(env, `/${path}`, {}, deadline);
+  if (result.status === 404) return null;
+  if (!result.ok) throw new Error('initial_recovery_read_failed');
+  return result.data;
+}
+
+function commitRecoveryStamp(env, path, fields, previous, stamps) {
+  if (previous && !previous.updateTime) throw new Error('initial_recovery_stamp_conflict');
+  return firestoreAdminBatchCommit(env, [{
+    path, fields, mergeFields: Object.keys(fields), ...stamps,
+    currentDocument: previous ? { updateTime: previous.updateTime } : { exists: false },
+  }], { fetchImpl: (url, init) => fetch(url, { ...init, signal: pushTimeout() }) });
+}
+
+export async function drainInitialOrderPush(env) {
+  const epoch = configuredEpoch(env);
+  if (!epoch) return { enabled: false };
+  const deadline = AbortSignal.timeout(25_000);
+  const store = createInitialOrderPushStore({ projectId: parseServiceAccount(env).project_id, epoch }, {
+    get: path => getRecoveryDocument(env, path, deadline),
+    query: query => runQuery(env, query, { raw: true, deadline }),
+    commit: writes => firestoreAdminCommit(env, writes, { signal: pushTimeout(deadline) }),
+  });
+  const get = storePath => getRecoveryDocument(env, storePath, deadline);
+  const lastSnapshots = new Map();
+  const summary = await runConfiguredInitialOrderPushRecovery(env, {
+    ...store,
+    readDeliverySnapshot: async (orderId, onlyKey) => {
+      deadline.throwIfAborted();
+      const documents = onlyKey
+        ? [await get(`${PUSH_DEVICES_COLLECTION}/${onlyKey.split(':')[0]}`)].filter(Boolean)
+        : await runQuery(env, {
+          from: [{ collectionId: PUSH_DEVICES_COLLECTION }],
+          where: { compositeFilter: { op: 'AND', filters: [
+            { fieldFilter: { field: { fieldPath: 'enabled' }, op: 'EQUAL', value: fsBool(true) } },
+            { fieldFilter: { field: { fieldPath: 'initialSubscriptionEpoch' }, op: 'EQUAL', value: fsString(epoch) } },
+          ] } },
+          limit: INITIAL_RECOVERY_MAX_DEVICES + 1,
+        }, { raw: true, deadline });
+      const [orderDoc, settingsDoc] = await Promise.all([get(`orders/${orderId}`), get(PUSH_SETTINGS_PATH)]);
+      const order = decodeFields(orderDoc?.fields);
+      const settings = decodeFields(settingsDoc?.fields);
+      const policy = { enabled: settings.enabled === true, epoch: settings.initialPolicyEpoch, enabledSince: settings.initialEnabledSince };
+      const devices = [];
+      // Si se supera el presupuesto no tomar arbitrariamente una fracción.
+      if (!onlyKey && documents.length > INITIAL_RECOVERY_MAX_DEVICES) {
+        return { overBudget: true };
+      }
+      for (const doc of documents) {
+        const item = decodeFields(doc.fields);
+        const id = String(doc.name || '').split('/').pop();
+        if (!/^[a-f0-9]{40}$/.test(id) || !item.token || item.email !== SUPERADMIN_EMAIL ||
+            id !== await deviceDocumentId(item.uid, item.deviceId)) continue;
+        const key = `${id}:${await tokenFingerprint(item.token)}`;
+        if (key !== item.initialSubscriptionKey ||
+            Date.parse(item.disabledAt || '') >= Date.parse(item.initialSubscriptionActivatedAt || '')) continue;
+        const device = { key, enabled: item.enabled === true, epoch: item.initialSubscriptionEpoch,
+          subscriptionActivatedAt: item.initialSubscriptionActivatedAt, operatorAuthorized: true };
+        devices.push(device);
+        if (onlyKey && onlyKey === key) lastSnapshots.set(key, { device, item, order, orderId, settings });
+      }
+      return { canonicalCheckout: order.source === 'public-checkout-v1', policy, devices };
+    },
+    deliverOnce: async ({ eventId, orderId, key, committedAt }) => {
+      deadline.throwIfAborted();
+      const checked = lastSnapshots.get(key);
+      lastSnapshots.delete(key);
+      if (checked?.orderId !== orderId || Date.now() - Date.parse(committedAt) >= 60 * 60 * 1000) return 'ambiguous';
+      const sound = soundForType(checked.settings, 'order.created');
+      const content = buildPushContent({ type: 'order.created', orderId, eventId, order: checked.order,
+        foregroundSound: sound.mode, foregroundSoundUrl: sound.url });
+      const result = await sendToDevice(env, checked.item, content, deadline);
+      return result.ok ? 'accepted' : 'rejected';
+    },
+  });
+  return { enabled: true, ...summary };
 }
 
 /** Notificación de prueba: contenido fijo del servidor y eventId siempre único. */

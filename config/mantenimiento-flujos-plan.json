@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "f82259ed0931e2f13ca5fa30f3461afa94964e4c",
-  "reason": "Recuperar avisos de pedidos solo para las suscripciones que tuvieron fallos transitorios, sin cambiar el contenido ni los permisos.",
+  "baseCommit": "d0b613e3e9b1a4c36f036e6b132bc1d3659d3d1c",
+  "reason": "Recuperar intención inicial de push de checkout con OIDC, reserva CAS conservadora y opt-in, validado con fixtures sin enviar notificaciones.",
   "files": [
     {
-      "path": "admin.html",
-      "oldHash": "ea79f959bc7bb0a60bc05fd519d9a68f0c0ffb99af2cc9044965ce75a0a42f27",
-      "newHash": "a6b12398b58204f0e8fc0c2fa81c6b63e12a6ae3e82c1fae78cd0bdaf38a5ef6"
+      "path": ".github/workflows/drenar-cola-correo-pedidos.yml",
+      "oldHash": "3607aed7e5d4bdee80bb2dafe02853150c5c7119f7fe6a4e11ce410c4b1dc49b",
+      "newHash": "e470d0b1744b4eec46a1302aa6cbbce7370fc70960be784c5f74114a2f01b125"
+    },
+    {
+      "path": "cloudflare/firestore-admin-batch.js",
+      "oldHash": "9b453be7a24a73aaec46e43ab1bef62f425dcdfc4292445a90f76efa4f4c5bcd",
+      "newHash": "d857e4c8ee43cf39366f2eac28049156ed008a2a7931d1f9454958acaa854289"
+    },
+    {
+      "path": "cloudflare/order-admin-domain.js",
+      "oldHash": "5fea3ab35d5d3f5e4e9e8cd48f2e960ed56c26434778119d38e14b8316a33e8e",
+      "newHash": "7dde00e83c892af4ddaec30dbf63d71b7cb80267b2ebf2553a91109d60643fda"
     },
     {
       "path": "cloudflare/servicio-push.js",
-      "oldHash": "0e304c5c09dd6c968e9ee78a695b8da2be435a754445fc03623521e06920168b",
-      "newHash": "4739de2acd563dc9b93961304a9aede3ab4cbc6909ee6ebeb72979241617b211"
+      "oldHash": "4739de2acd563dc9b93961304a9aede3ab4cbc6909ee6ebeb72979241617b211",
+      "newHash": "29d9fe9e2741494d82efa92bb9546e943eb2bc41593f5559991cd1b8d2fafb5a"
     },
     {
       "path": "functions/api/order-email-drain.js",
-      "oldHash": "3722b109cf6770d206629272b74d7e9ffffcb1db503bca8d169651f1105e7c58",
-      "newHash": "02ccfb20f9c22ba0df3474e686f97874520d70a006fa5c85da39112b1fd527ab"
-    },
-    {
-      "path": "js/admin/notifications/notificaciones-push-maestro.js",
-      "oldHash": "f44d329843947bddef4a5fcf440b9e46706450d90fe8c862ecf51041f8962b1e",
-      "newHash": "2827df6f1597824ea18fb49d6adc9f9a40b1a0bf55177d979e961f2977adac2a"
-    },
-    {
-      "path": "scripts/cache-version-baseline.json",
-      "oldHash": "46afd3d0ee0b8ebd1cd1d25749661b8e30acc7c6f387031e23773cd06767f56e",
-      "newHash": "7cd23ebddaa178fab3a748cc469f0f12ad886149530e62490f3d87896d5fe739"
+      "oldHash": "02ccfb20f9c22ba0df3474e686f97874520d70a006fa5c85da39112b1fd527ab",
+      "newHash": "2581e8d43ee0200313d2fd2ee3771cd599c3a3bde6342b787feefad67c5506bd"
     }
   ],
   "affectedRecords": [

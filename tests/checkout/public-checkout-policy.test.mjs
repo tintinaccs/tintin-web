@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { createOrderAdmin } from '../../cloudflare/order-admin-domain.js';
 import { preparePublicCheckoutOrder, variantIsValid } from '../../cloudflare/politica-checkout-publico.js';
+import { classifyInitialOrderPushEligibility } from '../../cloudflare/initial-order-push-intent.mjs';
 import { SUPERADMIN_EMAIL } from '../../cloudflare/seguridad-cloudinary.js';
 import { decodeFirestoreFields, encodeFirestoreFields } from '../../cloudflare/firebase-admin-ligero.js';
 
@@ -83,10 +84,10 @@ function draft(overrides = {}) {
   };
 }
 
-async function checkout(payload, store = fakeStore(), user = USER) {
-  const prepared = await preparePublicCheckoutOrder({}, payload, user, { get: store.get });
+async function checkout(payload, store = fakeStore(), user = USER, env = {}) {
+  const prepared = await preparePublicCheckoutOrder(env, payload, user, { get: store.get });
   const created = await createOrderAdmin(
-    {},
+    env,
     prepared.input,
     { uid: user.uid, email: user.email, role: 'client', origin: 'public-checkout' },
     // Sin historial TINPED en el fake: la secuencia sólo se concilia contra sí misma.
@@ -488,4 +489,117 @@ test('tarifa ausente permanece por confirmar y cero explícito sigue siendo env�
  }
  const {created}=await checkout(draft({selectedCity:'Luque',expectedShippingCost:0,expectedTotal:100000}),fakeStore({'settings/shippingRates':{deliveryCities:['Luque'],deliveryCost:0}}));
  assert.equal(created.order.shippingPending,false);assert.equal(created.order.shippingCost,0);
+});
+
+
+test('el marcador inicial se confirma en el asiento existente con el pedido, sin agregar I/O ni duplicar el checkout', async () => {
+  const old = fakeStore();
+  const pending = fakeStore();
+  let committedOrder;
+  const commit = pending.commit;
+  const get = pending.get;
+  const env = { TINTIN_PUSH_ENABLED: 'true', TINTIN_INITIAL_ORDER_PUSH_EPOCH: 'fixture_epoch_v1' };
+  pending.commit = async (...args) => {
+    const result = await commit(...args);
+    committedOrder = document('orders/public_' + UID + '_' + REQUEST_ID, orderWrite(pending));
+    return result;
+  };
+  pending.get = async (...args) => committedOrder?.name.endsWith('/' + decodeURIComponent(args[1])) ? committedOrder : get(...args);
+  await checkout(draft(), old);
+  const first = await checkout(draft(), pending, USER, env);
+  const audit = writes => writes.find(record => record.path.startsWith('auditLog/'));
+  const firstAudit = decodeFirestoreFields(audit(pending.commits[0]).fields);
+  assert.equal(firstAudit.initialOrderPushVersion, 1);
+  assert.equal(firstAudit.initialOrderPushEpoch, 'fixture_epoch_v1');
+  assert.equal(firstAudit.entityId, first.created.orderId);
+  assert.equal(decodeFirestoreFields(audit(old.commits[0]).fields).initialOrderPushVersion, undefined);
+  assert.equal(pending.commits[0].length, old.commits[0].length);
+  assert.deepEqual(pending.reads, old.reads);
+  assert.deepEqual(pending.batchReads, old.batchReads);
+  assert.equal(Object.hasOwn(orderWrite(pending), 'initialOrderPushVersion'), false);
+  assert.equal((await checkout(draft(), pending, USER, env)).created.duplicate, true);
+  assert.equal(pending.commits.length, 1);
+});
+
+test('creación de Super Admin no puede fabricar un marcador pasando campos del checkout', async () => {
+  const store = fakeStore();
+  const env = { TINTIN_PUSH_ENABLED: 'true', TINTIN_INITIAL_ORDER_PUSH_EPOCH: 'fixture_epoch_v1' };
+  await createOrderAdmin(env, {
+    orderId: 'public_' + UID + '_' + REQUEST_ID, userName: 'Cliente fixture', userId: UID,
+    shippingMethod: 'retiro', items: [{ id: 'aro_1', qty: 1 }], source: 'public-checkout',
+    initialOrderPushVersion: 1, initialOrderPushEpoch: 'fixture_epoch_v1',
+  }, { uid: UID, role: 'superadmin', origin: 'public-checkout' }, {
+    ...store, findFirst: async () => null, maxNumber: async () => 0,
+  });
+  const audit = store.commits[0].find(write => write.path.startsWith('auditLog/'));
+  assert.equal(decodeFirestoreFields(audit.fields).initialOrderPushVersion, undefined);
+});
+
+test('la recuperación inicial rechaza pausas, rotaciones, altas, datos previos y generaciones inciertas', () => {
+  const cut = '2026-12-06T10:00:00.000Z';
+  const before = '2026-12-06T09:59:59.000Z';
+  const after = '2026-12-06T10:00:01.000Z';
+  const options = {
+    marker: { initialOrderPushVersion: 1, initialOrderPushEpoch: 'fixture_epoch_v1' }, epoch: 'fixture_epoch_v1',
+    committedAt: cut, now: Date.parse(after),
+    policy: { epoch: 'fixture_epoch_v1', enabled: true, enabledSince: before }, device: { epoch: 'fixture_epoch_v1', enabled: true, subscriptionActivatedAt: before },
+  };
+  const check = partial => classifyInitialOrderPushEligibility({ ...options, ...partial });
+  assert.equal(check({}), 'eligible');
+  assert.equal(check({ marker: {} }), 'outside_rollout');
+  assert.equal(check({ epoch: 'fixture_epoch_v2' }), 'outside_rollout');
+  assert.equal(check({ committedAt: '' }), 'outside_window');
+  assert.equal(check({ now: Date.parse(cut) + 3600000 }), 'outside_window');
+  assert.equal(check({ policy: { epoch: 'fixture_epoch_v1', enabled: false, enabledSince: before } }), 'no_eligible_policy');
+  assert.equal(check({ policy: { epoch: 'fixture_epoch_v1', enabled: true } }), 'no_eligible_policy');
+  assert.equal(check({ policy: { epoch: 'fixture_epoch_v1', enabled: true, enabledSince: after } }), 'no_eligible_policy');
+  assert.equal(check({ device: { epoch: 'fixture_epoch_v1', enabled: false, subscriptionActivatedAt: before } }), 'no_eligible_subscription');
+  assert.equal(check({ device: { epoch: 'fixture_epoch_v1', enabled: true, subscriptionActivatedAt: cut } }), 'no_eligible_subscription');
+  assert.equal(check({ device: { epoch: 'fixture_epoch_v1', enabled: true, subscriptionActivatedAt: after } }), 'no_eligible_subscription');
+  assert.equal(check({ device: { epoch: 'fixture_epoch_v1', enabled: true, createdAt: before } }), 'no_eligible_subscription');
+});
+
+test('si se pierde el acuse del commit antes del dispatch, el pedido y el marcador siguen juntos', async () => {
+  const store = fakeStore();
+  const env = { TINTIN_PUSH_ENABLED: 'true', TINTIN_INITIAL_ORDER_PUSH_EPOCH: 'fixture_epoch_v1' };
+  const originalCommit = store.commit;
+  const originalGet = store.get;
+  const orderPath = 'orders/public_' + UID + '_' + REQUEST_ID;
+  let committed;
+  store.commit = async (...args) => {
+    await originalCommit(...args);
+    committed = document(orderPath, orderWrite(store));
+    throw new Error('simulated_commit_ack_lost');
+  };
+  store.get = async (...args) => committed && decodeURIComponent(args[1]) === orderPath ? committed : originalGet(...args);
+  await assert.rejects(checkout(draft(), store, USER, env), /simulated_commit_ack_lost/);
+  const audit = store.commits[0].find(record => record.path.startsWith('auditLog/'));
+  const marker = decodeFirestoreFields(audit.fields);
+  assert.equal(marker.entityId, orderPath.split('/')[1]);
+  assert.equal(marker.initialOrderPushVersion, 1);
+  assert.equal((await checkout(draft(), store, USER, env)).created.duplicate, true);
+  assert.equal(store.commits.length, 1);
+});
+
+
+test('flag apagado en checkout frío conserva el commit y no consulta ningún recurso de notificación', async () => {
+  const old = fakeStore();
+  const off = fakeStore();
+  await checkout(draft(), old);
+  const result = await checkout(draft(), off, USER, {
+    TINTIN_PUSH_ENABLED: 'false', TINTIN_INITIAL_ORDER_PUSH_EPOCH: 'fixture_epoch_v1',
+  });
+  assert.deepEqual(off.reads, old.reads);
+  assert.deepEqual(off.batchReads, old.batchReads);
+  assert.equal(off.commits.length, 1);
+  assert.equal(off.commits[0].length, old.commits[0].length);
+  const oldPaths = old.commits[0].map(x => x.path.split('/')[0]);
+  assert.deepEqual(off.commits[0].map(x => x.path.split('/')[0]), oldPaths);
+  assert.ok(!off.reads.some(path => /pushSettings|PushDevices|pushEvents/.test(path)));
+  const audit = decodeFirestoreFields(off.commits[0].find(x => x.path.startsWith('auditLog/')).fields);
+  assert.equal(audit.initialOrderPushVersion, undefined);
+  assert.equal(audit.initialOrderPushEpoch, undefined);
+  assert.equal(result.created.order.total, 120000);
+  assert.equal(result.created.order.inventoryState, 'reserved');
+  assert.equal(result.created.order.paymentStatus, 'pendiente');
 });

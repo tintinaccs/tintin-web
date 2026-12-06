@@ -41,3 +41,34 @@ test('el drenador combinado sin credencial no llega ni a Firestore ni al proveed
     globalThis.fetch = original;
   }
 });
+
+test('el modo de recuperación tampoco permite omitir la identidad de GitHub', async () => {
+  const { onRequest } = await import('../../functions/api/order-email-drain.js');
+  const response = await onRequest({
+    request: new Request('https://fixture.example/api/order-email-drain?mode=initial-push', { method: 'POST' }),
+    env: new Proxy({}, { get() { assert.fail('No debe leer configuración sin OIDC'); } }),
+  });
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { ok: false, error: 'missing_oidc_token' });
+});
+
+test('con recuperación desactivada, la operación autenticada no consulta servicios', async () => {
+  const { drainInitialPushResponse } = await import('../../functions/api/order-email-drain.js');
+  const response = await drainInitialPushResponse(new Proxy({ TINTIN_PUSH_ENABLED: 'true' }, {
+    get(env, key) {
+      assert.ok(['TINTIN_PUSH_ENABLED', 'TINTIN_INITIAL_ORDER_PUSH_EPOCH'].includes(key));
+      return env[key];
+    },
+  }), {});
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true, enabled: false });
+});
+
+test('si falta el índice, el modo aislado no expone los detalles del servicio', async () => {
+  const { drainInitialPushResponse } = await import('../../functions/api/order-email-drain.js');
+  const response = await drainInitialPushResponse({}, {}, async () => {
+    throw new Error('FAILED_PRECONDITION: query requires an index for fixture project');
+  });
+  assert.equal(response.status, 502);
+  assert.deepEqual(await response.json(), { ok: false, error: 'initial_order_push_drain_failed' });
+});

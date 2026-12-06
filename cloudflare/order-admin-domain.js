@@ -24,6 +24,7 @@ import { parseDepositAmount, parseEstimatedDelivery, assertDepositWithinProducts
 import { orderAmounts } from '../js/orders/importes-pedido.mjs';
 import { orderCustomerNotice, customerOrderChanges } from './notificaciones-pedido.mjs';
 import { buildUserNotificationWrite } from './notificaciones-sociales.js';
+import { buildInitialOrderPushIntent } from './initial-order-push-intent.mjs';
 
 export const ORDER_ADMIN_STATUSES = ORDER_LIFECYCLE_STATUSES;
 export const ORDER_ADMIN_PAYMENT_STATUSES = Object.freeze([
@@ -593,6 +594,7 @@ async function createOrderAttempt(env, input, actor, { get, batchGet, commit, in
       actorEmail: context.email,
       actorRole: context.role,
       action: linkedPurchase ? 'vincular_compra_cliente' : 'crear_pedido_manual',
+      ...buildInitialOrderPushIntent(env, { actor, orderId, order }),
       entityType: 'pedido',
       entityId: orderId,
       ...(order.userId ? { targetId: order.userId } : {}),

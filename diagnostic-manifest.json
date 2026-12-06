@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "c1ab545d13daa00a111c4e6955551cda2af817bef853692d38895d90824c933a",
+  "sourceFingerprint": "7521b14d2affcb94099545d063eb62fcfa7b133a785236b131f12d66959fc1bd",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,11 +9,11 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1878,
-    "textFiles": 1725,
-    "totalBytes": 63329716,
+    "files": 1883,
+    "textFiles": 1730,
+    "totalBytes": 63384030,
     "pages": 19,
-    "modules": 1235
+    "modules": 1239
   },
   "viewports": [
     {
@@ -25993,8 +25993,8 @@
     },
     {
       "path": "cloudflare/firestore-admin-batch.js",
-      "bytes": 3842,
-      "sha256": "9b453be7a24a73aaec46e43ab1bef62f425dcdfc4292445a90f76efa4f4c5bcd",
+      "bytes": 4440,
+      "sha256": "d857e4c8ee43cf39366f2eac28049156ed008a2a7931d1f9454958acaa854289",
       "syntax": {
         "ok": true,
         "error": ""
@@ -26075,6 +26075,47 @@
           "line": 9
         }
       ]
+    },
+    {
+      "path": "cloudflare/initial-order-push-intent.mjs",
+      "bytes": 9299,
+      "sha256": "a5b1121241d5237ac9b8c2d52cc2b5140043776041a512a6dcf58ffa009e2934",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [],
+      "endpoints": []
+    },
+    {
+      "path": "cloudflare/initial-order-push-store.mjs",
+      "bytes": 6563,
+      "sha256": "24569142a1ae3e44d916c27c46e5761d204493cd651419bd6831102dc6465847",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "./firebase-admin-ligero.js",
+          "target": "cloudflare/firebase-admin-ligero.js",
+          "dynamic": false,
+          "line": 1
+        },
+        {
+          "raw": "./nucleo-push.js",
+          "target": "cloudflare/nucleo-push.js",
+          "dynamic": false,
+          "line": 2
+        },
+        {
+          "raw": "./initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 3
+        }
+      ],
+      "endpoints": []
     },
     {
       "path": "cloudflare/inyectar-diagnostico-maestro-admin.js",
@@ -26230,8 +26271,8 @@
     },
     {
       "path": "cloudflare/order-admin-domain.js",
-      "bytes": 48203,
-      "sha256": "5fea3ab35d5d3f5e4e9e8cd48f2e960ed56c26434778119d38e14b8316a33e8e",
+      "bytes": 48352,
+      "sha256": "7dde00e83c892af4ddaec30dbf63d71b7cb80267b2ebf2553a91109d60643fda",
       "syntax": {
         "ok": true,
         "error": ""
@@ -26308,6 +26349,12 @@
           "target": "cloudflare/notificaciones-sociales.js",
           "dynamic": false,
           "line": 26
+        },
+        {
+          "raw": "./initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 27
         }
       ],
       "endpoints": []
@@ -26964,8 +27011,8 @@
     },
     {
       "path": "cloudflare/servicio-push.js",
-      "bytes": 34601,
-      "sha256": "4739de2acd563dc9b93961304a9aede3ab4cbc6909ee6ebeb72979241617b211",
+      "bytes": 41225,
+      "sha256": "29d9fe9e2741494d82efa92bb9546e943eb2bc41593f5559991cd1b8d2fafb5a",
       "syntax": {
         "ok": true,
         "error": ""
@@ -26978,28 +27025,52 @@
           "line": 13
         },
         {
+          "raw": "./initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 14
+        },
+        {
+          "raw": "./initial-order-push-store.mjs",
+          "target": "cloudflare/initial-order-push-store.mjs",
+          "dynamic": false,
+          "line": 15
+        },
+        {
+          "raw": "./firestore-admin-batch.js",
+          "target": "cloudflare/firestore-admin-batch.js",
+          "dynamic": false,
+          "line": 16
+        },
+        {
+          "raw": "./seguridad-cloudinary.js",
+          "target": "cloudflare/seguridad-cloudinary.js",
+          "dynamic": false,
+          "line": 17
+        },
+        {
           "raw": "./nucleo-push.js",
           "target": "cloudflare/nucleo-push.js",
           "dynamic": false,
-          "line": 27
+          "line": 31
         }
       ],
       "endpoints": [
         {
           "url": "https://www.googleapis.com/auth/datastore",
-          "line": 29
+          "line": 33
         },
         {
           "url": "https://www.googleapis.com/auth/firebase.messaging",
-          "line": 30
+          "line": 34
         },
         {
           "url": "https://firestore.googleapis.com/v1/projects/$%7BprojectId%7D/databases/(default",
-          "line": 46
+          "line": 50
         },
         {
           "url": "https://fcm.googleapis.com/v1/projects/$%7Bsa.project_id%7D/messages:send",
-          "line": 427
+          "line": 462
         }
       ]
     },
@@ -28522,8 +28593,8 @@
     },
     {
       "path": "functions/api/order-email-drain.js",
-      "bytes": 3450,
-      "sha256": "02ccfb20f9c22ba0df3474e686f97874520d70a006fa5c85da39112b1fd527ab",
+      "bytes": 4179,
+      "sha256": "2581e8d43ee0200313d2fd2ee3771cd599c3a3bde6342b787feefad67c5506bd",
       "syntax": {
         "ok": true,
         "error": ""
@@ -28536,22 +28607,28 @@
           "line": 1
         },
         {
+          "raw": "../../cloudflare/initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 2
+        },
+        {
           "raw": "../../cloudflare/resiliencia-correo-pedido.js",
           "target": "cloudflare/resiliencia-correo-pedido.js",
           "dynamic": false,
-          "line": 2
+          "line": 3
         },
         {
           "raw": "../lib/github-actions-oidc.js",
           "target": "functions/lib/github-actions-oidc.js",
           "dynamic": false,
-          "line": 6
+          "line": 7
         },
         {
           "raw": "../lib/operational-guard.js",
           "target": "functions/lib/operational-guard.js",
           "dynamic": false,
-          "line": 7
+          "line": 8
         }
       ],
       "endpoints": []
@@ -50782,8 +50859,8 @@
     },
     {
       "path": "tests/checkout/public-checkout-policy.test.mjs",
-      "bytes": 27036,
-      "sha256": "dc92afabf58098bbe3eeaad8d945cfabb651d898762028a36d6e3069911d8ae1",
+      "bytes": 33900,
+      "sha256": "4d911e64e50cbb45dca8fd04426e207ebb46246c5f2cafe6261dd074a0454522",
       "syntax": {
         "ok": true,
         "error": ""
@@ -50814,26 +50891,32 @@
           "line": 5
         },
         {
+          "raw": "../../cloudflare/initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 6
+        },
+        {
           "raw": "../../cloudflare/seguridad-cloudinary.js",
           "target": "cloudflare/seguridad-cloudinary.js",
           "dynamic": false,
-          "line": 6
+          "line": 7
         },
         {
           "raw": "../../cloudflare/firebase-admin-ligero.js",
           "target": "cloudflare/firebase-admin-ligero.js",
           "dynamic": false,
-          "line": 7
+          "line": 8
         }
       ],
       "endpoints": [
         {
           "url": "https://example.invalid/silver.png",
-          "line": 418
+          "line": 419
         },
         {
           "url": "https://example.invalid/gold.png",
-          "line": 418
+          "line": 419
         }
       ]
     },
@@ -55971,8 +56054,8 @@
     },
     {
       "path": "tests/operations/order-email-drain.test.mjs",
-      "bytes": 2154,
-      "sha256": "68cafb86d610bdba79b43fc7180c61997c47ed41c85d8cefa6eb8a021f644ef5",
+      "bytes": 3770,
+      "sha256": "0e19ef908e106bc18a24d20dea6eb1f7e4f11f10cc696f8d7f2cf0d7b62e0050",
       "syntax": {
         "ok": true,
         "error": ""
@@ -56013,6 +56096,24 @@
           "target": "functions/api/order-email-drain.js",
           "dynamic": true,
           "line": 33
+        },
+        {
+          "raw": "../../functions/api/order-email-drain.js",
+          "target": "functions/api/order-email-drain.js",
+          "dynamic": true,
+          "line": 46
+        },
+        {
+          "raw": "../../functions/api/order-email-drain.js",
+          "target": "functions/api/order-email-drain.js",
+          "dynamic": true,
+          "line": 56
+        },
+        {
+          "raw": "../../functions/api/order-email-drain.js",
+          "target": "functions/api/order-email-drain.js",
+          "dynamic": true,
+          "line": 68
         }
       ],
       "endpoints": [
@@ -58825,8 +58926,8 @@
     },
     {
       "path": "tests/push/dispatch-reliability.test.mjs",
-      "bytes": 12632,
-      "sha256": "1ab897b7b575c6a91b7c2565aa7ce4b54f225788189055639180af1777a30d1a",
+      "bytes": 13207,
+      "sha256": "468621ea911478ca9b4fc2e83fe87eac6c9e475070c48be514a3d2401183ca0a",
       "syntax": {
         "ok": true,
         "error": ""
@@ -58929,6 +59030,102 @@
           "line": 95
         }
       ]
+    },
+    {
+      "path": "tests/push/initial-order-recovery.test.mjs",
+      "bytes": 8779,
+      "sha256": "36195e1c690d3a062191434aeb2d61fc8b16b653112569643a21bc0e6f11b26f",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "node:assert/strict",
+          "target": null,
+          "dynamic": false,
+          "line": 1
+        },
+        {
+          "raw": "node:test",
+          "target": null,
+          "dynamic": false,
+          "line": 2
+        },
+        {
+          "raw": "node:crypto",
+          "target": null,
+          "dynamic": false,
+          "line": 3
+        },
+        {
+          "raw": "../../cloudflare/firebase-admin-ligero.js",
+          "target": "cloudflare/firebase-admin-ligero.js",
+          "dynamic": false,
+          "line": 4
+        },
+        {
+          "raw": "../../cloudflare/firestore-admin-batch.js",
+          "target": "cloudflare/firestore-admin-batch.js",
+          "dynamic": false,
+          "line": 5
+        },
+        {
+          "raw": "../../cloudflare/initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 6
+        }
+      ],
+      "endpoints": []
+    },
+    {
+      "path": "tests/push/initial-order-store.test.mjs",
+      "bytes": 8214,
+      "sha256": "747960918f68ec710a0596e8ef5bd316ab4fa719065c8c1c763e6b9b86a982e0",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "node:assert/strict",
+          "target": null,
+          "dynamic": false,
+          "line": 1
+        },
+        {
+          "raw": "node:test",
+          "target": null,
+          "dynamic": false,
+          "line": 2
+        },
+        {
+          "raw": "../../cloudflare/firebase-admin-ligero.js",
+          "target": "cloudflare/firebase-admin-ligero.js",
+          "dynamic": false,
+          "line": 3
+        },
+        {
+          "raw": "../../cloudflare/nucleo-push.js",
+          "target": "cloudflare/nucleo-push.js",
+          "dynamic": false,
+          "line": 4
+        },
+        {
+          "raw": "../../cloudflare/initial-order-push-store.mjs",
+          "target": "cloudflare/initial-order-push-store.mjs",
+          "dynamic": false,
+          "line": 5
+        },
+        {
+          "raw": "../../cloudflare/initial-order-push-intent.mjs",
+          "target": "cloudflare/initial-order-push-intent.mjs",
+          "dynamic": false,
+          "line": 6
+        }
+      ],
+      "endpoints": []
     },
     {
       "path": "tests/push/manifest-icon-audit.test.mjs",
@@ -64947,8 +65144,8 @@
     {
       "path": ".github/workflows/drenar-cola-correo-pedidos.yml",
       "extension": ".yml",
-      "bytes": 2323,
-      "sha256": "3607aed7e5d4bdee80bb2dafe02853150c5c7119f7fe6a4e11ce410c4b1dc49b"
+      "bytes": 4180,
+      "sha256": "e470d0b1744b4eec46a1302aa6cbbce7370fc70960be784c5f74114a2f01b125"
     },
     {
       "path": ".github/workflows/drenar-cola-sync-catalogo.yml",
@@ -65985,8 +66182,8 @@
     {
       "path": "cloudflare/firestore-admin-batch.js",
       "extension": ".js",
-      "bytes": 3842,
-      "sha256": "9b453be7a24a73aaec46e43ab1bef62f425dcdfc4292445a90f76efa4f4c5bcd"
+      "bytes": 4440,
+      "sha256": "d857e4c8ee43cf39366f2eac28049156ed008a2a7931d1f9454958acaa854289"
     },
     {
       "path": "cloudflare/incidentes-github.mjs",
@@ -65999,6 +66196,18 @@
       "extension": ".mjs",
       "bytes": 1972,
       "sha256": "e9101901be7a2289dfa5135242cf726e9e967eace5b87d97ceef6585598552a1"
+    },
+    {
+      "path": "cloudflare/initial-order-push-intent.mjs",
+      "extension": ".mjs",
+      "bytes": 9299,
+      "sha256": "a5b1121241d5237ac9b8c2d52cc2b5140043776041a512a6dcf58ffa009e2934"
+    },
+    {
+      "path": "cloudflare/initial-order-push-store.mjs",
+      "extension": ".mjs",
+      "bytes": 6563,
+      "sha256": "24569142a1ae3e44d916c27c46e5761d204493cd651419bd6831102dc6465847"
     },
     {
       "path": "cloudflare/inyectar-diagnostico-maestro-admin.js",
@@ -66039,8 +66248,8 @@
     {
       "path": "cloudflare/order-admin-domain.js",
       "extension": ".js",
-      "bytes": 48203,
-      "sha256": "5fea3ab35d5d3f5e4e9e8cd48f2e960ed56c26434778119d38e14b8316a33e8e"
+      "bytes": 48352,
+      "sha256": "7dde00e83c892af4ddaec30dbf63d71b7cb80267b2ebf2553a91109d60643fda"
     },
     {
       "path": "cloudflare/order-sheets-sync.js",
@@ -66159,8 +66368,8 @@
     {
       "path": "cloudflare/servicio-push.js",
       "extension": ".js",
-      "bytes": 34601,
-      "sha256": "4739de2acd563dc9b93961304a9aede3ab4cbc6909ee6ebeb72979241617b211"
+      "bytes": 41225,
+      "sha256": "29d9fe9e2741494d82efa92bb9546e943eb2bc41593f5559991cd1b8d2fafb5a"
     },
     {
       "path": "cloudflare/servir-admin-con-csp.js",
@@ -66243,8 +66452,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 2165,
-      "sha256": "20b2faaa01dec77903a361d8517e6379b4d73d3258fde6a072124f1b8f26392a"
+      "bytes": 2193,
+      "sha256": "6d5844c63969fee23fbaa50ed62320c6ea519035b73d6987e492053ea8c44eab"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66256,7 +66465,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "72298078f369eed5bef860394ce0448a242bcdd2b70e044820837399f07fb704"
+      "sha256": "56a1c666de86e92c4e671407b2ff73431384a44c8c8e503122e1bbeb950d348e"
     },
     {
       "path": "config/public-site.json",
@@ -67831,6 +68040,12 @@
       "sha256": "98affe3c954c70dec9b5900a9d155381d3a5f8d548ef6a4f7f2e2187e8b0aba4"
     },
     {
+      "path": "docs/operaciones-tecnicas/RECUPERACION_PUSH_CHECKOUT.md",
+      "extension": ".md",
+      "bytes": 2419,
+      "sha256": "c6d31642ccd4c35e17a37248eeb826dd3abccb88ff0dd13b8fdf385e71de19a5"
+    },
+    {
       "path": "docs/operaciones-tecnicas/RENDIMIENTO-GLOBAL-20261029.md",
       "extension": ".md",
       "bytes": 11527,
@@ -68865,8 +69080,8 @@
     {
       "path": "functions/api/order-email-drain.js",
       "extension": ".js",
-      "bytes": 3450,
-      "sha256": "02ccfb20f9c22ba0df3474e686f97874520d70a006fa5c85da39112b1fd527ab"
+      "bytes": 4179,
+      "sha256": "2581e8d43ee0200313d2fd2ee3771cd599c3a3bde6342b787feefad67c5506bd"
     },
     {
       "path": "functions/api/order-email.js",
@@ -73737,8 +73952,8 @@
     {
       "path": "tests/checkout/public-checkout-policy.test.mjs",
       "extension": ".mjs",
-      "bytes": 27036,
-      "sha256": "dc92afabf58098bbe3eeaad8d945cfabb651d898762028a36d6e3069911d8ae1"
+      "bytes": 33900,
+      "sha256": "4d911e64e50cbb45dca8fd04426e207ebb46246c5f2cafe6261dd074a0454522"
     },
     {
       "path": "tests/checkout/reliability-closure.test.mjs",
@@ -74523,8 +74738,8 @@
     {
       "path": "tests/operations/order-email-drain.test.mjs",
       "extension": ".mjs",
-      "bytes": 2154,
-      "sha256": "68cafb86d610bdba79b43fc7180c61997c47ed41c85d8cefa6eb8a021f644ef5"
+      "bytes": 3770,
+      "sha256": "0e19ef908e106bc18a24d20dea6eb1f7e4f11f10cc696f8d7f2cf0d7b62e0050"
     },
     {
       "path": "tests/operations/order-staff-permission.test.mjs",
@@ -75003,14 +75218,26 @@
     {
       "path": "tests/push/dispatch-reliability.test.mjs",
       "extension": ".mjs",
-      "bytes": 12632,
-      "sha256": "1ab897b7b575c6a91b7c2565aa7ce4b54f225788189055639180af1777a30d1a"
+      "bytes": 13207,
+      "sha256": "468621ea911478ca9b4fc2e83fe87eac6c9e475070c48be514a3d2401183ca0a"
     },
     {
       "path": "tests/push/github-incident-push.test.mjs",
       "extension": ".mjs",
       "bytes": 3971,
       "sha256": "4095fcad32555f48e2e900f53328311d8a070f9ad7a9fafa2e70154d0c64b135"
+    },
+    {
+      "path": "tests/push/initial-order-recovery.test.mjs",
+      "extension": ".mjs",
+      "bytes": 8779,
+      "sha256": "36195e1c690d3a062191434aeb2d61fc8b16b653112569643a21bc0e6f11b26f"
+    },
+    {
+      "path": "tests/push/initial-order-store.test.mjs",
+      "extension": ".mjs",
+      "bytes": 8214,
+      "sha256": "747960918f68ec710a0596e8ef5bd316ab4fa719065c8c1c763e6b9b86a982e0"
     },
     {
       "path": "tests/push/manifest-icon-audit.test.mjs",
