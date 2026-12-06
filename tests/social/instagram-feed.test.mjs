@@ -86,3 +86,35 @@ test('las visitas comparten el feed cacheado sin repetir la consulta externa',as
   entries.clear();await onRequestGet(context);assert.equal(requests,2);
  }finally{globalThis.fetch=oldFetch;if(oldCache)Object.defineProperty(globalThis,'caches',oldCache);else delete globalThis.caches;}
 });
+
+test('una respuesta sin lista de publicaciones no se guarda como un feed válido', async t => {
+ const context = {
+  env: { INSTAGRAM_USER_ID: '12345678', INSTAGRAM_ACCESS_TOKEN: 'fixture-secret' },
+  request: new Request('https://tintin.test/api/instagram-feed')
+ };
+ const store = new Map();
+ const oldCache = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+ Object.defineProperty(globalThis, 'caches', { configurable: true, value: { default: {
+  async match(key) { return store.get(key.url)?.clone(); },
+  async put(key, response) { store.set(key.url, response); }
+ } } });
+ t.after(() => {
+  if (oldCache) Object.defineProperty(globalThis, 'caches', oldCache);
+  else delete globalThis.caches;
+ });
+ const fixture = t.mock.method(globalThis, 'fetch', async () => Response.json({ data: null }));
+ t.mock.method(console, 'warn', () => {});
+
+ const malformed = await onRequestGet(context);
+ assert.equal(malformed.status, 503);
+ assert.equal(malformed.headers.get('cache-control'), 'no-store');
+ assert.equal((await malformed.json()).available, false);
+ assert.equal(store.size, 0);
+
+ fixture.mock.mockImplementation(async () => Response.json({ data: [] }));
+ const empty = await onRequestGet(context);
+ assert.equal(empty.status, 200);
+ assert.equal((await empty.json()).available, true);
+ assert.equal(store.size, 1);
+ assert.equal(fixture.mock.callCount(), 2);
+});

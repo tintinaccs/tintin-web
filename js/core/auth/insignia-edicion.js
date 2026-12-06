@@ -22,9 +22,12 @@ function injectStyles() {
     'box-shadow:0 4px 14px rgba(184,76,114,.28);cursor:pointer;text-decoration:none;',
     'opacity:0;transform:scale(.85);transition:opacity .18s ease,transform .18s ease,background .18s ease;',
     'pointer-events:none}',
+    '.tt-edit-badge[hidden]{display:none}',
     '.tt-edit-badge:hover{background:#fce4ec}',
-    '.tt-edit-badge.tt-edit-badge-on{opacity:1;transform:scale(1);pointer-events:auto}',
-    '@media (hover:none){.tt-edit-badge.tt-edit-badge-in-view{opacity:1;transform:scale(1);pointer-events:auto}}'
+    '.tt-edit-badge.tt-edit-badge-on,.tt-edit-badge:focus-visible{opacity:1;transform:scale(1);pointer-events:auto}',
+    '.tt-edit-badge:focus-visible{outline:2px solid var(--color-text-primary,#222);outline-offset:2px}',
+    '@media (hover:none){.tt-edit-badge.tt-edit-badge-in-view{opacity:1;transform:scale(1);pointer-events:auto}}',
+    '@media (prefers-reduced-motion:reduce){.tt-edit-badge{transition:none}}'
   ].join('');
   document.head.appendChild(style);
 }
@@ -37,11 +40,12 @@ function syncPositions() {
       return;
     }
     const rect = element.getBoundingClientRect();
-    const inView = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+    badge.hidden = !rect.width || !rect.height;
+    const inView = !badge.hidden && rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
     badge.classList.toggle('tt-edit-badge-in-view', inView);
     if (!inView) return;
-    badge.style.top = `${Math.max(10, rect.top + 10)}px`;
-    badge.style.left = `${Math.min(window.innerWidth - 44, rect.right - 44)}px`;
+    badge.style.top = `${Math.max(10, Math.min(window.innerHeight - 44, rect.top + 10))}px`;
+    badge.style.left = `${Math.max(10, Math.min(window.innerWidth - 44, rect.right - 44))}px`;
   });
 }
 
@@ -69,6 +73,11 @@ function createBadge(element) {
   badge.setAttribute('aria-label', 'Editar esta sección');
   badge.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5z"/></svg>';
   badge.addEventListener('click', event => event.stopPropagation());
+  badge.addEventListener('focus', () => {
+    if (!badge.matches(':focus-visible') || badge.classList.contains('tt-edit-badge-in-view')) return;
+    element.scrollIntoView({ block: 'center', behavior: 'instant' });
+    syncPositions();
+  });
   element.addEventListener('mouseenter', () => badge.classList.add('tt-edit-badge-on'));
   element.addEventListener('mouseleave', () => badge.classList.remove('tt-edit-badge-on'));
   element.addEventListener('focusin', () => badge.classList.add('tt-edit-badge-on'));

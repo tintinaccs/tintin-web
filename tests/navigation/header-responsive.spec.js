@@ -93,11 +93,19 @@ test('el acordeón del footer se carga al pasar de desktop a móvil y conserva s
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(page.locator('.tt-footer-col ul').first()).toBeVisible();
+  const firstLink = page.locator('.tt-footer-col ul').first().locator('a[href]').first();
+  await toggle.focus();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toHaveCount(0);
+  await expect(firstLink).toBeFocused();
   await expect(page.locator('.tt-footer-col ul').first()).toBeVisible();
+  const secondLink = page.locator('.tt-footer-col ul').nth(1).locator('a[href]').first();
+  await secondLink.focus();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator('.tt-footer-accordion-toggle')).toHaveCount(3);
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.tt-footer-accordion-toggle').nth(1)).toBeFocused();
+  await expect(page.locator('.tt-footer-col ul').nth(1)).toBeHidden();
   expect(footerRequests).toHaveLength(1);
 });
 

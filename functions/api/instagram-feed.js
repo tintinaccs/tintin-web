@@ -43,6 +43,10 @@ export async function onRequestGet({env,request,waitUntil}) {
     // Status only: an expired token must be diagnosable without logging the token or Instagram's response body.
     if(!response.ok) {console.warn('instagram-feed: Instagram respondió con estado',response.status);return respond({available:false,posts:[]},503);}
     const data=await response.json();
+    if (!Array.isArray(data?.data)) {
+      console.warn('instagram-feed: respuesta sin lista de publicaciones');
+      return respond({available:false,posts:[]},503);
+    }
     const result=respond({available:true,posts:instagramPosts(data),updatedAt:new Date().toISOString()});
     if(cacheKey) {
       const save=cache.put(cacheKey,result.clone()).catch(()=>{});

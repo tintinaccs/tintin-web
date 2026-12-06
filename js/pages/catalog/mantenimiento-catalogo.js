@@ -29,7 +29,6 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
 
   function setReady() {
     body?.classList.add('tt-catalog-maintenance', 'tt-catalog-runtime-ready');
-    grid?.setAttribute('aria-busy', 'false');
     window.ttPageReady?.();
     requestAnimationFrame(() => window.TintinLoader?.hide?.());
   }
