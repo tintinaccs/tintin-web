@@ -1,24 +1,35 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "c5862e1a78a6f9342d0943076e51f16d41343a60",
-  "reason": "Retirar el empaquetado de Monaco sin referencias de runtime ni cambios al editor de productos.",
+  "baseCommit": "7a3c94f2fb5acd21ead6316538b5aa678857e4ef",
+  "reason": "Conservar el cierre de sesión sin lectura de perfil y limpiar los datos de la cuenta anterior.",
   "files": [
     {
-      "path": "package-lock.json",
-      "oldHash": "4425ba5efd72106f77f6dc133061dc737d6ddda1e70cb78a545f1b260fcdb99e",
-      "newHash": "19cc9520017f0b47aa2dc28094b3eeca133dcbf59d4ec26c596654203a9bc9bd"
+      "path": "_headers",
+      "oldHash": "ca613cfcb1208cd81bbef9ad17da93bd3e974c034a3398625938fec285115eb1",
+      "newHash": "1ef4e95b68f09002d485143646cb72f106ebc755b00429e29e114dbfcd529e12"
     },
     {
-      "path": "package.json",
-      "oldHash": "b9bafb463a5bedd08f9b16da7b8a7863d90ea58cd77a8c58925abc4063d889b7",
-      "newHash": "e79d4f22a36bea2ee29468b84669a13c69f1a96a77a76352dadf313c427ce395"
+      "path": "config/csp-runtime.js",
+      "oldHash": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0",
+      "newHash": "4892b050858c1b24472b2bb410670a35d29ad541a03dc30c0b18b8134e13c661"
+    },
+    {
+      "path": "config/csp-runtime.json",
+      "oldHash": "e12d8d29b8d72fca15b84120a8bf2ed50d60de8ce16379335b83edfe2eb1dabd",
+      "newHash": "1267b3b903571994eafea6fca7e57e9e1e6dfab0d3f664d704c6242afb409855"
+    },
+    {
+      "path": "perfil.html",
+      "oldHash": "06b8bbeff736e2ff54f6b88e7d7eaea262d3ddef393133af8788ef8db73fe348",
+      "newHash": "924d050e6bbfab4b17280b6edc999afe90c166838bc81243eb3657ea7e9171b0"
     }
   ],
-  "affectedRecords": [],
-  "removedFiles": [
-    {
-      "path": "scripts/sincronizar-monaco-local.mjs",
-      "oldHash": "8d6ace2254cb7578e8b54973b0ea608d29307a632960c13542acb0f26f60fbf3"
-    }
+  "affectedRecords": [
+    "cf-functions",
+    "cf-functions__apis-internas__20",
+    "cf-functions__csp__29",
+    "cf-functions__reglas-firestore__28",
+    "cf-pages__cf-functions__19",
+    "csp"
   ]
 }

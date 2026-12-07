@@ -57,7 +57,7 @@ async function fixture(page, width, securityReady = true) {
     const subscribeAuthState = callback => { window.changeUser = user => { auth.currentUser = user; callback(user); }; };
     const readAuthHandoff = () => window.handoff;
     const createAuthHandoff = () => {};
-    const logoutSession = async () => {};
+    const logoutSession = async () => { window.logoutRequests = (window.logoutRequests || 0) + 1; throw new Error('Fixture sin red'); };
     const doc = (_db, _collection, uid) => uid;
     const getDoc = uid => new Promise((resolve, reject) => { (window.profileReads ||= {})[uid] = {resolve, reject}; });
     const getUserRole = (_uid, _email, profile) => Promise.resolve(profile?.testRole || 'client');
@@ -193,6 +193,23 @@ test('error conserva datos, impide guardar y permite reintentar', async ({ page 
   await page.evaluate(() => window.resolveProfile('client', { name: 'Ana recuperada' }));
   await expect(page.locator('#perfil-nombre-display')).toHaveText('Ana recuperada');
   await expect(page.locator('#btn-guardar-perfil')).toBeEnabled();
+});
+
+test('el cambio de cuenta limpia el acceso anterior y permite salir si falla la lectura', async ({ page }) => {
+  await fixture(page, 390);
+  await page.evaluate(() => window.changeUser(window.profileUser('first')));
+  await expect.poll(() => page.evaluate(() => Boolean(window.profileReads?.first))).toBe(true);
+  await page.evaluate(() => window.resolveProfile('first', { name: 'Primera cuenta' }));
+  await expect(page.locator('#perfil-metodo')).toHaveText('Google');
+
+  await page.evaluate(() => window.changeUser(window.profileUser('second')));
+  await expect(page.locator('#perfil-metodo')).toHaveText('—');
+  await page.evaluate(() => window.profileReads.second.reject({ code: 'permission-denied' }));
+  await expect(page.locator('#btn-guardar-perfil')).toBeDisabled();
+  await page.locator('#profile-panel-cuenta').evaluate(panel => { panel.hidden = false; });
+  await page.getByRole('button', { name: 'Cerrar sesión' }).click();
+  expect(await page.evaluate(() => window.logoutRequests)).toBe(1);
+  await expect(page.locator('#perfil-toast')).toContainText('No pudimos cerrar tu sesión');
 });
 
 test('App Check tardío recupera el perfil sin recargar ni abrir escrituras antes de tiempo', async ({ page }) => {
