@@ -1,13 +1,24 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "2eb75f27eec677dc3747bb3cd39748b04dc13392",
-  "reason": "Regenerar el candidato de dependencias y conservar la protección de los flujos.",
+  "baseCommit": "c5862e1a78a6f9342d0943076e51f16d41343a60",
+  "reason": "Retirar el empaquetado de Monaco sin referencias de runtime ni cambios al editor de productos.",
   "files": [
     {
       "path": "package-lock.json",
-      "oldHash": "ad7c33d8c92f0fc45889579811b5f98e2d9f3885a4299bcd71fba93f4a32c7e7",
-      "newHash": "4425ba5efd72106f77f6dc133061dc737d6ddda1e70cb78a545f1b260fcdb99e"
+      "oldHash": "4425ba5efd72106f77f6dc133061dc737d6ddda1e70cb78a545f1b260fcdb99e",
+      "newHash": "19cc9520017f0b47aa2dc28094b3eeca133dcbf59d4ec26c596654203a9bc9bd"
+    },
+    {
+      "path": "package.json",
+      "oldHash": "b9bafb463a5bedd08f9b16da7b8a7863d90ea58cd77a8c58925abc4063d889b7",
+      "newHash": "e79d4f22a36bea2ee29468b84669a13c69f1a96a77a76352dadf313c427ce395"
     }
   ],
-  "affectedRecords": []
+  "affectedRecords": [],
+  "removedFiles": [
+    {
+      "path": "scripts/sincronizar-monaco-local.mjs",
+      "oldHash": "8d6ace2254cb7578e8b54973b0ea608d29307a632960c13542acb0f26f60fbf3"
+    }
+  ]
 }
