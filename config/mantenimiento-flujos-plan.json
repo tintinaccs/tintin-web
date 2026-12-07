@@ -1,28 +1,18 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "e2fdc43c87aa0816ce246aec95a2eb27bc5a06b5",
-  "reason": "Preparar actualizaciones npm con manifiestos y huellas compatibles con el Contrato único.",
+  "baseCommit": "7bb9f7bcfb6eaf171f1b814e1cb6e6a22b1f20c0",
+  "reason": "Regenerar el candidato de dependencias y conservar la protección de los flujos.",
   "files": [
     {
-      "path": ".github/workflows/auditar-tintin.yml",
-      "oldHash": "b24ad14eda354f542c6432dca5d1402744197b16f90d6f8dbf4e5ee3b6ee06b0",
-      "newHash": "ff3150a37e93ac2c4e7459fadad6dc2411f54b7b84ed844b0317ecef05a279e5"
-    },
-    {
       "path": "package-lock.json",
-      "oldHash": "23e8053b1923e949cbac12b2e02f8a78224023458c36c5a7621abb3276f3bab5",
-      "newHash": "cc08817c272799d8ba4c05d71d2cee1ced67829235bdf86d82b125f1447eb6da"
+      "oldHash": "cc08817c272799d8ba4c05d71d2cee1ced67829235bdf86d82b125f1447eb6da",
+      "newHash": "ad7c33d8c92f0fc45889579811b5f98e2d9f3885a4299bcd71fba93f4a32c7e7"
     },
     {
       "path": "package.json",
-      "oldHash": "b0745b95f1d7567a2d1c2c890b5e3d0dfbd10c334c81e2d3bde51a866a5a048e",
-      "newHash": "73760716181b306be1de49e79c3f0d1bba55c266da62e903bb9a2aed08450199"
+      "oldHash": "73760716181b306be1de49e79c3f0d1bba55c266da62e903bb9a2aed08450199",
+      "newHash": "b9bafb463a5bedd08f9b16da7b8a7863d90ea58cd77a8c58925abc4063d889b7"
     }
   ],
-  "affectedRecords": [
-    "github-actions",
-    "github-actions__deployments__30",
-    "github-actions__pruebas-automatizadas__31",
-    "pruebas-automatizadas"
-  ]
+  "affectedRecords": []
 }
