@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "cb6595f3e790bf52962f37ba1760725c2798b3122aec48697b5a313a0ddb0264",
+  "sourceFingerprint": "752b7ab8dd549c6d197a5a61c21ca275a43e5e77a4fba3712c02cf5bc5765958",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1883,
     "textFiles": 1730,
-    "totalBytes": 63404085,
+    "totalBytes": 63404519,
     "pages": 19,
     "modules": 1239
   },
@@ -10332,8 +10332,8 @@
         "guest",
         "client"
       ],
-      "bytes": 79191,
-      "sha256": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1",
+      "bytes": 79149,
+      "sha256": "45e04056246d85fd570bd5bb17868ee679f23b21e38eed93b8e652abbe9e148c",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -10421,32 +10421,32 @@
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 1253
+          "line": 1251
         },
         {
           "raw": "js/components/reviews/valoraciones-catalogo.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/reviews/valoraciones-catalogo.js",
-          "line": 1254
+          "line": 1252
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 1255
+          "line": 1253
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 1256
+          "line": 1254
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 1257
+          "line": 1255
         },
         {
           "raw": "js/visual-builder-bootstrap.js?v=tintin-20261117-editorial-1",
           "target": "js/visual-builder-bootstrap.js",
-          "line": 1258
+          "line": 1256
         }
       ],
       "styles": [
@@ -10980,37 +10980,37 @@
         {
           "raw": "js/components/contact/whatsapp.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/contact/whatsapp.js",
-          "line": 1253,
+          "line": 1251,
           "exists": true
         },
         {
           "raw": "js/components/reviews/valoraciones-catalogo.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/reviews/valoraciones-catalogo.js",
-          "line": 1254,
+          "line": 1252,
           "exists": true
         },
         {
           "raw": "js/analytics/analitica.js?v=tintin-20261117-activity-2",
           "target": "js/analytics/analitica.js",
-          "line": 1255,
+          "line": 1253,
           "exists": true
         },
         {
           "raw": "js/core/auth/proteccion-sesion.js?v=tintin-20261117-editorial-1",
           "target": "js/core/auth/proteccion-sesion.js",
-          "line": 1256,
+          "line": 1254,
           "exists": true
         },
         {
           "raw": "js/components/color/esquema-color.js?v=tintin-20261017-domain-cutover-1",
           "target": "js/components/color/esquema-color.js",
-          "line": 1257,
+          "line": 1255,
           "exists": true
         },
         {
           "raw": "js/visual-builder-bootstrap.js?v=tintin-20261117-editorial-1",
           "target": "js/visual-builder-bootstrap.js",
-          "line": 1258,
+          "line": 1256,
           "exists": true
         },
         {
@@ -27332,7 +27332,7 @@
     {
       "path": "config/csp-runtime.js",
       "bytes": 261205,
-      "sha256": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0",
+      "sha256": "bf0d96c9a70c732d0d904e78a165f14cd905082023ba73dfb748c3662f185bc7",
       "syntax": {
         "ok": true,
         "error": ""
@@ -65227,7 +65227,7 @@
       "path": "_headers",
       "extension": "",
       "bytes": 4607,
-      "sha256": "ca613cfcb1208cd81bbef9ad17da93bd3e974c034a3398625938fec285115eb1"
+      "sha256": "fdb08118041fc69153136fa79f9c9b71401837962347c01256a302fd78a24b71"
     },
     {
       "path": "_redirects",
@@ -66102,8 +66102,8 @@
     {
       "path": "catalogo.html",
       "extension": ".html",
-      "bytes": 79191,
-      "sha256": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1"
+      "bytes": 79149,
+      "sha256": "45e04056246d85fd570bd5bb17868ee679f23b21e38eed93b8e652abbe9e148c"
     },
     {
       "path": "checkout.html",
@@ -66469,19 +66469,19 @@
       "path": "config/csp-runtime.js",
       "extension": ".js",
       "bytes": 261205,
-      "sha256": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0"
+      "sha256": "bf0d96c9a70c732d0d904e78a165f14cd905082023ba73dfb748c3662f185bc7"
     },
     {
       "path": "config/csp-runtime.json",
       "extension": ".json",
       "bytes": 261120,
-      "sha256": "e12d8d29b8d72fca15b84120a8bf2ed50d60de8ce16379335b83edfe2eb1dabd"
+      "sha256": "6b6a966bd1713dcebb276f25639f3c919d8b9afdd3657ba17640ba675353bb27"
     },
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 841,
-      "sha256": "ab42a10685fe45804c8faa8537ed58c6bd63e79a08068ffe7aebd3813ac831d5"
+      "bytes": 1317,
+      "sha256": "b646d7a6df8059dd0e5e27bf2d928a76314301c9d34e3381ad1030c6c4e9d14a"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66493,7 +66493,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155100,
-      "sha256": "08b18e41e09d2af47b590f6e45e608a411954a9a40f815e2fce2c251893d7d1e"
+      "sha256": "29df9b23a0c61f2f2efdb3292ae923b3ede077afa95cf211e55ca27b7ee2391a"
     },
     {
       "path": "config/public-site.json",

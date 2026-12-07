@@ -1,24 +1,37 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "c5862e1a78a6f9342d0943076e51f16d41343a60",
-  "reason": "Retirar el empaquetado de Monaco sin referencias de runtime ni cambios al editor de productos.",
+  "baseCommit": "7a3c94f2fb5acd21ead6316538b5aa678857e4ef",
+  "reason": "Diferir la sincronización del carrito del catálogo hasta la acción de agregar.",
   "files": [
     {
-      "path": "package-lock.json",
-      "oldHash": "4425ba5efd72106f77f6dc133061dc737d6ddda1e70cb78a545f1b260fcdb99e",
-      "newHash": "19cc9520017f0b47aa2dc28094b3eeca133dcbf59d4ec26c596654203a9bc9bd"
+      "path": "_headers",
+      "oldHash": "ca613cfcb1208cd81bbef9ad17da93bd3e974c034a3398625938fec285115eb1",
+      "newHash": "fdb08118041fc69153136fa79f9c9b71401837962347c01256a302fd78a24b71"
     },
     {
-      "path": "package.json",
-      "oldHash": "b9bafb463a5bedd08f9b16da7b8a7863d90ea58cd77a8c58925abc4063d889b7",
-      "newHash": "e79d4f22a36bea2ee29468b84669a13c69f1a96a77a76352dadf313c427ce395"
+      "path": "catalogo.html",
+      "oldHash": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1",
+      "newHash": "45e04056246d85fd570bd5bb17868ee679f23b21e38eed93b8e652abbe9e148c"
+    },
+    {
+      "path": "config/csp-runtime.js",
+      "oldHash": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0",
+      "newHash": "bf0d96c9a70c732d0d904e78a165f14cd905082023ba73dfb748c3662f185bc7"
+    },
+    {
+      "path": "config/csp-runtime.json",
+      "oldHash": "e12d8d29b8d72fca15b84120a8bf2ed50d60de8ce16379335b83edfe2eb1dabd",
+      "newHash": "6b6a966bd1713dcebb276f25639f3c919d8b9afdd3657ba17640ba675353bb27"
     }
   ],
-  "affectedRecords": [],
-  "removedFiles": [
-    {
-      "path": "scripts/sincronizar-monaco-local.mjs",
-      "oldHash": "8d6ace2254cb7578e8b54973b0ea608d29307a632960c13542acb0f26f60fbf3"
-    }
+  "affectedRecords": [
+    "cf-functions",
+    "cf-functions__apis-internas__20",
+    "cf-functions__csp__29",
+    "cf-functions__reglas-firestore__28",
+    "cf-pages__cf-functions__19",
+    "csp",
+    "productos",
+    "super-panel__productos__34"
   ]
 }
