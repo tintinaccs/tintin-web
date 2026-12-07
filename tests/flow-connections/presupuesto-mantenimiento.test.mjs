@@ -31,6 +31,7 @@ try {
   git('init', '-q'); git('add', '.');
   git('-c', 'user.name=Offline probe', '-c', 'user.email=probe@example.invalid', '-c', 'commit.gpgsign=false', 'commit', '-qm', 'Trusted isolated fixture');
   const baseSha = git('rev-parse', 'HEAD'), headSha = 'b'.repeat(40);
+  const headRef = 'dot/mantenimiento-fixture', created = '2026-12-06T23:00:00Z';
   const baseTree = git('ls-tree', '-r', 'HEAD').split('\n').map(line => {
     const [meta, name] = line.split('\t'); const [mode, type, sha] = meta.split(' '); return { path: name, mode, type, sha };
   });
@@ -51,7 +52,7 @@ try {
     remoteBlobs[entry.sha] = { encoding: 'base64', size: bytes.length, content: bytes.toString('base64') };
   }
   const responses = {
-    'pulls/1083': { number: 1083, state: 'open', user: { type: 'User', id: config.automaticMergeAuthorIds[0] }, base: { repo: { full_name: config.repository }, ref: 'main', sha: baseSha }, head: { sha: headSha, repo: { full_name: config.repository } } },
+    'pulls/1083': { number: 1083, state: 'open', created_at: created, user: { type: 'User', id: config.automaticMergeAuthorIds[0] }, base: { repo: { full_name: config.repository }, ref: 'main', sha: baseSha }, head: { sha: headSha, ref: headRef, repo: { full_name: config.repository } } },
     'git/ref/heads/main': { object: { sha: baseSha } },
     [`git/trees/${baseSha}?recursive=1`]: { truncated: false, tree: baseTree },
     [`git/trees/${headSha}?recursive=1`]: { truncated: false, tree },
@@ -61,6 +62,11 @@ try {
   responses[`commits/${headSha}/check-runs?filter=latest&per_page=100&page=1`] = { check_runs: checks };
   config.requiredChecks.forEach((check, i) => { if (check.workflowPath) responses[`actions/runs/${i+10}`] = {
     path: check.workflowPath, event: check.workflowEvent, head_sha: headSha, head_repository: { full_name: config.repository } }; });
+  responses[`actions/workflows/auditar-tintin.yml/runs?event=pull_request&head_sha=${headSha}&branch=${encodeURIComponent(headRef)}&per_page=100&page=1`] = { workflow_runs: [{
+    id: 10, run_number: 20, path: '.github/workflows/auditar-tintin.yml', event: 'pull_request',
+    head_sha: headSha, head_branch: headRef, head_repository: { full_name: config.repository },
+    created_at: created, pull_requests: [{ number: 1083, head: { sha: headSha } }], status: 'completed', conclusion: 'success',
+  }] };
   const mockPath = path.join(dir, 'mock.mjs'), statePath = path.join(dir, 'requests.json');
   write('responses.json', JSON.stringify({ responses, remoteBlobs }));
   write('mock.mjs', `import fs from 'node:fs';
@@ -77,6 +83,9 @@ globalThis.fetch=async (url,options)=>{
    if(scenario==='failed')data.check_runs[0].conclusion='failure';
    if(scenario==='pending')data.check_runs[0].status='in_progress';
    if(scenario==='pending-then-pass'&&state.calls.filter(c=>c.endpoint.includes('/check-runs?')).length===1)data.check_runs[0].status='in_progress';
+ }
+ if(scenario==='new-contract-pending'&&endpoint.startsWith('actions/workflows/auditar-tintin.yml/runs?')){
+   data.workflow_runs.unshift({...data.workflow_runs[0],id:11,run_number:21,status:'in_progress',conclusion:null});
  }
  if(endpoint==='pulls/1083'){
    if(scenario==='fork')data.head.repo.full_name='other/repo';
@@ -108,7 +117,7 @@ globalThis.fetch=async (url,options)=>{
   assert.deepEqual(dispatches.find(call => call.endpoint.includes('monitor-produccion.yml')).body, { ref: 'main', inputs: { verification_only: true } });
   assert.deepEqual(dispatches.find(call => call.endpoint.includes('auditar-tintin.yml')).body, { ref: 'main' });
   assert.equal(fixedRequests.calls.filter(call => call.method === 'PATCH' && call.body.conclusion === 'success').length, 2);
-  for (const scenario of ['failed', 'pending', 'fork', 'author', 'draft', 'head-changed', 'head-changed-after-wait', 'api-denied', 'pending-then-pass']) {
+  for (const scenario of ['failed', 'pending', 'fork', 'author', 'draft', 'head-changed', 'head-changed-after-wait', 'api-denied', 'new-contract-pending', 'pending-then-pass']) {
     write('responses.json', JSON.stringify({ responses, remoteBlobs, scenario }));
     fs.writeFileSync(statePath, JSON.stringify({ total: 0, blobs: 0, calls: [] }));
     const [result] = run(), state = JSON.parse(fs.readFileSync(statePath));

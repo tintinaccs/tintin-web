@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "f2e3592bf9e3f88e292691045900bed5548662f44ff4afb7551e88c5526d3689",
+  "sourceFingerprint": "4f6c58aa1d3e6aa901805fec7656e1a3bc0ab68c73467f450c393b0d703b084c",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1883,
     "textFiles": 1730,
-    "totalBytes": 63382337,
+    "totalBytes": 63392245,
     "pages": 19,
     "modules": 1239
   },
@@ -43513,8 +43513,8 @@
     },
     {
       "path": "scripts/mantenimiento-flujos-core.mjs",
-      "bytes": 5878,
-      "sha256": "ceddde3cbba224cd9e2ee16515950627a852aeba0a13e5ad8d0226f5b924f0af",
+      "bytes": 7812,
+      "sha256": "2f8c56a189c055efbf07e6d30091f72862da987206e2991cf52da76fe2c37bbe",
       "syntax": {
         "ok": true,
         "error": ""
@@ -43527,12 +43527,17 @@
           "line": 1
         }
       ],
-      "endpoints": []
+      "endpoints": [
+        {
+          "url": "https://github.com/$%7Brepository%7D/actions/runs/$%7Blatest.id%7D/job/",
+          "line": 83
+        }
+      ]
     },
     {
       "path": "scripts/mantenimiento-flujos-github.mjs",
-      "bytes": 11356,
-      "sha256": "1b15ca919eff4b8f1954333338359a89d70467e0afec417018a822930c123150",
+      "bytes": 12831,
+      "sha256": "21486d1f5b2525afdcf0fb602862a4512ef2e28525608bc4a409b0595b1664c0",
       "syntax": {
         "ok": true,
         "error": ""
@@ -43566,11 +43571,11 @@
       "endpoints": [
         {
           "url": "https://api.github.com/repos/$%7Bconfig.repository%7D/$%7Bpath%7D",
-          "line": 16
+          "line": 18
         },
         {
           "url": "https://github.com/$%7Bconfig.repository%7D/actions/runs/$%7BrunId%7D",
-          "line": 127
+          "line": 146
         }
       ]
     },
@@ -52428,8 +52433,8 @@
     },
     {
       "path": "tests/flow-connections/mantenimiento-flujos.test.mjs",
-      "bytes": 11222,
-      "sha256": "77164746e6f9a33aaf25da5a3451eb5945fa245b76e16b6badfcc15bb582e92f",
+      "bytes": 16126,
+      "sha256": "983b7963550511e96d5170f623fa499ea8e2139dc24454573959e1c7f3924da8",
       "syntax": {
         "ok": true,
         "error": ""
@@ -52466,7 +52471,12 @@
           "line": 98
         }
       ],
-      "endpoints": []
+      "endpoints": [
+        {
+          "url": "https://github.com/owner/repo/actions/runs/$%7Brun%7D/job/$%7Bid%7D",
+          "line": 178
+        }
+      ]
     },
     {
       "path": "tests/flow-connections/pedidos-authority.test.mjs",
@@ -52566,8 +52576,8 @@
     },
     {
       "path": "tests/flow-connections/presupuesto-mantenimiento.test.mjs",
-      "bytes": 11696,
-      "sha256": "6cbac4717cff1c116acdd456878cf1f14669106222bedec98b14b4ad2df9a8b1",
+      "bytes": 12567,
+      "sha256": "006f68dd77c6e838289be06914c867bcd0d304f6bd407a624d7519cc943c43b7",
       "syntax": {
         "ok": true,
         "error": ""
@@ -52625,17 +52635,17 @@
           "raw": "node:fs",
           "target": null,
           "dynamic": false,
-          "line": 66
+          "line": 72
         }
       ],
       "endpoints": [
         {
           "url": "https://github.com/$%7Bconfig.repository%7D/actions/runs/$%7Bi+10%7D/job/$%7Bi+20%7D",
-          "line": 60
+          "line": 61
         },
         {
           "url": "https://api.github.com/repos/tintinaccs/tintin-web/",
-          "line": 70
+          "line": 76
         }
       ]
     },
@@ -66452,8 +66462,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 500,
-      "sha256": "dc4eeb7c74dbb72018b488c7360840dc55de7210ed8f0f53c9fb927cab88468b"
+      "bytes": 1224,
+      "sha256": "3996318016f2b54ddcf2083a29f9f1f9e480dc30e3e1f6cacf85a35d1d811e1a"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66465,7 +66475,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "0f461a9aa5a001d2f77474113c07e0a4474c779ff271d465e2094751277b92eb"
+      "sha256": "c2b00298de14d06289fef39b7f9553c4983d5c3dffa2851d4065d8e25e3ce699"
     },
     {
       "path": "config/public-site.json",
@@ -72782,14 +72792,14 @@
     {
       "path": "scripts/mantenimiento-flujos-core.mjs",
       "extension": ".mjs",
-      "bytes": 5878,
-      "sha256": "ceddde3cbba224cd9e2ee16515950627a852aeba0a13e5ad8d0226f5b924f0af"
+      "bytes": 7812,
+      "sha256": "2f8c56a189c055efbf07e6d30091f72862da987206e2991cf52da76fe2c37bbe"
     },
     {
       "path": "scripts/mantenimiento-flujos-github.mjs",
       "extension": ".mjs",
-      "bytes": 11356,
-      "sha256": "1b15ca919eff4b8f1954333338359a89d70467e0afec417018a822930c123150"
+      "bytes": 12831,
+      "sha256": "21486d1f5b2525afdcf0fb602862a4512ef2e28525608bc4a409b0595b1664c0"
     },
     {
       "path": "scripts/normalizar-rutas-publicas.js",
@@ -74186,8 +74196,8 @@
     {
       "path": "tests/flow-connections/mantenimiento-flujos.test.mjs",
       "extension": ".mjs",
-      "bytes": 11222,
-      "sha256": "77164746e6f9a33aaf25da5a3451eb5945fa245b76e16b6badfcc15bb582e92f"
+      "bytes": 16126,
+      "sha256": "983b7963550511e96d5170f623fa499ea8e2139dc24454573959e1c7f3924da8"
     },
     {
       "path": "tests/flow-connections/pedidos-authority.test.mjs",
@@ -74204,8 +74214,8 @@
     {
       "path": "tests/flow-connections/presupuesto-mantenimiento.test.mjs",
       "extension": ".mjs",
-      "bytes": 11696,
-      "sha256": "6cbac4717cff1c116acdd456878cf1f14669106222bedec98b14b4ad2df9a8b1"
+      "bytes": 12567,
+      "sha256": "006f68dd77c6e838289be06914c867bcd0d304f6bd407a624d7519cc943c43b7"
     },
     {
       "path": "tests/flow-connections/probe-cancellation.test.mjs",

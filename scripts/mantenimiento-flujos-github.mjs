@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { readTrustedOrRemote, githubFailure } from './leer-blobs-mantenimiento.mjs';
 import { execFileSync } from 'node:child_process';
-import { inspectMaintenance, mergeValidatedCandidate, validateAutomaticPullRequest, validateChecks, validateSnapshot, policyPath, planPath } from './mantenimiento-flujos-core.mjs';
+import { inspectMaintenance, mergeValidatedCandidate, selectPrWorkflowChecks, validateAutomaticPullRequest, validateChecks, validateSnapshot, policyPath, planPath } from './mantenimiento-flujos-core.mjs';
 
 // Este programa sólo se ejecuta desde el checkout confiable de main.
 // El árbol candidato se lee como JSON y blobs; nunca se ejecuta su código.
@@ -9,6 +9,8 @@ const config = JSON.parse(fs.readFileSync('config/mantenimiento-flujos.json', 'u
 const mode = process.argv[2];
 let headSha = process.env.CANDIDATE_SHA || '';
 let prNumber = process.env.PR_NUMBER || '';
+let headBranch;
+let prCreatedAt;
 const baseSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 const runId = process.env.GITHUB_RUN_ID;
 const assert = (condition, message) => { if (!condition) throw new Error(message); };
@@ -37,6 +39,13 @@ const snapshot = async () => {
   const main = await api(`git/ref/heads/${config.branch}`);
   validateSnapshot(pr, main.object.sha, baseSha, headSha, config);
   validateAutomaticPullRequest(pr, config);
+  assert(typeof pr.head.ref === 'string' && pr.head.ref && Number.isFinite(Date.parse(pr.created_at)),
+    'El PR vigente no informa rama o fecha; no se puede vincular el Contrato.');
+  if (headBranch !== undefined && (pr.head.ref !== headBranch || pr.created_at !== prCreatedAt)) {
+    throw Object.assign(new Error('Cambió la identidad del PR o su rama; se requiere otra ejecución.'), { code: 'STALE_PULL_REQUEST' });
+  }
+  headBranch = pr.head.ref;
+  prCreatedAt = pr.created_at;
   return pr;
 };
 const readCandidate = async () => {
@@ -82,6 +91,16 @@ const checkCI = async () => {
   const runs = new Map();
   const verified = [];
   for (const requirement of config.requiredChecks.filter(check => check.workflowPath)) {
+    if (requirement.workflowPath === '.github/workflows/auditar-tintin.yml' && requirement.workflowEvent === 'pull_request') {
+      // Una ejecución nueva puede estar en cola sin check_run propio todavía.
+      // No usar el resultado anterior aunque pertenezca al mismo SHA.
+      const candidates = await list(`actions/workflows/auditar-tintin.yml/runs?event=pull_request&head_sha=${headSha}&branch=${encodeURIComponent(headBranch)}`, 'workflow_runs');
+      verified.push(...selectPrWorkflowChecks(
+        checks.filter(check => check.name === requirement.name && check.app?.id === requirement.appId),
+        candidates, { repository: config.repository, ...requirement, headSha, headBranch, prNumber, prCreatedAt },
+      ).map(check => ({ ...check, workflowPath: requirement.workflowPath, workflowEvent: requirement.workflowEvent })));
+      continue;
+    }
     for (const check of checks.filter(item => item.name === requirement.name && item.app?.id === requirement.appId)) {
       const match = check.details_url?.match(/^https:\/\/github\.com\/tintinaccs\/tintin-web\/actions\/runs\/([0-9]+)\/job\/[0-9]+$/);
       if (!match) continue;
@@ -142,30 +161,33 @@ try {
     output: { title: 'Esperando pruebas obligatorias', summary: 'Se verifican plan, archivos, base y CI del commit exacto antes de integrar.' },
   }));
   const deadline = Date.now() + config.waitMinutes * 60_000;
-  while (true) {
-    await snapshot();
-    const verified = await checkCI();
-    try { validateChecks(verified, config, headSha); break; }
-    catch (error) {
-      const failed = config.requiredChecks.some(requirement => {
-        const latest = verified.filter(check => check.name === requirement.name && check.app?.id === requirement.appId)
-          .sort((a, b) => b.id - a.id)[0];
-        return latest?.status === 'completed' && latest.conclusion !== 'success';
-      });
-      assert(!failed, error.message);
-      assert(Date.now() < deadline, `Se agotó la espera: ${error.message}`);
-      await new Promise(resolve => setTimeout(resolve, 20_000));
+  const awaitValidatedCI = async () => {
+    while (true) {
+      await snapshot();
+      const verified = await checkCI();
+      try { validateChecks(verified, config, headSha); return; }
+      catch (error) {
+        const failed = config.requiredChecks.some(requirement => {
+          const latest = verified.filter(check => check.name === requirement.name && check.app?.id === requirement.appId)
+            .sort((a, b) => b.id - a.id)[0];
+          return latest?.status === 'completed' && latest.conclusion !== 'success';
+        });
+        assert(!failed, error.message);
+        assert(Date.now() < deadline, `Se agotó la espera: ${error.message}`);
+        await new Promise(resolve => setTimeout(resolve, 20_000));
+      }
     }
-  }
-  // Releer todos los datos después de la espera: ningún snapshot previo autoriza el merge.
+  };
+  await awaitValidatedCI();
+  // Releer el plan después de esperar. Los checks se confirman otra vez justo antes de cada intento.
   await readCandidate();
-  validateChecks(await checkCI(), config, headSha);
+  await awaitValidatedCI();
   await snapshot();
   await report('success', 'Plan exacto, hashes reales, alcances y CI del commit verificados automáticamente.');
   const merged = await mergeValidatedCandidate(
     () => api(`pulls/${prNumber}/merge`, { sha: headSha, merge_method: config.mergeMethod }, 'PUT'),
     async () => {
-      validateChecks(await checkCI(), config, headSha);
+      await awaitValidatedCI();
       await snapshot();
     },
   );

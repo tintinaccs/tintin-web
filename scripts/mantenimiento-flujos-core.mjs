@@ -57,6 +57,34 @@ export function validateAutomaticPullRequest(pr, config) {
   }
 }
 
+export function selectPrWorkflowChecks(checks, runs, { repository, workflowPath, workflowEvent, headSha, headBranch, prNumber, prCreatedAt }) {
+  const created = Date.parse(prCreatedAt);
+  if (typeof headBranch !== 'string' || !headBranch || !Number.isFinite(created)) {
+    fail('El PR vigente no informa rama o fecha; no se puede vincular el Contrato.');
+  }
+  const exact = runs.filter(run => {
+    if (run.path !== workflowPath || run.event !== workflowEvent) return false;
+    const linked = Array.isArray(run.pull_requests) && run.pull_requests.length > 0;
+    const samePR = linked && run.pull_requests.some(pr => pr.number === Number(prNumber) && pr.head?.sha === headSha);
+    if (linked ? !samePR : run.head_sha !== headSha) return false;
+    if (run.head_branch && run.head_branch !== headBranch) return false;
+    if (run.head_repository?.full_name && run.head_repository.full_name !== repository) return false;
+    if (!run.head_branch || !run.head_repository?.full_name || !Number.isSafeInteger(run.id) ||
+        (run.pull_requests != null && !Array.isArray(run.pull_requests)) ||
+        (!linked && !Number.isFinite(Date.parse(run.created_at)))) {
+      // No caer en el verde anterior si una corrida posiblemente vigente perdió metadatos.
+      fail('El Contrato del candidato no informa datos suficientes de rama, repositorio o fecha; no se intentó fusionar.');
+    }
+    return linked || Date.parse(run.created_at) >= created;
+  });
+  const latest = exact.sort((a, b) => b.run_number - a.run_number || b.id - a.id)[0];
+  if (!latest || latest.status !== 'completed') return [];
+  if (latest.conclusion !== 'success') fail(`La ejecución vigente de CI #${latest.id} terminó sin aprobar.`);
+  const prefix = `https://github.com/${repository}/actions/runs/${latest.id}/job/`;
+  return checks.filter(check => check.details_url?.startsWith(prefix) &&
+    /^[0-9]+$/.test(check.details_url.slice(prefix.length)));
+}
+
 export function validateChecks(checks, config, headSha) {
   for (const requirement of config.requiredChecks) {
     const matches = checks.filter(check => check.name === requirement.name && check.app?.id === requirement.appId)
