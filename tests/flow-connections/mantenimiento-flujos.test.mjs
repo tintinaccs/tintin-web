@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { flowFileHash } from '../../scripts/auditar-proteccion-flujos.mjs';
-import { inspectMaintenance, mergeValidatedCandidate, validateAutomaticPullRequest, validateChecks, validateSnapshot } from '../../scripts/mantenimiento-flujos-core.mjs';
+import { inspectMaintenance, mergeValidatedCandidate, selectPrWorkflowChecks, validateAutomaticPullRequest, validateChecks, validateSnapshot } from '../../scripts/mantenimiento-flujos-core.mjs';
 
 const baseSha = 'a'.repeat(40), headSha = 'b'.repeat(40);
 const fixture = () => {
@@ -163,5 +163,86 @@ test('Tiene un límite de espera para 405 y falla inmediatamente ante otros erro
       throw githubError(status);
     }, async () => {}, async ms => delays.push(ms)), { status });
     assert.deepEqual(delays, expected);
+  }
+});
+
+const contractScope = { repository: 'owner/repo', workflowPath: '.github/workflows/audit.yml',
+  workflowEvent: 'pull_request', headSha, headBranch: 'dot/maintenance', prNumber: 1451, prCreatedAt: '2026-12-06T22:01:00Z' };
+const contractRun = (id, status = 'completed', conclusion = 'success', overrides = {}) => ({
+  id, run_number: id, path: contractScope.workflowPath, event: contractScope.workflowEvent,
+  head_repository: { full_name: contractScope.repository }, head_sha: headSha, head_branch: contractScope.headBranch,
+  created_at: '2026-12-06T22:02:00Z',
+  pull_requests: [{ number: 1451, head: { sha: headSha } }], status, conclusion, ...overrides,
+});
+const contractCheck = (run, id = run) => ({ ...checks()[0], id,
+  details_url: `https://github.com/owner/repo/actions/runs/${run}/job/${id}` });
+
+test('un contrato nuevo en cola invalida el verde anterior aun sin emitir otro check del mismo nombre', () => {
+  const old = contractCheck(100), pages = checks()[1];
+  validateChecks([old, pages], config, headSha); // La lectura anterior aprobaría.
+  const pending = selectPrWorkflowChecks([old], [contractRun(100), contractRun(101, 'queued', null)], contractScope);
+  assert.deepEqual(pending, []);
+  assert.throws(() => validateChecks([...pending, pages], config, headSha), /CI obligatorio/);
+  const verified = selectPrWorkflowChecks([old, contractCheck(101, 99)], [contractRun(101), contractRun(100)], contractScope);
+  assert.deepEqual(verified.map(check => check.id), [99]);
+  validateChecks([...verified, pages], config, headSha);
+});
+
+test('sigue exigiendo el último contrato aprobado y el check dentro de su ejecución', () => {
+  const old = contractCheck(100);
+  assert.deepEqual(selectPrWorkflowChecks([old], [contractRun(101)], contractScope), []);
+  for (const conclusion of ['failure','cancelled','skipped','timed_out']) {
+    assert.throws(() => selectPrWorkflowChecks([old], [contractRun(100), contractRun(101,'completed',conclusion)], contractScope),
+      /vigente de CI #101 terminó sin aprobar/);
+  }
+  const controls = [
+    contractRun(102, 'queued', null, { path: '.github/workflows/another.yml' }),
+    contractRun(103, 'queued', null, { event: 'pull_request_target' }),
+    contractRun(104, 'queued', null, { head_repository: { full_name: 'fork/repo' } }),
+    contractRun(105, 'queued', null, { pull_requests: [{ number: 1452, head: { sha: headSha } }] }),
+    contractRun(106, 'queued', null, { head_sha: baseSha, pull_requests: [] }),
+    contractRun(107, 'queued', null, { head_branch: 'dot/otro-pr' }),
+    contractRun(108, 'queued', null, { head_branch: 'dot/otro-pr', pull_requests: [] }),
+    contractRun(110, 'queued', null, { created_at: '2026-12-06T22:00:00Z', pull_requests: [] }),
+  ];
+  assert.deepEqual(selectPrWorkflowChecks([old], [...controls, contractRun(100)], contractScope), [old]);
+});
+
+test('tras una negativa, una nueva corrida pendiente evita otro intento hasta quedar aprobada', async () => {
+  const steps = [];
+  let newer = false, attempts = 0;
+  const result = await mergeValidatedCandidate(async () => {
+    steps.push('merge');
+    if (++attempts === 1) throw Object.assign(new Error('Método rechazado'), { status: 405 });
+    return { merged: true };
+  }, async () => {
+    const earlier = contractCheck(100);
+    const runs = [contractRun(100)];
+    if (newer) {
+      runs.push(contractRun(101, 'in_progress', null));
+      assert.deepEqual(selectPrWorkflowChecks([earlier], runs, contractScope), []);
+      steps.push('espera-CI');
+      runs[1] = contractRun(101);
+    }
+    validateChecks([...selectPrWorkflowChecks([earlier, contractCheck(101)], runs, contractScope), checks()[1]], config, headSha);
+  }, async () => { newer = true; });
+  assert.deepEqual(result, { merged: true });
+  assert.deepEqual(steps, ['merge', 'espera-CI', 'merge']);
+});
+
+test('si no hay asociación, exige rama y SHA exactos, y una corrida posterior a la apertura del PR', () => {
+  const run = contractRun(101, 'completed', 'success', { pull_requests: [] });
+  const passed = contractCheck(101);
+  assert.deepEqual(selectPrWorkflowChecks([passed], [run], contractScope), [passed]);
+  assert.deepEqual(selectPrWorkflowChecks([passed], [{ ...run, head_branch: 'dot/otro-pr' }], contractScope), []);
+  assert.throws(() => selectPrWorkflowChecks([passed], [run], { ...contractScope, headBranch: undefined }), /no informa rama/);
+});
+
+test('si faltan metadatos de una corrida posiblemente vigente, no recupera un verde anterior', () => {
+  for (const missing of [{ head_branch: undefined }, { head_repository: undefined },
+    { pull_requests: [], created_at: undefined }, { pull_requests: 'inválido' }]) {
+    const next = contractRun(101, 'queued', null, missing);
+    assert.throws(() => selectPrWorkflowChecks([contractCheck(100)], [contractRun(100), next], contractScope),
+      /no informa datos suficientes/);
   }
 });

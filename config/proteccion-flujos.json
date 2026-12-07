@@ -2624,8 +2624,8 @@
     "scripts/construir-manifiesto-diagnostico.js": "0300180bac1caa09d3ed4065fd19272b38edf916438f01bfe5aae586ade3513b",
     "scripts/generar-csp-cloudflare.js": "b67b8e37d216ca7610fe6a82482df8fc7a16688982ed76af28e09cb13600ca2d",
     "scripts/generar-flujo-decisiones-acceso.mjs": "d39079a2de64465eba4c60c6cedff60a2db920f19286c0af7c68fc2271ab3e18",
-    "scripts/mantenimiento-flujos-core.mjs": "ceddde3cbba224cd9e2ee16515950627a852aeba0a13e5ad8d0226f5b924f0af",
-    "scripts/mantenimiento-flujos-github.mjs": "1b15ca919eff4b8f1954333338359a89d70467e0afec417018a822930c123150",
+    "scripts/mantenimiento-flujos-core.mjs": "2f8c56a189c055efbf07e6d30091f72862da987206e2991cf52da76fe2c37bbe",
+    "scripts/mantenimiento-flujos-github.mjs": "21486d1f5b2525afdcf0fb602862a4512ef2e28525608bc4a409b0595b1664c0",
     "scripts/normalizar-rutas-publicas.js": "68fd109a0b137a679d75e543629e8b803b8efd6fd89c64e2e74930d64dbcdb8c",
     "scripts/preparar-mantenimiento-flujos.mjs": "7556fc262f338d7fd990d19a9b1b627ea3d646d2821d6a56cd5080dc7c30e267",
     "scripts/probar-firestore-critico.mjs": "ca589bbc2866e7c8810bb9414b3c12b0ba12c7fe6ffea3cb1a6517c0cf5ace90",
@@ -2639,7 +2639,7 @@
     "tests/accounts/blocked-account-listener.test.mjs": "a4ba5f7ceaa41b38ab6130f46d61972968a091681513282ac6f21294170e4821",
     "tests/auth/admin-guard-role-destination.test.mjs": "57be847cdb23d7185620762235d8bb50041bc1c100b8f3af3409077379fc578b",
     "tests/engagement/escritura-participacion.test.mjs": "0d72fb9ef485f1ffd9690dde0fda0872e6f3894a7f5e715f3c24afd7b8ec62e5",
-    "tests/flow-connections/mantenimiento-flujos.test.mjs": "77164746e6f9a33aaf25da5a3451eb5945fa245b76e16b6badfcc15bb582e92f",
+    "tests/flow-connections/mantenimiento-flujos.test.mjs": "983b7963550511e96d5170f623fa499ea8e2139dc24454573959e1c7f3924da8",
     "tests/login/redirect-by-role.test.mjs": "cd0ec9446ce34570ba57462b5ae8c6bae3748c88330355809fe9acb9fdccb521",
     "tests/orders/order-admin-domain.test.mjs": "0ef976fd889756b17429f0f288f19e3b2012abfa101ab5c2df5d88c5656ea39f",
     "tests/orders/variant-inventory.test.mjs": "5be67553d323dab8485f63c184eb6f3577d5529d80eaaf56b8de14dc8d46050d",
@@ -2648,6 +2648,6 @@
     "tienda.js": "4b13c9de6a08789f952761585b2acbcdafe43c25e03c38cbd3e4f409783b709b",
     "scripts/leer-blobs-mantenimiento.mjs": "f9e5c4782d3fc06dd5a1c184bc4d698d23e0235312c62a54f2d8ec6e2aa4a453",
     "tests/flow-connections/lectura-blobs-mantenimiento.test.mjs": "9cb0d1f61657346b7a41f3a06c3851f2705d21cb9e5b4e0ef16201a1059ebfae",
-    "tests/flow-connections/presupuesto-mantenimiento.test.mjs": "6cbac4717cff1c116acdd456878cf1f14669106222bedec98b14b4ad2df9a8b1"
+    "tests/flow-connections/presupuesto-mantenimiento.test.mjs": "006f68dd77c6e838289be06914c867bcd0d304f6bd407a624d7519cc943c43b7"
   }
 }
