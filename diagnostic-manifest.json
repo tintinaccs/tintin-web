@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "cb6595f3e790bf52962f37ba1760725c2798b3122aec48697b5a313a0ddb0264",
+  "sourceFingerprint": "feaf822bb2e9070fdb99c5235d8189490108d70fa5738b80512ef0bb69da322a",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1883,
     "textFiles": 1730,
-    "totalBytes": 63404085,
+    "totalBytes": 63405962,
     "pages": 19,
     "modules": 1239
   },
@@ -43864,8 +43864,8 @@
     },
     {
       "path": "scripts/preparar-dependencias-ci.mjs",
-      "bytes": 3297,
-      "sha256": "db2be3674ea8eea42aa2dc7ea813bd1c0ea4af0b3003e928e9db354c94c5ab07",
+      "bytes": 4886,
+      "sha256": "db3e36218dca1ee3e58a604f9b41dbda433cd23a7e75198b1e5fe83fb0b64770",
       "syntax": {
         "ok": true,
         "error": ""
@@ -43878,28 +43878,40 @@
           "line": 1
         },
         {
-          "raw": "node:child_process",
+          "raw": "node:os",
           "target": null,
           "dynamic": false,
           "line": 2
         },
         {
-          "raw": "node:util",
+          "raw": "node:path",
           "target": null,
           "dynamic": false,
           "line": 3
         },
         {
+          "raw": "node:child_process",
+          "target": null,
+          "dynamic": false,
+          "line": 4
+        },
+        {
+          "raw": "node:util",
+          "target": null,
+          "dynamic": false,
+          "line": 5
+        },
+        {
           "raw": "./auditar-proteccion-flujos.mjs",
           "target": "scripts/auditar-proteccion-flujos.mjs",
           "dynamic": false,
-          "line": 4
+          "line": 6
         },
         {
           "raw": "./mantenimiento-flujos-core.mjs",
           "target": "scripts/mantenimiento-flujos-core.mjs",
           "dynamic": false,
-          "line": 5
+          "line": 7
         }
       ],
       "endpoints": []
@@ -67272,8 +67284,8 @@
     {
       "path": "docs/ci-preflight.md",
       "extension": ".md",
-      "bytes": 8150,
-      "sha256": "a8e9e9caf671b794c68532c398f301fcdc2b9b21f3f4f1edb7cc1cf759cb3157"
+      "bytes": 8438,
+      "sha256": "0f978dc254f872491ab99f33eb5eea6a33e0aba14b406c0e56b77bc6a3929b31"
     },
     {
       "path": "docs/cierre-operativo-2026-08-20.md",
@@ -72882,8 +72894,8 @@
     {
       "path": "scripts/preparar-dependencias-ci.mjs",
       "extension": ".mjs",
-      "bytes": 3297,
-      "sha256": "db2be3674ea8eea42aa2dc7ea813bd1c0ea4af0b3003e928e9db354c94c5ab07"
+      "bytes": 4886,
+      "sha256": "db3e36218dca1ee3e58a604f9b41dbda433cd23a7e75198b1e5fe83fb0b64770"
     },
     {
       "path": "scripts/preparar-hosting.js",
