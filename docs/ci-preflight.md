@@ -75,6 +75,25 @@ que comparten un trabajo siguen en serie. Las fases C/D/reglas corren en paralel
 sobre máquinas independientes. Se conserva `npm ci` y caché npm; Chromium tiene
 caché por SO/arquitectura/lockfile. No se comparten datos de producción.
 
+### Preparar actualizaciones npm
+
+El inventario de publicación incorpora las huellas de `package.json` y
+`package-lock.json`. Un PR de Dependabot que cambia esos archivos necesita
+regenerar los manifiestos y preparar el plan de mantenimiento antes de integrar.
+
+En una rama de trabajo basada en el `origin/main` recién actualizado, aplicá
+únicamente el cambio npm revisado y ejecutá:
+
+```sh
+node scripts/preparar-dependencias-ci.mjs
+```
+
+El comando instala el lockfile, ejecuta el build oficial, prepara las huellas
+protegidas y repite el build con el plan definitivo. Si aparecen diferencias
+fuera de los archivos npm, los manifiestos y el plan, detené la preparación y
+revisá qué activo o código cambió. Incluí los resultados en el PR dedicado y
+verificá su SHA con el Contrato único y Maintenance.
+
 ## Cobertura y tiempos
 
 Seguimiento del 2026-10-23: el preflight ampliado completó 39 comandos en
