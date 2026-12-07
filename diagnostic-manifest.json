@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "98b1942ac9583e6dd5da374ceca18b2b0c5d2b7cded0e0d8208afa3b27a5356d",
+  "sourceFingerprint": "48a8e6507af0160660135188820766d4387a75f67bb44576a99742d2d1beedcc",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1884,
     "textFiles": 1731,
-    "totalBytes": 63406451,
+    "totalBytes": 63406239,
     "pages": 19,
     "modules": 1240
   },
@@ -66504,8 +66504,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 652,
-      "sha256": "0fa29fd4b5ef4e27a6f1af80da16c239467135aec0fea9e4e64454267c84f266"
+      "bytes": 440,
+      "sha256": "cbc44d03ffd5f42e80e5e3fdf93175e293aafd670881102970f2820639281aca"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66517,7 +66517,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155212,
-      "sha256": "d18cc4eb3e9522f5235d74791e729d4f123109868db32033be1aba2e59b0166b"
+      "sha256": "553238d0d6f77cedaf23447bca6bafc7ced910446867d8062304a67a4124626a"
     },
     {
       "path": "config/public-site.json",
@@ -71737,7 +71737,7 @@
       "path": "package-lock.json",
       "extension": ".json",
       "bytes": 349418,
-      "sha256": "ad7c33d8c92f0fc45889579811b5f98e2d9f3885a4299bcd71fba93f4a32c7e7"
+      "sha256": "4425ba5efd72106f77f6dc133061dc737d6ddda1e70cb78a545f1b260fcdb99e"
     },
     {
       "path": "package.json",
