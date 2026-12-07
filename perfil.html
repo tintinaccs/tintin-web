@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="tt-parity-safe">
 <head>
-  <meta name="tintin-page-revision" content="2f0a7776e29397b46aad64128a485c12b698a18c2becd8536e9c9dcf0f37fcd7">
+  <meta name="tintin-page-revision" content="e2e2749d251267e1e4212296cf6ec43905e874e992bf8e6040ea60d702fb483a">
 <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script>window.TT_PAGE_LOADER_WAIT = true;</script>
@@ -504,6 +504,9 @@ async function loadProfile(user, attempt = 0) {
       Object.keys(confirmedProfileValues).forEach(id => delete confirmedProfileValues[id]);
       setProfileEditing(false);
       renderSavedLocation([]);
+      for (const id of ['perfil-metodo', 'perfil-metodos', 'perfil-alta', 'perfil-ultimo-ingreso']) {
+        document.getElementById(id).textContent = '—';
+      }
       document.getElementById('perfil-role-card').style.display = 'none';
       document.getElementById('link-admin-panel').style.display = 'none';
       document.getElementById('perfil-username').disabled = false;
@@ -523,6 +526,14 @@ async function loadProfile(user, attempt = 0) {
       window.location.replace('login.html?from=%2Fperfil');
       return;
     }
+    // Cerrar sesión depende de Auth. La lectura del perfil puede fallar.
+    document.getElementById('btn-logout').onclick = () =>
+      logoutSession().then(() => { window.location.href = 'index.html'; })
+        .catch(() => {
+          window.TintinReleaseProfileButton?.('btn-logout');
+          toast('No pudimos cerrar tu sesión. Volvé a intentarlo.');
+        });
+    document.documentElement.classList.remove('profile-auth-pending');
     // Una presentación local sólo se usa después de confirmar el mismo UID
     // por Auth. Nunca decide bloqueo/rol ni habilita escrituras.
     const handoff = readAuthHandoff();
@@ -851,16 +862,6 @@ async function loadProfile(user, attempt = 0) {
     } finally { release(); }
   };
 
-  // Logout
-  document.getElementById('btn-logout').onclick = () =>
-    logoutSession().then(() => { window.location.href = 'index.html'; })
-      .catch(() => {
-        window.TintinReleaseProfileButton?.('btn-logout');
-        toast('No pudimos cerrar tu sesión. Volvé a intentarlo.');
-      });
-
-  // La sesión ya fue confirmada y el contenido fue hidratado con sus datos.
-  document.documentElement.classList.remove('profile-auth-pending');
   setProfileReadState('ready', 'Tu cuenta está actualizada.');
   hideLoading();
 
