@@ -45,6 +45,7 @@ jobs:
           if ! git diff --quiet -- .; then
             git diff --stat -- .
             echo '::error::Archivos generados fuera de fecha. Ejecutar npm run build:pages con el Node de package.json y guardar los archivos regenerados en el PR.'
+            echo 'Para un PR que solo actualiza dependencias npm, consultar Preparar actualizaciones npm en docs/ci-preflight.md.'
             exit 1
           fi
       - name: Validate non-destructive domain migration preflight

@@ -1,18 +1,28 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "3f82ffab3a384b4809caa0bf8b173597ef1ad361",
-  "reason": "Actualizar Firebase CLI de pruebas a 15.38.1 con huellas oficiales verificadas",
+  "baseCommit": "e2fdc43c87aa0816ce246aec95a2eb27bc5a06b5",
+  "reason": "Preparar actualizaciones npm con manifiestos y huellas compatibles con el Contrato único.",
   "files": [
     {
+      "path": ".github/workflows/auditar-tintin.yml",
+      "oldHash": "b24ad14eda354f542c6432dca5d1402744197b16f90d6f8dbf4e5ee3b6ee06b0",
+      "newHash": "ff3150a37e93ac2c4e7459fadad6dc2411f54b7b84ed844b0317ecef05a279e5"
+    },
+    {
       "path": "package-lock.json",
-      "oldHash": "bf97c0884899bc7da5cdab26fcb80cd5c92cf2d816de18aab2ca1164b013c1b7",
-      "newHash": "23e8053b1923e949cbac12b2e02f8a78224023458c36c5a7621abb3276f3bab5"
+      "oldHash": "23e8053b1923e949cbac12b2e02f8a78224023458c36c5a7621abb3276f3bab5",
+      "newHash": "cc08817c272799d8ba4c05d71d2cee1ced67829235bdf86d82b125f1447eb6da"
     },
     {
       "path": "package.json",
-      "oldHash": "9e235c6847b9d3cd615d5c88b9ee52f0d9c67a311cabfd5d0fc581b311573ca2",
-      "newHash": "b0745b95f1d7567a2d1c2c890b5e3d0dfbd10c334c81e2d3bde51a866a5a048e"
+      "oldHash": "b0745b95f1d7567a2d1c2c890b5e3d0dfbd10c334c81e2d3bde51a866a5a048e",
+      "newHash": "73760716181b306be1de49e79c3f0d1bba55c266da62e903bb9a2aed08450199"
     }
   ],
-  "affectedRecords": []
+  "affectedRecords": [
+    "github-actions",
+    "github-actions__deployments__30",
+    "github-actions__pruebas-automatizadas__31",
+    "pruebas-automatizadas"
+  ]
 }
