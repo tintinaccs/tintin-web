@@ -1,27 +1,12 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "49a23f195d82bedce954ad933e2e80ffacce0e11",
-  "reason": "Esperar el Contrato vigente de la misma rama antes de intentar la integración de mantenimiento.",
+  "baseCommit": "e560999d5655bfd806eb55032a1ae3a5fb0ecb35",
+  "reason": "Actualizar websocket-driver y websocket-extensions y mantener cross-spawn 7.1.2 validado",
   "files": [
     {
-      "path": "scripts/mantenimiento-flujos-core.mjs",
-      "oldHash": "ceddde3cbba224cd9e2ee16515950627a852aeba0a13e5ad8d0226f5b924f0af",
-      "newHash": "2f8c56a189c055efbf07e6d30091f72862da987206e2991cf52da76fe2c37bbe"
-    },
-    {
-      "path": "scripts/mantenimiento-flujos-github.mjs",
-      "oldHash": "1b15ca919eff4b8f1954333338359a89d70467e0afec417018a822930c123150",
-      "newHash": "21486d1f5b2525afdcf0fb602862a4512ef2e28525608bc4a409b0595b1664c0"
-    },
-    {
-      "path": "tests/flow-connections/mantenimiento-flujos.test.mjs",
-      "oldHash": "77164746e6f9a33aaf25da5a3451eb5945fa245b76e16b6badfcc15bb582e92f",
-      "newHash": "983b7963550511e96d5170f623fa499ea8e2139dc24454573959e1c7f3924da8"
-    },
-    {
-      "path": "tests/flow-connections/presupuesto-mantenimiento.test.mjs",
-      "oldHash": "6cbac4717cff1c116acdd456878cf1f14669106222bedec98b14b4ad2df9a8b1",
-      "newHash": "006f68dd77c6e838289be06914c867bcd0d304f6bd407a624d7519cc943c43b7"
+      "path": "package-lock.json",
+      "oldHash": "2d483aff4fc1af99ed941dda8b6dab575e613ff39fa7ab72733cc96638907df3",
+      "newHash": "bf97c0884899bc7da5cdab26fcb80cd5c92cf2d816de18aab2ca1164b013c1b7"
     }
   ],
   "affectedRecords": []
