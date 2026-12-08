@@ -8,7 +8,12 @@ import { splitFullName, isValidFullName } from '../../js/pages/profile/configura
 import { readAccountIdentity } from '../../js/pages/profile/estado-canonico-perfil.mjs';
 
 const html = fs.readFileSync(new URL('../../perfil.html', import.meta.url), 'utf8');
-const save = html.slice(html.indexOf('  // Save'), html.indexOf('  // Logout'));
+const saveStart = html.indexOf('  // Save\n');
+assert.notEqual(saveStart, -1, 'No se encontró el controlador Guardar perfil');
+const saveBlock = html.slice(saveStart);
+const saveEnd = /^  };$/m.exec(saveBlock);
+assert.ok(saveEnd, 'No se encontró el final del controlador Guardar perfil');
+const save = saveBlock.slice(0, saveEnd.index + saveEnd[0].length);
 
 function fixture({ name = 'María López', write = async () => {} } = {}) {
   const trace = [], messages = [];
