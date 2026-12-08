@@ -124,8 +124,21 @@ test('panel real sin botones: verde, fallo, recuperación y pausa automática en
       const requests = [];
       let audit = 'PASS';
       let healthReads = 0;
+      let hiddenHealth;
+      const isHealth = url => new URL(url).pathname === '/api/health';
       page.on('pageerror', error => errors.push(error.message));
       await page.clock.install({ time: new Date(now) });
+      await page.addInitScript(() => {
+        const fetch = window.fetch.bind(window);
+        window.__fixtureHealthStarts = 0;
+        window.fetch = (input, ...args) => {
+          if (new URL(input instanceof Request ? input.url : input, location.href).pathname === '/api/health') {
+            window.__fixtureHealthStarts++;
+          }
+          return fetch(input, ...args);
+        };
+      });
+      const countHealthStarts = () => page.evaluate(() => window.__fixtureHealthStarts);
       await page.route('**/*', async route => {
         const request = route.request();
         const url = new URL(request.url());
@@ -154,7 +167,15 @@ test('panel real sin botones: verde, fallo, recuperación y pausa automática en
           return js(fs.readFileSync(file, 'utf8'));
         }
         if (url.pathname.startsWith('/api/')) {
-          if (url.pathname === '/api/health') healthReads++;
+          if (isHealth(request.url())) {
+            healthReads++;
+            if (hiddenHealth) {
+              const { started, response } = hiddenHealth;
+              hiddenHealth = null;
+              started.resolve();
+              await response.promise;
+            }
+          }
           const currentEvidence = { commit: 'fixture-current', checks: { repositoryAudit: { state: audit }, cloudflarePages: { state: 'PASS' } } };
           return route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ok: true, currentEvidence,
             productId: 'fixture-product', likeCount: 1, stats: {}, checks: { firebase: true },
@@ -185,18 +206,53 @@ test('panel real sin botones: verde, fallo, recuperación y pausa automática en
       audit = 'PASS';
       await page.clock.runFor(30_001);
       await page.waitForFunction(selector => document.querySelector(selector)?.classList.contains('tfc-state-funcionando-en-produccion'), node);
+      const monitorIdle = page.locator('#tfc-monitor-status').getByText('Monitoreo activo', { exact: false });
+      await monitorIdle.waitFor({ state: 'attached' });
       await page.evaluate(() => document.getElementById('section-flujo-conexiones').classList.remove('active'));
-      // Precarga: con la sección oculta (pestaña visible) el monitor sigue,
-      // más espaciado, para que al volver a entrar el resultado ya esté cargado.
+      // El reloj de la página y el enrutador de Playwright avanzan por separado.
+      // No contamos lecturas hasta que el GET llegue ni volvemos a mover el
+      // reloj mientras la respuesta está pendiente (evita agotar su plazo ficticio).
       const readsWhileHidden = healthReads;
+      const started = deferred(), response = deferred();
+      hiddenHealth = { started, response };
+      const firstHidden = page.waitForResponse(res => isHealth(res.url()) && res.ok());
+      await page.clock.fastForward(60_001);
+      await Promise.race([started.promise, firstHidden]);
+      assert.equal(healthReads - readsWhileHidden, 1, 'la sección oculta sigue precargando sin solapar lecturas');
+      response.resolve();
+      await firstHidden;
+      await monitorIdle.waitFor({ state: 'attached' });
+
+      // Una segunda lectura no puede dispararse con la cadencia de la vista abierta.
+      const startsBeforeSlowInterval = await countHealthStarts();
+      await page.clock.runFor(35_000);
+      assert.equal(await countHealthStarts(), startsBeforeSlowInterval, 'oculta debe revisar más espaciado que visible');
+      const secondHidden = page.waitForResponse(res => isHealth(res.url()) && res.ok());
+      await page.clock.fastForward(25_001);
+      await secondHidden;
+      assert.equal(healthReads - readsWhileHidden, 2, 'la precarga se repite sin clic');
+      await monitorIdle.waitFor({ state: 'attached' });
+
+      const beforeTabHidden = await countHealthStarts();
+      await page.evaluate(() => {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
       await page.clock.runFor(120_001);
-      assert.ok(healthReads > readsWhileHidden, 'la sección oculta debe seguir precargando evidencia');
-      assert.ok(healthReads - readsWhileHidden <= 3, 'oculta debe revisar más espaciado que visible');
-      await page.evaluate(() => document.getElementById('section-flujo-conexiones').classList.add('active'));
+      assert.equal(await countHealthStarts(), beforeTabHidden, 'la pestaña oculta no hace lecturas');
+      await page.evaluate(() => {
+        document.getElementById('section-flujo-conexiones').classList.add('active');
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
       await page.waitForFunction(selector => document.querySelector(selector)?.classList.contains('tfc-state-funcionando-en-produccion'), node);
+      await monitorIdle.waitFor({ state: 'attached' });
+      const beforeOffline = await countHealthStarts();
       await page.context().setOffline(true);
       await page.evaluate(() => { Object.defineProperty(navigator, 'onLine', { configurable: true, value: false }); window.dispatchEvent(new Event('offline')); });
       await page.waitForFunction(selector => document.querySelector(selector)?.classList.contains('tfc-state-implementado-pero-no-verificado'), node);
+      await page.clock.runFor(90_001);
+      assert.equal(await countHealthStarts(), beforeOffline, 'sin red no hay nuevas lecturas');
       await page.context().setOffline(false);
       await page.evaluate(() => { Object.defineProperty(navigator, 'onLine', { configurable: true, value: true }); window.dispatchEvent(new Event('online')); });
       await page.waitForFunction(selector => document.querySelector(selector)?.classList.contains('tfc-state-funcionando-en-produccion'), node);
