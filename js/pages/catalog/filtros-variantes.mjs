@@ -106,14 +106,53 @@ export function catalogFilterOptions(records, selected = new Map(), definitions 
       groups.set(key, target);
     }
   }
-  for (const record of records) for (const [key, group] of record.groups) {
-    for (const value of group.values.keys()) {
-      const option = groups.get(key)?.options.get(value);
-      if (!option) continue;
-      const candidate = new Map(selected);
-      candidate.set(key, new Set([value]));
-      if (matchesCatalogFilters(record, candidate)) option.count++;
-      if (matchesCatalogFilters(record, candidate, { onlyStock: true })) option.availableCount++;
+  const selectedEntries = [...selected].filter(([, values]) => values.size);
+  for (const record of records) {
+    if (record.rows === null) {
+      // Sin inventario por fila, los atributos son independientes. El filtro
+      // de la propia faceta se reemplaza, los demás se conservan.
+      let excludedKey;
+      let multipleExcluded = false;
+      for (const [key, selectedValues] of selectedEntries) {
+        const values = record.groups.get(key)?.values;
+        if (values && [...selectedValues].some(value => values.has(value))) continue;
+        if (excludedKey !== undefined) { multipleExcluded = true; break; }
+        excludedKey = key;
+      }
+      if (multipleExcluded) continue;
+      for (const [key, group] of record.groups) {
+        if (excludedKey !== undefined && excludedKey !== key) continue;
+        for (const value of group.values.keys()) {
+          const option = groups.get(key)?.options.get(value);
+          if (!option) continue;
+          option.count++;
+          if (record.available) option.availableCount++;
+        }
+      }
+      continue;
+    }
+    // En inventario por combinación, recorrer cada fila una vez. Una fila
+    // que no cumple otra faceta solo aporta a la faceta que la excluyó. Un
+    // producto cuenta una sola vez aunque coincidan varias filas.
+    const matchedOptions = new Map();
+    for (const row of record.rows) {
+      let excludedKey;
+      let multipleExcluded = false;
+      for (const [key, values] of selectedEntries) {
+        if (row.attrs.has(key) && values.has(row.attrs.get(key))) continue;
+        if (excludedKey !== undefined) { multipleExcluded = true; break; }
+        excludedKey = key;
+      }
+      if (multipleExcluded) continue;
+      for (const [key, value] of row.attrs) {
+        if ((excludedKey !== undefined && excludedKey !== key) || !record.groups.get(key)?.values.has(value)) continue;
+        const option = groups.get(key)?.options.get(value);
+        if (option) matchedOptions.set(option, row.available || matchedOptions.get(option));
+      }
+    }
+    for (const [option, available] of matchedOptions) {
+      option.count++;
+      if (available) option.availableCount++;
     }
   }
   return [...groups.values()].sort((a, b) => sorter.compare(a.label, b.label)).map(group => ({

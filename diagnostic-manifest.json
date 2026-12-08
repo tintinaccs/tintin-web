@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "750e89d07e9ae22c88252ba55d66f1bd5b55b5a4faec57f1c5e11eeb1d00c48f",
+  "sourceFingerprint": "f92c814f4a72babc1f60553f6d5cd8ded04722f46751a8d2a8b3d19fb7839743",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1883,
     "textFiles": 1730,
-    "totalBytes": 63410836,
+    "totalBytes": 63415424,
     "pages": 19,
     "modules": 1239
   },
@@ -10332,8 +10332,8 @@
         "guest",
         "client"
       ],
-      "bytes": 79191,
-      "sha256": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1",
+      "bytes": 79198,
+      "sha256": "95e55fd88837f8ce124a8aa3a15b30adf0dd644b3b74ecd7f9f933e521043778",
       "metadata": {
         "hasViewport": true,
         "hasDescription": true,
@@ -27332,7 +27332,7 @@
     {
       "path": "config/csp-runtime.js",
       "bytes": 261205,
-      "sha256": "4892b050858c1b24472b2bb410670a35d29ad541a03dc30c0b18b8134e13c661",
+      "sha256": "e6c9dad9de05979049e1502729964d557987b5e26622c8cacadf6dfc3c1751dc",
       "syntax": {
         "ok": true,
         "error": ""
@@ -37514,8 +37514,8 @@
     },
     {
       "path": "js/pages/catalog/filtros-variantes.mjs",
-      "bytes": 7210,
-      "sha256": "89ebe54a9a98993483220f45680be95eaf36119d12aefd1952c3dd56e77c79a2",
+      "bytes": 8924,
+      "sha256": "32b5968b462869426ad29ad18e6995f9984e94834540ddcdcbfc76d7ab559932",
       "syntax": {
         "ok": true,
         "error": ""
@@ -49818,8 +49818,8 @@
     },
     {
       "path": "tests/catalog/variant-filter-photos.spec.js",
-      "bytes": 5279,
-      "sha256": "2b6e151997669ce76efcbf3a1fb549b599aedcb15457651049a0d3ee62717a13",
+      "bytes": 6139,
+      "sha256": "f5f45c30490c8133273a8b9f6f4806009c4084d7450f896294ad1f9e184448c4",
       "syntax": {
         "ok": true,
         "error": ""
@@ -49827,15 +49827,19 @@
       "imports": [],
       "endpoints": [
         {
+          "url": "https://**/",
+          "line": 21
+        },
+        {
           "url": "http://www.w3.org/2000/svg",
-          "line": 27
+          "line": 33
         }
       ]
     },
     {
       "path": "tests/catalog/variant-filters.test.mjs",
-      "bytes": 7461,
-      "sha256": "7b2dc2fbf5bdccd3294dd6476bb61bb4644d6f73327b40c57f79a48399c01d23",
+      "bytes": 9461,
+      "sha256": "8c4b966d27e2153d42d5577fc720fcdfba9918f73445df0c597a4e1239f818f8",
       "syntax": {
         "ok": true,
         "error": ""
@@ -65239,7 +65243,7 @@
       "path": "_headers",
       "extension": "",
       "bytes": 4607,
-      "sha256": "1ef4e95b68f09002d485143646cb72f106ebc755b00429e29e114dbfcd529e12"
+      "sha256": "1acc358906d6cf4c601f5ec031121a85dadffa2d7136ce723dd4747f45c33ee6"
     },
     {
       "path": "_redirects",
@@ -66114,8 +66118,8 @@
     {
       "path": "catalogo.html",
       "extension": ".html",
-      "bytes": 79191,
-      "sha256": "45e08e854b9b1f8c4ef530dd83656f9f61a5856ef51693f8efea52bb809ae6e1"
+      "bytes": 79198,
+      "sha256": "95e55fd88837f8ce124a8aa3a15b30adf0dd644b3b74ecd7f9f933e521043778"
     },
     {
       "path": "checkout.html",
@@ -66481,13 +66485,13 @@
       "path": "config/csp-runtime.js",
       "extension": ".js",
       "bytes": 261205,
-      "sha256": "4892b050858c1b24472b2bb410670a35d29ad541a03dc30c0b18b8134e13c661"
+      "sha256": "e6c9dad9de05979049e1502729964d557987b5e26622c8cacadf6dfc3c1751dc"
     },
     {
       "path": "config/csp-runtime.json",
       "extension": ".json",
       "bytes": 261120,
-      "sha256": "1267b3b903571994eafea6fca7e57e9e1e6dfab0d3f664d704c6242afb409855"
+      "sha256": "34176d1b13abb1a1d339e28d1dff4dab9d8b2c82d89de9953a1512ba524edd37"
     },
     {
       "path": "config/mantenimiento-flujos-plan.json",
@@ -71058,8 +71062,8 @@
     {
       "path": "js/pages/catalog/filtros-variantes.mjs",
       "extension": ".mjs",
-      "bytes": 7210,
-      "sha256": "89ebe54a9a98993483220f45680be95eaf36119d12aefd1952c3dd56e77c79a2"
+      "bytes": 8924,
+      "sha256": "32b5968b462869426ad29ad18e6995f9984e94834540ddcdcbfc76d7ab559932"
     },
     {
       "path": "js/pages/catalog/mantenimiento-catalogo.js",
@@ -72612,8 +72616,8 @@
     {
       "path": "scripts/cache-version-baseline.json",
       "extension": ".json",
-      "bytes": 84143,
-      "sha256": "7cd23ebddaa178fab3a748cc469f0f12ad886149530e62490f3d87896d5fe739"
+      "bytes": 84150,
+      "sha256": "e2d37b147eaf4c5e4e4baf8fe6316368176f47296d713dfec36eef07aa14e7c7"
     },
     {
       "path": "scripts/ci-commands.js",
@@ -73818,14 +73822,14 @@
     {
       "path": "tests/catalog/variant-filter-photos.spec.js",
       "extension": ".js",
-      "bytes": 5279,
-      "sha256": "2b6e151997669ce76efcbf3a1fb549b599aedcb15457651049a0d3ee62717a13"
+      "bytes": 6139,
+      "sha256": "f5f45c30490c8133273a8b9f6f4806009c4084d7450f896294ad1f9e184448c4"
     },
     {
       "path": "tests/catalog/variant-filters.test.mjs",
       "extension": ".mjs",
-      "bytes": 7461,
-      "sha256": "7b2dc2fbf5bdccd3294dd6476bb61bb4644d6f73327b40c57f79a48399c01d23"
+      "bytes": 9461,
+      "sha256": "8c4b966d27e2153d42d5577fc720fcdfba9918f73445df0c597a4e1239f818f8"
     },
     {
       "path": "tests/catalog/variant-presentation.test.mjs",
