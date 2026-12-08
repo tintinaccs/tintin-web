@@ -1,35 +1,23 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "7a3c94f2fb5acd21ead6316538b5aa678857e4ef",
-  "reason": "Conservar el cierre de sesión sin lectura de perfil y limpiar los datos de la cuenta anterior.",
+  "baseCommit": "3a748decf62a5db06fe8f3a98f314b7ba0961921",
+  "reason": "Preparar Chromium y WebKit antes del Contrato Único, sin cambiar suites ni condiciones obligatorias.",
   "files": [
     {
-      "path": "_headers",
-      "oldHash": "ca613cfcb1208cd81bbef9ad17da93bd3e974c034a3398625938fec285115eb1",
-      "newHash": "1ef4e95b68f09002d485143646cb72f106ebc755b00429e29e114dbfcd529e12"
+      "path": ".github/workflows/auditar-tintin.yml",
+      "oldHash": "ff3150a37e93ac2c4e7459fadad6dc2411f54b7b84ed844b0317ecef05a279e5",
+      "newHash": "05d38e2496e775034b098cb9aeb65956e67aefb18640e85be19ae4ba9a0c66d5"
     },
     {
-      "path": "config/csp-runtime.js",
-      "oldHash": "d57096bad4345adef27c2cb4d9050adad49e337418b382400758ef490a0a3de0",
-      "newHash": "4892b050858c1b24472b2bb410670a35d29ad541a03dc30c0b18b8134e13c661"
-    },
-    {
-      "path": "config/csp-runtime.json",
-      "oldHash": "e12d8d29b8d72fca15b84120a8bf2ed50d60de8ce16379335b83edfe2eb1dabd",
-      "newHash": "1267b3b903571994eafea6fca7e57e9e1e6dfab0d3f664d704c6242afb409855"
-    },
-    {
-      "path": "perfil.html",
-      "oldHash": "06b8bbeff736e2ff54f6b88e7d7eaea262d3ddef393133af8788ef8db73fe348",
-      "newHash": "924d050e6bbfab4b17280b6edc999afe90c166838bc81243eb3657ea7e9171b0"
+      "path": ".github/workflows/diagnostico-maestro.yml",
+      "oldHash": "ffe233b8e42ba233d7a79b8a093ea026f3214e91329652ff9aaee2b2f7a6b9f5",
+      "newHash": "cd339e992d30847290f02d301c4feb32823a422ba9c5caa5bf683b79e6e31bf7"
     }
   ],
   "affectedRecords": [
-    "cf-functions",
-    "cf-functions__apis-internas__20",
-    "cf-functions__csp__29",
-    "cf-functions__reglas-firestore__28",
-    "cf-pages__cf-functions__19",
-    "csp"
+    "github-actions",
+    "github-actions__deployments__30",
+    "github-actions__pruebas-automatizadas__31",
+    "pruebas-automatizadas"
   ]
 }
