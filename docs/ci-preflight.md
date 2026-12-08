@@ -81,18 +81,21 @@ El inventario de publicación incorpora las huellas de `package.json` y
 `package-lock.json`. Un PR de Dependabot que cambia esos archivos necesita
 regenerar los manifiestos y preparar el plan de mantenimiento antes de integrar.
 
-En una rama de trabajo basada en el `origin/main` recién actualizado, aplicá
-únicamente el cambio npm revisado y ejecutá:
+Identificá el SHA completo de la base revisada y del candidato revisado.
+El candidato debe descender de esa base y modificar únicamente declaraciones
+de dependencias y su lockfile. Descargá ambos commits antes de preparar el parche.
 
 ```sh
-node scripts/preparar-dependencias-ci.mjs
+node scripts/preparar-dependencias-ci.mjs "$SHA_BASE" "$SHA_CANDIDATO" > /tmp/tintin-dependencias.patch
 ```
 
-El comando instala el lockfile, ejecuta el build oficial, prepara las huellas
-protegidas y repite el build con el plan definitivo. Si aparecen diferencias
-fuera de los archivos npm, los manifiestos y el plan, detené la preparación y
-revisá qué activo o código cambió. Incluí los resultados en el PR dedicado y
-verificá su SHA con el Contrato único y Maintenance.
+El comando trabaja sobre una copia temporal del candidato, ejecuta el build
+oficial, actualiza las huellas protegidas y repite el build con el plan
+definitivo. Genera un parche contra la base revisada y deja intacta la rama
+actual. Revisá el parche y aplicalo a una rama de mantenimiento basada en
+el mismo SHA base. Si la base cambia, revisá el candidato nuevamente antes
+de regenerar el parche. La publicación se realiza con el Contrato único y
+Maintenance sobre el SHA definitivo.
 
 ## Cobertura y tiempos
 
