@@ -13,13 +13,19 @@ const products = [
     variantMedia: [{ Color: 'Negro', Diseño: 'Liso', ...svg('shoe-plain') }, { Color: 'Beige', Diseño: 'Cruz', ...svg('shoe-cross') }] },
   { id: 'plain', name: 'Pulsera sencilla', category: 'bolsos', price: 90000, stock: 3, active: true, imageUrl: '/fixtures-filtros/plain.svg' },
 ];
-for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 900], [1920, 1080]]) {
+for (const [width, height] of [[320, 568], [390, 844], [844, 390], [768, 1024], [1280, 900], [1920, 1080]]) {
   test(`el filtro de variantes cambia foto, muestra y destino de cada tarjeta ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    await page.route('https://**', route => route.abort('blockedbyclient'));
+    // Las fotos y facetas no mutan el carrito; no descargar el SDK de Firebase
+    // ni dejar un rechazo de su import eager cuando la prueba aísla la red.
+    await page.route('**/js/components/cart/sincronizacion-carrito.js?*', route =>
+      route.fulfill({ contentType:'text/javascript', body:'export {};'}));
     await page.route('**/api/public-catalog?**', route => {
       const resource = new URL(route.request().url()).searchParams.get('resource');
+      if (resource === 'storeGate') return route.fulfill({ json: { ok:true, resource, exists:true, data:{ storeOpen:true } } });
       if (!['products', 'collections'].includes(resource)) return route.continue();
       const items = resource === 'products' ? products : [{ id: 'bolsos', name: 'Bolsos', slug: 'bolsos', visible: true }];
       return route.fulfill({ json: { ok: true, resource, items: items.map(({ id, ...data }) => ({ id, data })) } });
@@ -39,6 +45,7 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 900],
     await expect(card('bag').locator('.tt-card-img-wrap img')).toHaveAttribute('src', /bag-white/);
     await expect(card('bag').locator('[data-card-color="Blanco"]')).toHaveAttribute('aria-pressed', 'true');
 
+    await expect(filter('color', 'beige').locator('.cat-filter-count')).toHaveText('2');
     // Color Beige: la tarjeta muestra Beige (foto, muestra marcada y destino).
     await filter('color', 'beige').click();
     await expect(card('bag').locator('.tt-card-img-wrap img')).toHaveAttribute('src', /bag-beige/);
@@ -60,6 +67,9 @@ for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 900],
     await filter('diseño', 'cruz').click();
     await expect(card('shoe').locator('.tt-card-img-wrap img')).toHaveAttribute('src', /shoe-cross/);
     await expect(card('bag')).toHaveCount(0);
+    await expect(filter('color', 'beige').locator('.cat-filter-count')).toHaveText('1');
+    await expect(filter('color', 'negro').locator('.cat-filter-count')).toHaveText('0');
+    await expect(filter('diseño', 'cruz')).toBeFocused();
 
     // Limpiar filtros: todas las tarjetas vuelven a su foto inicial.
     await page.locator('#btn-limpiar-filtros').click();
