@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "851974aa027fefc6bd0cc262b48d01efa79096198b59f42477b6b23d679d08e2",
+  "sourceFingerprint": "9ce4ede26b9d9c78d0a47e567133185ea7f16a20bc4242e5215817ee00d862e3",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1883,
     "textFiles": 1730,
-    "totalBytes": 63406167,
+    "totalBytes": 63408959,
     "pages": 19,
     "modules": 1239
   },
@@ -52866,8 +52866,8 @@
     },
     {
       "path": "tests/flow-connections/sellado-interactivo.test.mjs",
-      "bytes": 14270,
-      "sha256": "6da7a6674a25702c593427b08eb610f06c7274f740dcbff96ffc4ec9ba819aab",
+      "bytes": 17062,
+      "sha256": "5a1d59918fe9ac358cc8d95e3a6a93ee4a100efab32d7e652ae0f29299633aaa",
       "syntax": {
         "ok": true,
         "error": ""
@@ -52919,7 +52919,7 @@
       "endpoints": [
         {
           "url": "http://flow.test/fixture",
-          "line": 174
+          "line": 195
         }
       ]
     },
@@ -74268,8 +74268,8 @@
     {
       "path": "tests/flow-connections/sellado-interactivo.test.mjs",
       "extension": ".mjs",
-      "bytes": 14270,
-      "sha256": "6da7a6674a25702c593427b08eb610f06c7274f740dcbff96ffc4ec9ba819aab"
+      "bytes": 17062,
+      "sha256": "5a1d59918fe9ac358cc8d95e3a6a93ee4a100efab32d7e652ae0f29299633aaa"
     },
     {
       "path": "tests/flow-connections/sellos-flujo.test.mjs",
