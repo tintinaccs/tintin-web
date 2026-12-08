@@ -114,3 +114,36 @@ test('vista previa: combinación comercial v2 devuelve la etiqueta de la variant
   assert.equal(result.selection, 'Beige / L');
   assert.deepEqual(result.attrs, { Color: 'Beige', Tamaño: 'L' });
 });
+
+test('conteo optimizado equivale al filtro individual por valor con inventarios y selecciones mixtas', () => {
+  const keys = ['color','medida','grabado','material'];
+  let seed = 918201;
+  const next = n => { seed = (Math.imul(seed,1664525) + 1013904223) >>> 0; return (seed >>> 8) % n; };
+  const makeSet = prefix => new Map(Array.from({length:1+next(4)},(_,i) => [prefix+i,prefix+i]));
+  for (let round = 0; round < 250; round++) {
+    const definitions = Array.from({length:3+next(11)}, () => {
+      const groups = new Map(keys.filter(() => next(4) > 0).map(key => [key,{key,label:key,values:makeSet(key)}]));
+      const available = next(5) > 0;
+      const rows = next(4) === 0 ? null : Array.from({length:next(18)},() => ({
+        attrs:new Map([...groups.keys()].filter(() => next(5)>0).map(key => [key,key+next(5)])),
+        available:available && next(3)>0
+      }));
+      return {groups,available,rows};
+    });
+    const scoped = definitions.filter(() => next(4) !== 0);
+    const selected = selection([...keys,'missing'].filter(() => next(2) !== 0).map(key =>
+      [key,Array.from({length:next(4)},() => key+next(5))]));
+    const facetGroups = options(scoped,selected,definitions);
+    assert.deepEqual(new Set(facetGroups.map(({key}) => key)),new Set(definitions.flatMap(r=>[...r.groups.keys()])));
+    for(const {key,options: values} of facetGroups) {
+      assert.deepEqual(new Set(values.map(({value})=>value)),new Set(definitions.flatMap(r=>[...r.groups.get(key)?.values.keys() ?? []])));
+      for(const option of values) {
+        const candidate = new Map(selected);
+        candidate.set(key,new Set([option.value]));
+        const eligible = scoped.filter(r => r.groups.get(key)?.values.has(option.value));
+        assert.equal(option.count, eligible.filter(r => matches(r,candidate)).length, 'total '+round);
+        assert.equal(option.availableCount, eligible.filter(r => matches(r,candidate,{onlyStock:true})).length, 'disponibilidad '+round);
+      }
+    }
+  }
+});
