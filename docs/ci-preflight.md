@@ -75,6 +75,14 @@ que comparten un trabajo siguen en serie. Las fases C/D/reglas corren en paralel
 sobre máquinas independientes. Se conserva `npm ci` y caché npm; Chromium tiene
 caché por SO/arquitectura/lockfile. No se comparten datos de producción.
 
+Calidad técnica y las fases estática y comercial del Diagnóstico Maestro
+preparan Chromium y WebKit juntos antes de las pruebas. El instalador usa la
+versión del lockfile, un único paso con un límite propio y mirrors oficiales
+de Ubuntu por HTTPS, sin modificar las firmas de APT. Si falta WebKit, el
+runtime marca error en vez de iniciar otra descarga. Se conservan las pruebas
+en WebKit móvil, Chromium móvil y Chromium de escritorio. Para ejecutar ese
+mismo runtime localmente, instalá ambos motores: `npx playwright install --with-deps chromium webkit`.
+
 ### Preparar actualizaciones npm
 
 El inventario de publicación incorpora las huellas de `package.json` y

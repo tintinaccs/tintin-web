@@ -15,10 +15,9 @@ const htmlReport=path.join(temporary,'html-report');
 process.env.TINTIN_RUNTIME_HTML_DIR=htmlReport;
 function run(args){return new Promise((resolve,reject)=>{const child=spawn(process.execPath,args,{cwd:root,stdio:'inherit',env:process.env});const stop=()=>child.kill('SIGTERM');process.once('SIGTERM',stop);process.once('SIGINT',stop);child.once('error',reject);child.once('exit',code=>{process.removeListener('SIGTERM',stop);process.removeListener('SIGINT',stop);code===0?resolve():reject(new Error(`Command failed (${code}): ${args[0]}`));});});}
 try{
-  // CI already installs Chromium. Add WebKit only when it isn't installed;
-  // do not reinstall dependencies or Chromium in the repair/test cycle.
+  // Preparar los navegadores en el runner, nunca desde una prueba.
   if(process.env.CI && !fs.existsSync(webkit.executablePath())){
-    await run(['node_modules/playwright/cli.js','install','--with-deps','webkit']);
+    throw new Error('Falta WebKit para la suite obligatoria: instalar chromium y webkit en el paso de preparación de Playwright.');
   }
   const config=path.join(temporary,'firebase.json');
   fs.writeFileSync(config,JSON.stringify({firestore:{rules:path.join(root,'firestore.rules')},emulators:{auth:{host:'127.0.0.1',port:9099},firestore:{host:'127.0.0.1',port:8080},ui:{enabled:false},singleProjectMode:true}}));
