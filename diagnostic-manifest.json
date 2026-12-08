@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "750e89d07e9ae22c88252ba55d66f1bd5b55b5a4faec57f1c5e11eeb1d00c48f",
+  "sourceFingerprint": "d9323516086f22ef270c00495fdd047a4d1c92acb1bbca56094706df8b0f082b",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -9,11 +9,11 @@
     "historyStorage": "indexeddb-local"
   },
   "platform": {
-    "files": 1883,
-    "textFiles": 1730,
-    "totalBytes": 63410836,
+    "files": 1884,
+    "textFiles": 1731,
+    "totalBytes": 63414441,
     "pages": 19,
-    "modules": 1239
+    "modules": 1240
   },
   "viewports": [
     {
@@ -44162,8 +44162,8 @@
     },
     {
       "path": "scripts/probar-flujos-runtime.mjs",
-      "bytes": 2881,
-      "sha256": "47dfbfa9c3039e783246016d438d50711d636f97c56efbb312fd067dd159f031",
+      "bytes": 2849,
+      "sha256": "3ca0f77354993aee876efd5fa49f429f691ee8f2a5903e81a636b4ddb33d1ac9",
       "syntax": {
         "ok": true,
         "error": ""
@@ -47277,6 +47277,83 @@
         {
           "url": "http://127.0.0.1:4179/",
           "line": 19
+        }
+      ]
+    },
+    {
+      "path": "tests/architecture/ci-browser-preparation.test.mjs",
+      "bytes": 2867,
+      "sha256": "7f6cac3aacaf36d55c0cc9c8f8bcff070600da1cf6ceef96498f623f73f3956f",
+      "syntax": {
+        "ok": true,
+        "error": ""
+      },
+      "imports": [
+        {
+          "raw": "node:assert/strict",
+          "target": null,
+          "dynamic": false,
+          "line": 1
+        },
+        {
+          "raw": "node:child_process",
+          "target": null,
+          "dynamic": false,
+          "line": 2
+        },
+        {
+          "raw": "node:fs",
+          "target": null,
+          "dynamic": false,
+          "line": 3
+        },
+        {
+          "raw": "node:test",
+          "target": null,
+          "dynamic": false,
+          "line": 4
+        }
+      ],
+      "endpoints": [
+        {
+          "url": "http://us-west-2.ec2.archive.ubuntu.com/ubuntu/",
+          "line": 11
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu/",
+          "line": 11
+        },
+        {
+          "url": "https://us-east-1.ec2.archive.ubuntu.com/ubuntu",
+          "line": 12
+        },
+        {
+          "url": "https://archive.ubuntu.com/ubuntu",
+          "line": 12
+        },
+        {
+          "url": "http://azure.archive.ubuntu.com/ubuntu/",
+          "line": 13
+        },
+        {
+          "url": "http://archive.ubuntu.com/ubuntu",
+          "line": 14
+        },
+        {
+          "url": "http://security.ubuntu.com/ubuntu",
+          "line": 15
+        },
+        {
+          "url": "https://security.ubuntu.com/ubuntu",
+          "line": 15
+        },
+        {
+          "url": "https://packages.microsoft.com/ubuntu/24.04/prod",
+          "line": 19
+        },
+        {
+          "url": "https://ports.ubuntu.com/ubuntu-ports",
+          "line": 20
         }
       ]
     },
@@ -65142,8 +65219,8 @@
     {
       "path": ".github/workflows/auditar-tintin.yml",
       "extension": ".yml",
-      "bytes": 12707,
-      "sha256": "ff3150a37e93ac2c4e7459fadad6dc2411f54b7b84ed844b0317ecef05a279e5"
+      "bytes": 12792,
+      "sha256": "05d38e2496e775034b098cb9aeb65956e67aefb18640e85be19ae4ba9a0c66d5"
     },
     {
       "path": ".github/workflows/auditoria-dependencias.yml",
@@ -65178,8 +65255,8 @@
     {
       "path": ".github/workflows/diagnostico-maestro.yml",
       "extension": ".yml",
-      "bytes": 17520,
-      "sha256": "ffe233b8e42ba233d7a79b8a093ea026f3214e91329652ff9aaee2b2f7a6b9f5"
+      "bytes": 17637,
+      "sha256": "cd339e992d30847290f02d301c4feb32823a422ba9c5caa5bf683b79e6e31bf7"
     },
     {
       "path": ".github/workflows/drenar-cola-correo-pedidos.yml",
@@ -67284,8 +67361,8 @@
     {
       "path": "docs/ci-preflight.md",
       "extension": ".md",
-      "bytes": 8438,
-      "sha256": "0f978dc254f872491ab99f33eb5eea6a33e0aba14b406c0e56b77bc6a3929b31"
+      "bytes": 9006,
+      "sha256": "4c23a2a55712a9a1a76fe8d7d3d319e17dae460bc0746ce2ed6a5a171bde1e1a"
     },
     {
       "path": "docs/cierre-operativo-2026-08-20.md",
@@ -72948,8 +73025,8 @@
     {
       "path": "scripts/probar-flujos-runtime.mjs",
       "extension": ".mjs",
-      "bytes": 2881,
-      "sha256": "47dfbfa9c3039e783246016d438d50711d636f97c56efbb312fd067dd159f031"
+      "bytes": 2849,
+      "sha256": "3ca0f77354993aee876efd5fa49f429f691ee8f2a5903e81a636b4ddb33d1ac9"
     },
     {
       "path": "scripts/probar-indice-pedidos-emulador.mjs",
@@ -73418,6 +73495,12 @@
       "extension": ".mjs",
       "bytes": 2520,
       "sha256": "149791697c145de49bc5851375de5ceee4f290107d7df342fe06018a42317c73"
+    },
+    {
+      "path": "tests/architecture/ci-browser-preparation.test.mjs",
+      "extension": ".mjs",
+      "bytes": 2867,
+      "sha256": "7f6cac3aacaf36d55c0cc9c8f8bcff070600da1cf6ceef96498f623f73f3956f"
     },
     {
       "path": "tests/architecture/critical-resource-urls.test.mjs",

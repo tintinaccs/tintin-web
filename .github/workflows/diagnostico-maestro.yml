@@ -55,10 +55,11 @@ jobs:
       - name: Instalar dependencias
         run: npm ci --engine-strict
 
-      - name: Instalar Chromium para auditorías que lo requieran
+      - name: Instalar Chromium y WebKit para las auditorías
+        timeout-minutes: 25
         run: |
           bash scripts/preparar-red-apt-ci.sh
-          npx playwright install --with-deps chromium
+          node node_modules/playwright/cli.js install --with-deps chromium webkit
 
       - name: Servir el árbol exacto auditado (static)
         shell: bash
@@ -141,10 +142,11 @@ jobs:
       - name: Construir artefactos derivados
         run: npm run build:pages
 
-      - name: Instalar Chromium para las regresiones de acceso
+      - name: Instalar Chromium y WebKit para las regresiones de acceso
+        timeout-minutes: 25
         run: |
           bash scripts/preparar-red-apt-ci.sh
-          npx playwright install --with-deps chromium
+          node node_modules/playwright/cli.js install --with-deps chromium webkit
 
       - name: Servir el árbol exacto auditado (commerce)
         shell: bash

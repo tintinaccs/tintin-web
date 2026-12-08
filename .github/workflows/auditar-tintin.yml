@@ -209,15 +209,16 @@ jobs:
           java-version: '21'
       - name: Install locked dependencies once
         run: npm ci --engine-strict
-      - name: Cache Playwright Chromium
+      - name: Cache Playwright Chromium and WebKit
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-${{ runner.arch }}-chromium-${{ hashFiles('package-lock.json') }}
-      - name: Install Chromium once
+          key: ${{ runner.os }}-${{ runner.arch }}-chromium-webkit-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium and WebKit once
+        timeout-minutes: 25
         run: |
           bash scripts/preparar-red-apt-ci.sh
-          npx playwright install --with-deps chromium
+          node node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Serve exact commit for browser gates
         run: |
           node scripts/servidor-local-pruebas.mjs 4173 > /tmp/tintin-ci-http.log 2>&1 &
