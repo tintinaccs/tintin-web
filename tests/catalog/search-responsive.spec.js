@@ -442,3 +442,85 @@ for (const [width,height] of [[320,568],[768,1024],[1440,900]]) test(`filtros re
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`artifacts/commerce/variant-filters-${width}.png`,fullPage:true});
 });
+
+for (const width of [390, 1366]) {
+ test(`catálogo mantiene filtros durante un 503 y se recupera a ${width} px`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 850 });
+  let healthy = false;
+  let productRequests = 0;
+  await page.route('**/api/public-catalog?**', async route => {
+   const resource = new URL(route.request().url()).searchParams.get('resource');
+   if (resource === 'storeGate') return route.fulfill({ json: { ok: true, resource, exists: true, data: { storeOpen: true } } });
+   if (resource === 'products') {
+    productRequests++;
+    if (!healthy) return route.fulfill({ status: 503, json: { ok: false, code: 'rate_limit_unavailable' } });
+   }
+   const rows = resource === 'products' ? products : [{ id: 'anillos', slug: 'anillos', name: 'Anillos', visible: true }];
+   return route.fulfill({ json: { ok: true, resource, items: rows.map(({ id, ...data }) => ({ id, data })) } });
+  });
+  await page.goto('/catalogo?cat=anillos&q=corazon&stock=1&sort=precio-asc', { waitUntil: 'domcontentloaded' });
+  const error = page.locator('#cat-snapshot-error');
+  const retry = error.getByRole('button', { name: 'Reintentar', exact: true });
+  const assertError = async () => {
+   await expect(retry).toBeVisible();
+   await expect(error.getByRole('status')).toContainText('No pudimos');
+   await expect(page.locator('#tt-catalog-sync-state')).toBeHidden();
+   await expect(page.locator('#cat-grid')).toHaveAttribute('aria-busy', 'false');
+   await expect(page.getByText(/Preparando catálogo|Actualizando catálogo…/)).toHaveCount(0);
+  };
+  await assertError();
+  await page.evaluate(() => {
+   for (const name of ['tt_cart_updated', 'online', 'offline']) window.dispatchEvent(new Event(name));
+   document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await assertError();
+  const failed = page.waitForResponse(res => res.status() === 503 && new URL(res.url()).searchParams.get('resource') === 'products');
+  await retry.focus();
+  await retry.press('Enter');
+  await failed;
+  await assertError();
+
+  healthy = true;
+  await retry.click();
+  const cards = page.locator('#cat-grid [data-product-id]');
+  await expect(error).toHaveCount(0);
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toHaveAttribute('data-product-id', 'ring');
+  await expect(page.locator('#cat-count')).toHaveText('1 producto');
+  await expect(page.locator('#cat-search')).toHaveValue('corazon');
+  await expect(page.locator('#cat-sort')).toHaveValue('precio-asc');
+  await expect(page.locator('#filtro-stock')).toBeChecked();
+  expect(new URL(page.url()).searchParams.get('cat')).toBe('anillos');
+
+  // A real refresh failure must preserve the result and any selected facets.
+  const filters = page.getByRole('button', { name: 'Filtros', exact: true });
+  if (await filters.isVisible()) await filters.click();
+  const facet = page.getByRole('button', { name: /Color: Dorado/i });
+  await facet.click();
+  await expect(facet).toHaveAttribute('aria-pressed', 'true');
+  healthy = false;
+  await page.evaluate(() => window.TintinProductsStore.loadAll({ force: true }).catch(() => {}));
+  await assertError();
+  await expect(error.getByRole('status')).toContainText('seguir viendo');
+  await expect(cards).toHaveCount(1);
+  const before = productRequests;
+  healthy = true;
+  await retry.evaluate(button => { button.click(); button.click(); });
+  await expect(error).toHaveCount(0);
+  await expect(facet).toHaveAttribute('aria-pressed', 'true');
+  await expect(cards).toHaveCount(1);
+  expect(productRequests - before).toBe(1);
+ });
+}
+
+test('catálogo con cero productos válidos muestra un resultado vacío', async ({ page }) => {
+ await page.route('**/api/public-catalog?**', route => {
+  const resource = new URL(route.request().url()).searchParams.get('resource');
+  return route.fulfill({ json: { ok: true, resource, exists: true, data: { storeOpen: true }, items: [] } });
+ });
+ await page.goto('/catalogo', { waitUntil: 'domcontentloaded' });
+ await expect(page.locator('#cat-count')).toHaveText('0 productos');
+ await expect(page.getByText('Sin resultados', { exact: true })).toBeVisible();
+ await expect(page.locator('#cat-snapshot-error')).toHaveCount(0);
+ await expect(page.locator('#cat-grid')).toHaveAttribute('aria-busy', 'false');
+});
