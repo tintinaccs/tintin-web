@@ -79,13 +79,15 @@ async function signJwt(header, payload, privateKeyPem) {
 const accessTokenCache = new Map();
 
 /** Access token OAuth2 de la cuenta de servicio, para llamar APIs de Google admin. */
-export async function getGoogleAccessToken(env, scopes, { signal } = {}) {
+export async function getGoogleAccessToken(env, scopes, { signal, observe } = {}) {
   const now = Math.floor(Date.now() / 1000);
   const scopeKey = [...scopes].sort().join(' ');
   const cached = accessTokenCache.get(scopeKey);
   if (cached && cached.expiry - 30 > now) return cached.token;
 
+  observe?.('configuration');
   const sa = parseServiceAccount(env);
+  observe?.('credential_signing');
   const assertion = await signJwt(
     { alg: 'RS256', typ: 'JWT' },
     {
@@ -98,6 +100,7 @@ export async function getGoogleAccessToken(env, scopes, { signal } = {}) {
     sa.private_key
   );
 
+  observe?.('oauth');
   const response = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     ...(signal ? { signal } : {}),
@@ -107,8 +110,10 @@ export async function getGoogleAccessToken(env, scopes, { signal } = {}) {
       assertion
     })
   });
+  observe?.('oauth', response.status);
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.access_token) {
+    observe?.('oauth', response.status, data.error);
     throw new Error('No se pudo autenticar la cuenta de servicio de Firebase: ' + (data.error_description || data.error || response.status));
   }
   // La caché guarda sólo tokens completos; cancelar esta petición no afecta a
@@ -340,15 +345,24 @@ function firestoreDatabaseUrl(sa) {
   return `https://firestore.googleapis.com/v1/projects/${sa.project_id}/databases/(default)`;
 }
 
-export async function firestoreAdminGet(env, path, { signal } = {}) {
+export async function firestoreAdminGet(env, path, { signal, observe } = {}) {
+  observe?.('configuration');
   const sa = parseServiceAccount(env);
-  const accessToken = await getGoogleAccessToken(env, [FIRESTORE_SCOPE], { signal });
+  const accessToken = await getGoogleAccessToken(env, [FIRESTORE_SCOPE], { signal, observe });
+  observe?.('firestore_read');
   const response = await fetch(firestoreDocUrl(sa, path), {
     ...(signal ? { signal } : {}),
     headers: { authorization: `Bearer ${accessToken}` }
   });
+  observe?.('firestore_read', response.status);
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`Firestore GET falló (${response.status})`);
+  if (!response.ok) {
+    if (observe) {
+      const data = await response.json().catch(() => ({}));
+      observe('firestore_read', response.status, data?.error?.status);
+    }
+    throw new Error(`Firestore GET falló (${response.status})`);
+  }
   return response.json();
 }
 
@@ -775,9 +789,10 @@ export function encodeFirestoreFields(object) {
 }
 
 /** Commit atómico de documentos completos. Cada write es {path, fields} o {path, delete:true}. */
-export async function firestoreAdminCommit(env, writes, { signal } = {}) {
+export async function firestoreAdminCommit(env, writes, { signal, observe } = {}) {
+  observe?.('configuration');
   const sa = parseServiceAccount(env);
-  const accessToken = await getGoogleAccessToken(env, [FIRESTORE_SCOPE], { signal });
+  const accessToken = await getGoogleAccessToken(env, [FIRESTORE_SCOPE], { signal, observe });
   const prefix = `projects/${sa.project_id}/databases/(default)/documents/`;
   const body = {
     writes: (Array.isArray(writes) ? writes : []).map(write => {
@@ -796,14 +811,17 @@ export async function firestoreAdminCommit(env, writes, { signal } = {}) {
     })
   };
   if (!body.writes.length || body.writes.length > 20) throw new Error('Cantidad de escrituras inválida');
+  observe?.('firestore_commit');
   const response = await fetch(`${firestoreDatabaseUrl(sa)}/documents:commit`, {
     method: 'POST',
     ...(signal ? { signal } : {}),
     headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json' },
     body: JSON.stringify(body)
   });
+  observe?.('firestore_commit', response.status);
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
+    observe?.('firestore_commit', response.status, data?.error?.status);
     const conflict = ['FAILED_PRECONDITION', 'ABORTED', 'ALREADY_EXISTS'].includes(data?.error?.status) || response.status === 409;
     throw Object.assign(new Error(conflict ? 'Conflicto de versión en Firestore.' : `Firestore COMMIT falló (${response.status}).`), {
       status: conflict ? 409 : 502,
