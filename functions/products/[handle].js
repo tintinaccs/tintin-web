@@ -5,9 +5,15 @@ import {
   firestoreAdminListAll
 } from '../../cloudflare/firebase-admin-ligero.js';
 
+const LEGACY_INDEX_CACHE = 'tintin-legacy-product-aliases-v1';
+const LEGACY_INDEX_TTL_SECONDS = 300;
 let legacyFallbackMapPromise = null;
 let legacyFallbackMapExpiresAt = 0;
-const LEGACY_MAP_TTL_MS = 5 * 60 * 1000;
+const legacyLookup = {
+  get: firestoreAdminGet,
+  find: firestoreAdminFindFirstByFields,
+  list: firestoreAdminListAll,
+};
 
 export function normalizeShopifyHandle(value) {
   const raw = String(value || '').trim().toLowerCase();
@@ -44,21 +50,22 @@ function documentId(document) {
   return String(document?.name || '').split('/').pop() || '';
 }
 
-async function legacyFallbackMap(env) {
+function legacyFallbackMap(env, list = firestoreAdminListAll) {
   if (!legacyFallbackMapPromise || Date.now() >= legacyFallbackMapExpiresAt) {
     legacyFallbackMapExpiresAt = Infinity;
-    legacyFallbackMapPromise = firestoreAdminListAll(env, 'products', 1000)
+    legacyFallbackMapPromise = list(env, 'products', 1000)
       .then(documents => {
-        const map = new Map();
+        const aliases = new Map();
         for (const document of documents) {
           const id = documentId(document);
           if (!id) continue;
           const data = decodeFirestoreFields(document?.fields || {});
-          const keys = legacyProductHandleAliases(data);
-          keys.forEach(key => { if (!map.has(key)) map.set(key, document); });
+          for (const alias of legacyProductHandleAliases(data)) {
+            if (!aliases.has(alias)) aliases.set(alias, id);
+          }
         }
-        legacyFallbackMapExpiresAt = Date.now() + LEGACY_MAP_TTL_MS;
-        return map;
+        legacyFallbackMapExpiresAt = Date.now() + LEGACY_INDEX_TTL_SECONDS * 1000;
+        return aliases;
       })
       .catch(error => {
         legacyFallbackMapPromise = null;
@@ -67,6 +74,32 @@ async function legacyFallbackMap(env) {
       });
   }
   return legacyFallbackMapPromise;
+}
+
+async function legacyFallbackId({ request, env, waitUntil }, handle, list, cacheStorage) {
+  const key = new Request(new URL('/_internal/legacy-product-aliases', request.url));
+  let cache;
+  try {
+    cache = await cacheStorage?.open(LEGACY_INDEX_CACHE);
+    const hit = await cache?.match(key);
+    if (hit) {
+      const aliases = await hit.json();
+      return Object.hasOwn(aliases, handle) ? aliases[handle] : '';
+    }
+  } catch {
+    // Una lectura fallida de caché permite reconstruir el mismo índice.
+  }
+
+  const aliases = await legacyFallbackMap(env, list);
+  const remainingSeconds = Math.floor((legacyFallbackMapExpiresAt - Date.now()) / 1000);
+  if (cache && remainingSeconds > 0) {
+    const write = cache.put(key, Response.json(Object.fromEntries(aliases), {
+      headers: { 'cache-control': `public, max-age=${remainingSeconds}` },
+    })).catch(() => {});
+    if (typeof waitUntil === 'function') waitUntil(write);
+    else await write;
+  }
+  return aliases.get(handle) || '';
 }
 
 function permanentRedirect(request, path) {
@@ -81,7 +114,11 @@ function permanentRedirect(request, path) {
   });
 }
 
-export async function onRequest({ request, env, params }) {
+export async function handleLegacyProduct(context, {
+  lookup = legacyLookup,
+  cacheStorage = globalThis.caches,
+} = {}) {
+  const { request, env, params } = context;
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
   }
@@ -90,10 +127,10 @@ export async function onRequest({ request, env, params }) {
   if (!handle) return new Response('Producto no encontrado', { status: 404, headers: { 'cache-control': 'no-store' } });
 
   try {
-    let document = await firestoreAdminGet(env, `products/${handle}`);
+    let document = await lookup.get(env, `products/${handle}`);
 
     if (!document) {
-      document = await firestoreAdminFindFirstByFields(
+      document = await lookup.find(
         env,
         'products',
         ['handle', 'Handle', 'slug', 'shopifyHandle'],
@@ -101,11 +138,7 @@ export async function onRequest({ request, env, params }) {
       );
     }
 
-    if (!document) {
-      document = (await legacyFallbackMap(env)).get(handle) || null;
-    }
-
-    const id = documentId(document);
+    const id = documentId(document) || await legacyFallbackId(context, handle, lookup.list, cacheStorage);
     if (!id) {
       return new Response('Producto no encontrado', {
         status: 404,
@@ -124,4 +157,8 @@ export async function onRequest({ request, env, params }) {
       headers: { 'cache-control': 'no-store', 'retry-after': '60' }
     });
   }
+}
+
+export function onRequest(context) {
+  return handleLegacyProduct(context);
 }

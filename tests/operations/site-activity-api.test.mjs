@@ -32,7 +32,7 @@ test('sesión acotada, sin identidad ni consultas sensibles, y duplicados sin so
   assert.equal(fields.landingPage, '/catalogo'); assert.equal(fields.userId, '');
   assert.equal(JSON.stringify(fields).includes('private'), false);
   assert.equal('email' in fields || 'lat' in fields || 'uid' in fields, false);
-  assert.ok(state.policies.some(p => p.id === 'site-activity-budget' && p.identity === 'all-visitors' && p.limit === 20_000));
+  assert.ok(state.policies.some(p => p.id === 'site-activity-budget' && p.identity === 'all-visitors' && p.limit === 1_000));
 });
 for (const bad of [{ ...input, consent: false }, { ...input, sessionId: '../users' }, { ...input, visitorId: '__bad__' }, { kind: 'authFailure', reason: 'anything' }, { kind: 'admin' }, { ...input, huge: 'x'.repeat(5000) }]) {
   test(`rechaza evento inválido antes de escribir: ${bad.kind}/${bad.reason || bad.sessionId || ''}/${bad.huge?.length || 0}`, async () => {

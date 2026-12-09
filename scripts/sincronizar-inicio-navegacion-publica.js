@@ -23,13 +23,13 @@ function pageStyles(page) {
 const VERSION = 'tintin-20261117-editorial-1';
 const SECONDARY_LAYOUT_VERSION = 'tintin-20260916-final-production-stability-secondary-layout-1-palette-20261014-1-p1106';
 const QUALITY_INTERFACE_VERSION = 'tintin-20260916-final-production-stability-quality-2-palette-20261014-1-p1106';
-const TIENDA_VERSION = 'tintin-20261205-search-recovery-1';
+const TIENDA_VERSION = 'tintin-20261209-firestore-budget-1';
 const COLOR_FIRST_PAINT_VERSION = 'tintin-20261101-cls-home-1';
-const LOADER_VERSION = 'tintin-20261205-catalog-state-1';
+const LOADER_VERSION = 'tintin-20261209-firestore-budget-1';
 const STORE_GATE_VERSION = 'tintin-20261205-store-connection-1';
 const PANEL_COMPAT_VERSION = 'tintin-20261205-nav-inmediata-2';
-const PUBLIC_SHELL_VERSION = 'tintin-20261205-shell-ancho-2';
-const NAV_ENTRY_VERSION = 'tintin-20261205-shell-ancho-2';
+const PUBLIC_SHELL_VERSION = 'tintin-20261209-firestore-budget-1';
+const NAV_ENTRY_VERSION = 'tintin-20261209-firestore-budget-1';
 const NAV_BARRIER_VERSION = 'tintin-20260915-session-shell-2';
 const VISUAL_BUILDER_VERSION = 'tintin-20261117-editorial-1';
 const SESSION_PROTECTION_VERSION = 'tintin-20261117-editorial-1';

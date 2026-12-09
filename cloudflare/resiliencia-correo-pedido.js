@@ -4,6 +4,7 @@ import {
   firestoreAdminCommit,
   firestoreAdminGet,
   firestoreAdminListAll,
+  firestoreAdminQueryByField,
   firestoreAdminMerge,
   fsInteger,
   fsString,
@@ -38,6 +39,7 @@ const REAL_QUEUE_DEPS = {
   firestoreAdminGet,
   firestoreAdminCommit,
   firestoreAdminListAll,
+  firestoreAdminQueryByField,
   firestoreAdminMerge,
   notifyAdminIfAbsent,
   sendOrderEmailsImpl: sendOrderEmails,
@@ -173,7 +175,7 @@ async function retryStatusEmail(env, apiKey, item, deps) {
 export async function drainOrderEmailQueueScheduled(env, { limit = 25, deps = REAL_QUEUE_DEPS } = {}) {
   const now = Date.now();
   const apiKey = clean(env?.RESEND_API_KEY, 500);
-  const documents = await deps.firestoreAdminListAll(env, QUEUE_COLLECTION, MAX_PENDING);
+  const documents = await deps.firestoreAdminQueryByField(env, QUEUE_COLLECTION, 'status', 'pending', MAX_PENDING);
   const eligible = documents.filter(document => {
     const item = decoded(document);
     if (!item || item.status !== 'pending') return false;

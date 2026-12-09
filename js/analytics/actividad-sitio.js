@@ -18,9 +18,10 @@ import {
 } from './consentimiento-privacidad.js?v=tintin-20261117-activity-2';
 import { isAdminPage } from '../admin/ruta-admin.js?v=tintin-20260911-auth-cart-final-1';
 import {
+  activityRetryAt,
   heartbeatDecision,
   MIN_HEARTBEAT_INTERVAL_MS
-} from './control-heartbeat.mjs?v=tintin-20260918-site-activity-dedupe-1';
+} from './control-heartbeat.mjs?v=tintin-20261209-firestore-budget-1';
 
 const appCheckAvailable = await appCheckReady;
 // RESTORING/UNKNOWN nunca autorizan a reemplazar la identidad o su cola.
@@ -56,6 +57,8 @@ if (
     'failed-precondition'
   ]);
   let heartbeatTimer = 0;
+  let activityRetryAfter = 0;
+  const inActivityCooldown = () => Date.now() < activityRetryAfter;
   let activityEnabled = false;
   let analyticsWritable = false;
   let listenersBound = false;
@@ -214,7 +217,7 @@ if (
   }
 
   async function recordSessionOnce() {
-    if (!analyticsWritable || !activityEnabled || !hasConsent()) return;
+    if (inActivityCooldown() || !analyticsWritable || !activityEnabled || !hasConsent()) return;
     const dayKey = refreshIdentity();
     const recordedKey = SESSION_RECORDED_PREFIX + dayKey;
     if (storageGet(window.sessionStorage, recordedKey) === sessionId) return;
@@ -231,7 +234,7 @@ if (
   }
 
   async function sendHeartbeat() {
-    if (!analyticsWritable || !activityEnabled || !hasConsent() || document.visibilityState === 'hidden') return;
+    if (inActivityCooldown() || !analyticsWritable || !activityEnabled || !hasConsent() || document.visibilityState === 'hidden') return;
     const decision = heartbeatDecision({
       inFlight: heartbeatInFlight,
       lastWriteAt: lastHeartbeatWriteAt
@@ -289,7 +292,7 @@ if (
   // keepalive permite que el envío sobreviva al cierre de la página.
   function sendLeave() {
     window.clearInterval(heartbeatTimer);
-    if (!analyticsWritable || !activityEnabled || !lastHeartbeatWriteAt || !visitorId || !sessionId || !hasConsent()) return;
+    if (inActivityCooldown() || !analyticsWritable || !activityEnabled || !lastHeartbeatWriteAt || !visitorId || !sessionId || !hasConsent()) return;
     // Libera el throttle compartido: la página siguiente (o esta al volver)
     // avisa presencia enseguida; el servidor solo acepta esa escritura tras una
     // salida o desde otra carga de página.
@@ -344,7 +347,7 @@ if (
   // banner). Sigue respetando el interruptor general de la Fase de cuota y
   // los mismos entornos excluidos (admin, localhost, previews).
   async function recordAggregateVisitOnce() {
-    if (!analyticsWritable || permanentWriteErrorCode) return;
+    if (inActivityCooldown() || !analyticsWritable || permanentWriteErrorCode) return;
     const dayKey = paraguayDayKey();
     const recordedKey = AGGREGATE_RECORDED_PREFIX + dayKey;
     if (storageGet(window.sessionStorage, recordedKey) === '1') return;
@@ -376,7 +379,10 @@ if (
       method: 'POST', headers: { 'content-type': 'application/json', ...headers },
       body: JSON.stringify({ kind, ...fields }), signal: AbortSignal.timeout(5000),
     });
-    if (!response.ok) throw Object.assign(new Error('Activity unavailable'), { code: response.status === 403 ? 'permission-denied' : 'activity-unavailable' });
+    if (!response.ok) {
+      activityRetryAfter = Math.max(activityRetryAfter, activityRetryAt(response.status, response.headers.get('retry-after')));
+      throw Object.assign(new Error('Activity unavailable'), { code: response.status === 403 ? 'permission-denied' : 'activity-unavailable' });
+    }
     return response.json();
   }
 

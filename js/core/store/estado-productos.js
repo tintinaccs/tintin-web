@@ -677,8 +677,6 @@ function attachSearchDemand() {
     }).catch(error => {
       window.dispatchEvent(new CustomEvent('tintin:products-error', { detail: { error } }));
     });
-    control.addEventListener('pointerenter', load, { once: true, passive: true });
-    control.addEventListener('focus', load, { once: true });
     control.addEventListener('click', load, { once: true });
   });
 }

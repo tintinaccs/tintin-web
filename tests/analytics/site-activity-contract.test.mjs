@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { heartbeatDecision, MIN_HEARTBEAT_INTERVAL_MS } from '../../js/analytics/control-heartbeat.mjs';
+import { activityRetryAt, heartbeatDecision, MIN_HEARTBEAT_INTERVAL_MS } from '../../js/analytics/control-heartbeat.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
@@ -161,4 +161,14 @@ test('historial vinculado requiere renovar la aceptación anterior, conserva rec
  assert.equal(f.preferences().statistics,false);assert.equal(f.preferences().decided,false);
  f.document.cookie='tt_privacy_choice=v2.necessary';assert.equal(f.preferences().statistics,false);assert.equal(f.preferences().decided,true);
  f.document.cookie='tt_privacy_choice=v3.all';assert.equal(f.preferences().statistics,true);
+});
+
+
+test('una pausa de telemetría honra la cuota y evita reintentos inmediatos durante un 503', () => {
+  const now = Date.parse('2026-12-09T12:00:00Z');
+  assert.equal(activityRetryAt(503, '5', now), now + 300_000);
+  assert.equal(activityRetryAt(429, '3600', now), now + 3_600_000);
+  assert.equal(activityRetryAt(429, 'Wed, 09 Dec 2026 12:10:00 GMT', now), now + 600_000);
+  assert.equal(activityRetryAt(429, '', now), now + 60_000);
+  assert.equal(activityRetryAt(403, null, now), 0);
 });

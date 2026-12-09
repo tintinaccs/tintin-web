@@ -38,6 +38,16 @@ function makeFakeFirestore() {
       .map(([path, doc]) => ({ name: path, fields: doc.fields, updateTime: doc.updateTime }));
   }
 
+  async function firestoreAdminQueryByField(env, collectionPath, field, value, limit) {
+    assert.equal(collectionPath, QUEUE_COLLECTION);
+    assert.equal(field, 'status');
+    assert.equal(value, 'pending');
+    assert.equal(limit, 200);
+    return (await firestoreAdminListAll(env, collectionPath))
+      .filter(document => decodeFirestoreFields(document.fields)[field] === value)
+      .slice(0, limit);
+  }
+
   async function firestoreAdminCommit(env, writes) {
     for (const write of writes) {
       if (write.currentDocument && 'updateTime' in write.currentDocument) {
@@ -77,7 +87,7 @@ function makeFakeFirestore() {
     return doc ? decodeFirestoreFields(doc.fields) : null;
   }
 
-  return { store, put, readDecoded, firestoreAdminGet, firestoreAdminListAll, firestoreAdminCommit, firestoreAdminMerge };
+  return { store, put, readDecoded, firestoreAdminGet, firestoreAdminListAll, firestoreAdminQueryByField, firestoreAdminCommit, firestoreAdminMerge };
 }
 
 function makeFakeNotify() {
@@ -111,6 +121,7 @@ function buildDeps(fs, send, notify) {
     firestoreAdminGet: fs.firestoreAdminGet,
     firestoreAdminCommit: fs.firestoreAdminCommit,
     firestoreAdminListAll: fs.firestoreAdminListAll,
+    firestoreAdminQueryByField: fs.firestoreAdminQueryByField,
     firestoreAdminMerge: fs.firestoreAdminMerge,
     notifyAdminIfAbsent: notify.notifyAdminIfAbsent,
     sendOrderEmailsImpl: send.sendOrderEmailsImpl,

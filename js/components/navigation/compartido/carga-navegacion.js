@@ -16,7 +16,7 @@ const IS_VISUAL_PREVIEW_FRAME = new URLSearchParams(window.location.search).get(
 // Debe compartir identidad con los imports estáticos de catálogo/checkout.
 const CART_RUNTIME_URL = '../../../components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2';
 const COLLECTIONS_RUNTIME_URL = './carga-colecciones.js?v=tintin-20261117-editorial-1';
-const PRODUCTS_RUNTIME_URL = '../../../core/store/estado-productos.js?v=tintin-20261117-activity-2';
+const PRODUCTS_RUNTIME_URL = '../../../core/store/estado-productos.js?v=tintin-20261209-firestore-budget-1';
 // Mismo ?v= que el import de estado-productos.js: una sola instancia por página.
 const PAGE_MAINTENANCE_URL = '../../../cargador-mantenimiento-pagina.js?v=tintin-20261117-activity-2';
 
@@ -175,7 +175,7 @@ function loadCollectionsRuntime({ withProducts = false } = {}) {
 // consulta escrita mientras termina de cargar el controlador compartido.
 function loadSearchRuntime() {
   if (!searchControllerPromise) {
-    searchControllerPromise = import('./control-busqueda.js?v=tintin-20261205-search-recovery-1')
+    searchControllerPromise = import('./control-busqueda.js?v=tintin-20261209-firestore-budget-1')
       .then(module => {
         module.initSearchController();
         window.TintinSearchController?.renderCurrentQuery();
@@ -208,8 +208,6 @@ function attachProductsDemand() {
     }
   });
   document.querySelectorAll('[data-nav-action="search"],#tabbar-search,#search-input').forEach(control => {
-    control.addEventListener('pointerenter', load, { once: true, passive: true });
-    control.addEventListener('focus', load, { once: true });
     control.addEventListener('click', load, { once: true });
   });
 }
