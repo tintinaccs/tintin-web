@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "bc055ee1510ad3e886cf4aae10df16c35a5c9f6e2d0912e1ea344c0760e6e175",
+  "sourceFingerprint": "af11881a8cf8f4f20660736fb07cde8214aee9feaa5bbf91b2a2a411eeb83a6c",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1886,
     "textFiles": 1733,
-    "totalBytes": 63452047,
+    "totalBytes": 63453283,
     "pages": 19,
     "modules": 1242
   },
@@ -47759,8 +47759,8 @@
     },
     {
       "path": "tests/auth/admin-runtime-stability.test.mjs",
-      "bytes": 3643,
-      "sha256": "01098dad0975da3e949b331f63a2b61083b06be825bf43d801b384b8d4309a25",
+      "bytes": 4879,
+      "sha256": "ddafb859831cf3134a4e7505f0dbc45b7d914ddfd898f9b0cb4fe0bdcd728902",
       "syntax": {
         "ok": true,
         "error": ""
@@ -47783,6 +47783,12 @@
           "target": null,
           "dynamic": false,
           "line": 3
+        },
+        {
+          "raw": "node:vm",
+          "target": null,
+          "dynamic": false,
+          "line": 4
         }
       ],
       "endpoints": []
@@ -73643,8 +73649,8 @@
     {
       "path": "tests/auth/admin-runtime-stability.test.mjs",
       "extension": ".mjs",
-      "bytes": 3643,
-      "sha256": "01098dad0975da3e949b331f63a2b61083b06be825bf43d801b384b8d4309a25"
+      "bytes": 4879,
+      "sha256": "ddafb859831cf3134a4e7505f0dbc45b7d914ddfd898f9b0cb4fe0bdcd728902"
     },
     {
       "path": "tests/auth/admin-session-presentation.test.mjs",
