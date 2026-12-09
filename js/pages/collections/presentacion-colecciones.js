@@ -18,6 +18,8 @@ if (!window.TintinCollectionsPhase4Booted) {
   const COLL_PLACEHOLDER = `${COLL_IMG_BASE}col-placeholder.webp`;
 
   let collections = null;
+  let collectionsStarted = false;
+  let footerObserver;
   let collectionError = null;
   let productsReady = Array.isArray(window.PRODUCTS);
   let products = productsReady ? window.PRODUCTS : [];
@@ -441,6 +443,7 @@ if (!window.TintinCollectionsPhase4Booted) {
   }
 
   function renderFooterList(target) {
+    if (!collectionsStarted) return;
     let nodes;
     if (collectionError) {
       const item = mark(document.createElement('li'));
@@ -476,10 +479,19 @@ if (!window.TintinCollectionsPhase4Booted) {
     ownTarget(sidebar, 'catalog-sidebar', renderCatalogSidebar);
     ownTarget(document.getElementById('cat-tabs-mobile'), 'catalog-mobile', renderCatalogMobile);
 
+    if (homeGrid || pageGrid || sidebar || document.getElementById('cat-tabs-mobile')) startCollections();
+
     document.querySelectorAll('.tt-footer-col-title').forEach(title => {
       const normalized = clean(title.textContent).toLowerCase();
       if (!['tienda', 'categorías', 'categorias'].includes(normalized)) return;
-      ownTarget(title.parentElement?.querySelector('ul'), 'footer', renderFooterList);
+      const list = title.parentElement?.querySelector('ul');
+      if (!list || ownedTargets.has(list)) return;
+      ownTarget(list, 'footer', renderFooterList);
+      if (collectionsStarted || !('IntersectionObserver' in window)) return;
+      if (!footerObserver) footerObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) startCollections();
+      });
+      footerObserver.observe(list);
     });
   }
 
@@ -509,19 +521,24 @@ if (!window.TintinCollectionsPhase4Booted) {
     rerenderOwnedTargets();
   });
 
-  onCollectionsUpdate(
-    nextCollections => {
-      collections = nextCollections;
-      collectionError = null;
-      rerenderOwnedTargets();
-      window.dispatchEvent(new CustomEvent('tintin:collections-phase4-ready', {
-        detail: { count: nextCollections.length }
-      }));
-    },
-    error => {
-      collectionError = error || new Error('collections_unavailable');
-      collections = null;
-      rerenderOwnedTargets();
-    }
-  );
+  function startCollections() {
+    if (collectionsStarted) return;
+    collectionsStarted = true;
+    footerObserver?.disconnect();
+    onCollectionsUpdate(
+      nextCollections => {
+        collections = nextCollections;
+        collectionError = null;
+        rerenderOwnedTargets();
+        window.dispatchEvent(new CustomEvent('tintin:collections-phase4-ready', {
+          detail: { count: nextCollections.length }
+        }));
+      },
+      error => {
+        collectionError = error || new Error('collections_unavailable');
+        collections = null;
+        rerenderOwnedTargets();
+      }
+    );
+  }
 }

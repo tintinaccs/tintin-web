@@ -77,3 +77,30 @@ for (const width of [390, 768, 1440]) {
     expect(productRequests).toBe(0);
   });
 }
+
+
+test('una página informativa consulta colecciones sólo al abrir Tienda o ver el pie', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 768 });
+  const requests = [];
+  await page.route('**/api/public-catalog?resource=*', route => {
+    const resource = new URL(route.request().url()).searchParams.get('resource');
+    if (resource === 'products' || resource === 'collections') requests.push(resource);
+    if (resource === 'storeGate') return route.fulfill({ json: { ok: true, resource, exists: true, data: { storeOpen: true } } });
+    return route.fulfill({ json: { ok: true, resource, items: [{ id: 'relojes', data: { name: 'Relojes', visible: true } }] } });
+  });
+  await page.goto('/privacidad');
+  await expect(page.locator('body')).toHaveClass(/tt-public-shell-mounted/);
+  await page.evaluate(() => {
+    const runtime = new URL('/js/pages/collections/presentacion-colecciones.js', location.origin);
+    runtime.searchParams.set('v', 'tintin-20261209-demand-1');
+    return import(runtime.href);
+  });
+  await page.evaluate(() => window.TintinLoader?.hide?.());
+  const shop = page.locator('#btn-tienda');
+  await shop.focus();
+  await shop.hover();
+  expect(requests).toEqual([]);
+  await shop.press('Enter');
+  await expect(page.locator('[data-collections-nav="desktop"] a[href="/catalogo?cat=relojes"]')).toBeVisible();
+  expect(requests).toEqual(['collections']);
+});

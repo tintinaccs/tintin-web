@@ -428,8 +428,8 @@
     "sha256": "514d9efdfbab7215dd716f714d46d732c6f935d2e4d321223df22fe89a44fb9c"
   },
   "js/admin/admin-app.js": {
-    "version": "tintin-20261205-admin-gate-1",
-    "sha256": "dd9e193cf9c9ef1cf55c60fb77fd33df2789f07c55337ecb7d76bd9855928629"
+    "version": "tintin-20261209-demand-2",
+    "sha256": "a961fa45adecf30a741f6f4809b7a2b49c2b0dc831f448f5a2e082565fad91cb"
   },
   "js/admin/ajuste-barra-lateral-movil-admin.js": {
     "version": "tintin-20261021-commerce-review-1",
@@ -492,8 +492,8 @@
     "sha256": "d932b719089202676bba2f67ed8922e6cd65fc034fc86f1d9b1c1636fdf0d909"
   },
   "js/admin/correos/correos-admin.js": {
-    "version": "tintin-20261117-editorial-1",
-    "sha256": "3fbc9ee81396ff296cf1e7692ff084d810e7980e83f394338044300da9f5ecc2"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "59fd359bcfa26a2476784cc38bde77197d1b28c0c1d7208c40f4ecca17ee0eb1"
   },
   "js/admin/datos/busqueda-admin.mjs": {
     "version": "tintin-20261028-search-admin-1",
@@ -783,6 +783,10 @@
     "version": "tintin-20261024-editor-v2-3",
     "sha256": "2a0110fa8c4ccdd599d6e9553a23c5cdaae920242ad094b9871ffff6703800f6"
   },
+  "js/admin/statistics/historial-trafico.mjs": {
+    "version": "tintin-20261209-demand-1",
+    "sha256": "ed5c7a34edbf14791032812582f3c9629fa778c7cfcde33c91bb1a06fc953181"
+  },
   "js/admin/statistics/modelo-reinicios.mjs": {
     "version": "tintin-20261112-delivery-separate-1",
     "sha256": "0eecbd5c951d4fe7dae91a881258b2989ecadada734d18a6bcbe7675a22ad919"
@@ -844,8 +848,8 @@
     "sha256": "7d3e6fd9a977ff1c149914816ed5da745a88a0c9a88ccb2d09a34d359bf72cb0"
   },
   "js/cargador-pagina.js": {
-    "version": "tintin-20261209-firestore-budget-1",
-    "sha256": "c9ba53dacda660f474150dc9aaec0f3bb5d514711b25f8596cdd8e3366341689"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "576f5f06c491068fa58aee24a7e2696c23ad94b93a1c9690fdf039dc16c35096"
   },
   "js/components/cart/politica-persistencia-carrito.js": {
     "version": "tintin-20260808-product-cart-1",
@@ -1020,12 +1024,12 @@
     "sha256": "871630dce82a24cfebf50ca451ef981447ab08ab4e1154f325bee693a19b4891"
   },
   "js/components/navigation/compartido/carga-colecciones.js": {
-    "version": "tintin-20261117-editorial-1",
-    "sha256": "bab3b3c5fd8f983a1be40b9fa89f03593fa59fe366de8742701848f7f22c67c5"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "04e877e810b21cac4e26fa95c06905801c0ae20fdb927cb4f7d02a9d0172e705"
   },
   "js/components/navigation/compartido/carga-navegacion.js": {
-    "version": "tintin-20261209-firestore-budget-1",
-    "sha256": "b44f0dc90b6c7496da662124c21fd7a66e00884b68f0344e5edac58e062725b5"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "da0117b36c52df7939346f8512e5eac61c999f64150b6448af8ede352dab283e"
   },
   "js/components/navigation/compartido/compatibilidad-cuenta-movil.js": {
     "version": "tintin-20261029-cart-reveal-1-p1106",
@@ -1096,8 +1100,8 @@
     "sha256": "5bb8fc63439e40a7dca5dc6bc578c44b68478de137f5f2362d91e7b2f120201c"
   },
   "js/components/navigation/entrada-navegacion-publica.js": {
-    "version": "tintin-20261209-firestore-budget-1",
-    "sha256": "a0e51050d917c32c895ba8b3f371615b8d90c2ef1e655b9c6b69dcb0b8d2e2eb"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "8e1cc1a0579360c3ce3d3ca3271e89ee686ead536168b2f340566c38179dea6b"
   },
   "js/components/navigation/escritorio/encabezado-escritorio.js": {
     "version": "tintin-20261117-editorial-1",
@@ -1432,8 +1436,8 @@
     "sha256": "9ce758f423045a938fd68bc0287be15d9bb3ac51087d7b0d290e81bb4aacf415"
   },
   "js/inicio-navegacion-publica.js": {
-    "version": "tintin-20261209-firestore-budget-1",
-    "sha256": "f321253433af9d60b130f8e339fc9f4bd9da75d72c2d41f05954ebdc5053cbe0"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "40bf29f6188d8b5a5a0efda15a55e3e65d78b428152d62c3adae4887f960f83f"
   },
   "js/orders/caja-pedido.mjs": {
     "version": "tintin-20261113-senas-saldos-1",
@@ -1568,8 +1572,8 @@
     "sha256": "6c9f92e003ac6b4d66672c4b0813d95d78af4761755105f7c5426cbb65d2dedf"
   },
   "js/pages/collections/presentacion-colecciones.js": {
-    "version": "tintin-20261205-catalog-state-1",
-    "sha256": "0e69a52af6a669438a2f17061b6e46c52b133731c6c602c2cccef54f9b2536b3"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "58bbf1e82c9f89839f4c74507df7e3158e36a374e1931bd9e20f5996220f1688"
   },
   "js/pages/home/carrusel-colecciones.js": {
     "version": "tintin-20261117-editorial-1",
@@ -1688,8 +1692,8 @@
     "sha256": "00cd7729a5927ba380f5611029ad9a279598af57cf1b0e35a8c422ebd2ecbbef"
   },
   "js/quality/calidad-interfaz.js": {
-    "version": "tintin-20261205-catalog-state-1",
-    "sha256": "6c2ceaecae2f7ba4c713be9118dba057aee00787c77b8656cbcd93be266411c1"
+    "version": "tintin-20261209-demand-1",
+    "sha256": "24ecdf5437d345389ab6bc8dfc9fbe82419b72305600872ec73a30504db367da"
   },
   "js/quality/cambios-tienda.js": {
     "version": "tintin-20261205-ruta-borrador-1",

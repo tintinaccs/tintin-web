@@ -157,6 +157,7 @@ let allEmailCampaigns = [];
 let allClientUsers = [];
 let emailRealtimeUnsubscribers = [];
 let emailModuleStarted = false;
+let emailLoadGeneration = 0;
 let promoRecipients = [];   // [{email, name}] — destinatarias armadas para Promociones
 let cliSelected = new Set(); // emails seleccionados en Clientas registradas
 let promoPendingSend = null;
@@ -403,6 +404,9 @@ function startCorreosRealtimeListeners() {
 }
 
 async function loadCorreos() {
+  if (emailModuleStarted) return;
+  emailModuleStarted = true;
+  const generation = ++emailLoadGeneration;
   try {
     const [settings, tplSnap, logsSnap, campSnap] = await Promise.all([
       getEmailSettingsFresh_(),
@@ -410,6 +414,7 @@ async function loadCorreos() {
       getDocs(query(collection(db, 'emailLogs'), orderBy('sentAt', 'desc'), limit(300))),
       getDocs(query(collection(db, 'emailCampaigns'), orderBy('createdAt', 'desc'), limit(50)))
     ]);
+    if (generation !== emailLoadGeneration) return;
     const defaults = defaultEmailSettings_();
     emailSettingsCache = Object.assign({}, defaults, settings, {
       orderTypesEnabled: Object.assign({}, defaults.orderTypesEnabled, settings.orderTypesEnabled || {}),
@@ -417,6 +422,7 @@ async function loadCorreos() {
     });
     let templates = tplSnap.docs.map(d => ({ id: d.id, ...d.data() }));
     templates = await ensureTemplatesSeeded_(templates);
+    if (generation !== emailLoadGeneration) return;
     allEmailTemplates = templates;
     // Se reordena también acá (no solo confiar en orderBy de Firestore) por
     // las dudas de que falte el índice compuesto la primera vez — mismo
@@ -427,6 +433,7 @@ async function loadCorreos() {
       .sort((a, b) => (b.createdAt?.toDate?.() || new Date(0)) - (a.createdAt?.toDate?.() || new Date(0)));
 
     await loadCorreosClientas();
+    if (generation !== emailLoadGeneration) return;
     renderCorreosDashboard();
     renderCorreosPedidosTab();
     renderCorreosPruebaTab();
@@ -435,6 +442,8 @@ async function loadCorreos() {
     renderCorreosConfigTab();
     startCorreosRealtimeListeners();
   } catch (e) {
+    if (generation !== emailLoadGeneration) return;
+    emailModuleStarted = false;
     console.error('Error al cargar Correos:', e);
     toast('Error al cargar el módulo Correos: ' + e.message);
   }
@@ -1623,6 +1632,7 @@ async function maybeSendOrderStatusEmail_(order, kind, value) {
 
 
 function stopCorreosRealtimeListeners() {
+  emailLoadGeneration += 1;
   emailRealtimeUnsubscribers.forEach(unsubscribe => unsubscribe());
   emailRealtimeUnsubscribers = [];
   emailModuleStarted = false;

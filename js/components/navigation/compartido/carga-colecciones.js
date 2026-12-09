@@ -296,11 +296,9 @@ function isCollectionPage() {
 }
 
 function attachDemandLoading() {
-  ['btn-tienda', 'btn-tablet-tienda', 'tabbar-tienda', 'btn-menu-tablet'].forEach(id => {
+  ['btn-tienda', 'btn-tablet-tienda', 'tabbar-tienda'].forEach(id => {
     const control = document.getElementById(id);
     if (!control) return;
-    control.addEventListener('pointerenter', () => initNavCollections(), { once: true, passive: true });
-    control.addEventListener('focus', () => initNavCollections(), { once: true });
     control.addEventListener('click', () => initNavCollections(), { once: true });
   });
 }

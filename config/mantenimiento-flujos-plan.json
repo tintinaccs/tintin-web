@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "5617a53080baccc346223b4727f7d0e261a75474",
-  "reason": "Reducir lecturas y escrituras repetidas de Firestore sin perder datos ni quitar los límites compartidos.",
+  "baseCommit": "9c40eeba1bd7fe4a8f43932b0a4fbbae2ad1bfe0",
+  "reason": "Eliminar carga anticipada de colecciones y estadísticas y limitar lecturas y escrituras opcionales.",
   "files": [
     {
       "path": "404.html",
       "oldHash": "d286822302a187a06fe11d31eb1774e151f47ca15ec66e8f85a2171518fa8e63",
-      "newHash": "671c2635e1930e4a915d2c194537776d9058261af1ad326ec1f56c9c867b390c"
+      "newHash": "e7f2b380d1aa9381fd7e8db1eabc6cd7889fff2944e6b61d7c7f51574c97013c"
     },
     {
       "path": "about.html",
       "oldHash": "b18f7b2f64affdcbbd923c5b674f6e1884e3c2f004e19f53abc4837d1587d639",
-      "newHash": "a4b46e4e4b36c8cedf0f8dacf1ad9bc74e92b4fc91b4ccc9f3bbfc8ba4d0a70f"
+      "newHash": "637c4d112ec17381ffd808dedef6dfc372399b924d166085ac7fa76e18839008"
     },
     {
       "path": "admin-images.html",
       "oldHash": "d21727302bfe35e7f0150acc390cb9a83ff28579546b612d0e81c745ae19a106",
-      "newHash": "09e40924ffcce21907fd120dff2854f73a2de6be9f77a29e0f3c2729b736b411"
+      "newHash": "8004a0aa232c1641b70b5632b18bea8f3bb38a5f6003355c05edac69d99220bb"
     },
     {
       "path": "admin.html",
       "oldHash": "a6b12398b58204f0e8fc0c2fa81c6b63e12a6ae3e82c1fae78cd0bdaf38a5ef6",
-      "newHash": "1687fd2cf6933dd09e71ed3677b964c9ce9d7a7c9596a1f46a35e95838c4bcaa"
+      "newHash": "d9472db313d72207304b3b3a1489ab7120ce790f738a7ebe760cb1d88325425a"
     },
     {
       "path": "cambios-devoluciones.html",
       "oldHash": "e554323ea57b1d222ef2a2f5d1a252c79c16a3679a620821c2fbd2a1acd859d1",
-      "newHash": "5b594c883cf5d6a1cad1628a898eba37a5b5734ed4fe4067c51f5f3eb27547a1"
+      "newHash": "978de1b4ee088ea90444d576486d798c634c9a38332fecf14b73eacc0bf7c4b8"
     },
     {
       "path": "catalogo.html",
       "oldHash": "95e55fd88837f8ce124a8aa3a15b30adf0dd644b3b74ecd7f9f933e521043778",
-      "newHash": "e9a151e27764ff20c5f333bff84b139a9d6bcb372f08eb3eb628cadda586c17c"
+      "newHash": "0f8f1cd896c45854380a7f48f1a21f1b5e95edefd4e34cc378371e91c1f0773d"
     },
     {
       "path": "checkout.html",
       "oldHash": "d1178567427aea14fce1cd5a98c90cfa6477cc3be3e904753aad2848a6a6d146",
-      "newHash": "d12bd15c87ebce023d5d6fdf127f4ec0f22c95d8c18d224ff87cb97fa27e0979"
+      "newHash": "766bb47db3d425b91208d5fbc22d48bfe823455549927acf6e3670726bf0893d"
     },
     {
       "path": "cloudflare/resiliencia-correo-pedido.js",
@@ -51,17 +51,17 @@
     {
       "path": "collections.html",
       "oldHash": "63540bfa9fc117a705f31671796c341dfab802ede3f8187980f152e4ae7c28f8",
-      "newHash": "ae9a6a5c78ce328b5d892f4e76013e8d66fb2c6e5915a1a22abec00bc0d78070"
+      "newHash": "f2219f0e7fb1be7f751b441b61e11d4e34abb8366ab2bf04a460da68f185c8f1"
     },
     {
       "path": "contact.html",
       "oldHash": "0023f46cf75b2022fcb7d2cb696c754cff65e12a8222fdc079c293f66ac212c8",
-      "newHash": "8ae3573ffb500a3d2f8a4ee810c3d6120563c1634e5a50002360765a1bdec69a"
+      "newHash": "071638dff9a512891641943501936ab53714093217641dafc2835ab7f9ebfae6"
     },
     {
       "path": "envios.html",
       "oldHash": "f132d7f6f05b33cefa02676b82ffa97670860639fbb3f879912391720bf108ea",
-      "newHash": "6013cebfb971b15182aa92ea7bd70503ea9ecf8a05f3ab81ea02ae4bb551e171"
+      "newHash": "21632c9408c19ec46a86cee13d75c5505c7cf9cbd0044f022086347b7041e72e"
     },
     {
       "path": "functions/api/health.js",
@@ -76,7 +76,12 @@
     {
       "path": "index.html",
       "oldHash": "2bfa381ee3e813c9aa332d420bf2b6b24ac56255866886f92b8ef9e96980b452",
-      "newHash": "f72be1186c411ead3f6ebaa14a837084ba3a9138e9108fcd8f6acb1a3ba830a6"
+      "newHash": "cb8bd3efe3b199b24f73db7f0efbe1621a4b2bf13e71ca075eddea2026b1a6a0"
+    },
+    {
+      "path": "js/admin/admin-app.js",
+      "oldHash": "dd9e193cf9c9ef1cf55c60fb77fd33df2789f07c55337ecb7d76bd9855928629",
+      "newHash": "a961fa45adecf30a741f6f4809b7a2b49c2b0dc831f448f5a2e082565fad91cb"
     },
     {
       "path": "js/analytics/actividad-sitio.js",
@@ -91,12 +96,17 @@
     {
       "path": "js/cargador-pagina.js",
       "oldHash": "dc0b4a78c2fe86314df81421e2fcb05ec16fbcabf9991b4515c4c3caf2e8a133",
-      "newHash": "c9ba53dacda660f474150dc9aaec0f3bb5d514711b25f8596cdd8e3366341689"
+      "newHash": "576f5f06c491068fa58aee24a7e2696c23ad94b93a1c9690fdf039dc16c35096"
+    },
+    {
+      "path": "js/components/navigation/compartido/carga-colecciones.js",
+      "oldHash": "bab3b3c5fd8f983a1be40b9fa89f03593fa59fe366de8742701848f7f22c67c5",
+      "newHash": "04e877e810b21cac4e26fa95c06905801c0ae20fdb927cb4f7d02a9d0172e705"
     },
     {
       "path": "js/components/navigation/compartido/carga-navegacion.js",
       "oldHash": "4b1784fd88f44596a858a063c6833bdfa553c5b6ad6d456fc068ef0cd80559b7",
-      "newHash": "b44f0dc90b6c7496da662124c21fd7a66e00884b68f0344e5edac58e062725b5"
+      "newHash": "da0117b36c52df7939346f8512e5eac61c999f64150b6448af8ede352dab283e"
     },
     {
       "path": "js/components/navigation/compartido/control-busqueda.js",
@@ -104,9 +114,14 @@
       "newHash": "1a1b41c2d1f6632d9875fe418c6001b3f29f032c3cd50282579d1d3befea6d25"
     },
     {
+      "path": "js/components/navigation/compatibilidad/colecciones.js",
+      "oldHash": "bcb1fe11f226007df9cc27683f42e02876a21d61133ecfbd74bbc4a310868ded",
+      "newHash": "ca983c1f9a7fb4653de4cf412f6703b54d22acfab51d628f7f66a8790f5925e1"
+    },
+    {
       "path": "js/components/navigation/entrada-navegacion-publica.js",
       "oldHash": "1961c622feb54c8a709d7c2c1e04d5daf03ba0516e6bb1303e4a53b16f5068e9",
-      "newHash": "a0e51050d917c32c895ba8b3f371615b8d90c2ef1e655b9c6b69dcb0b8d2e2eb"
+      "newHash": "8e1cc1a0579360c3ce3d3ca3271e89ee686ead536168b2f340566c38179dea6b"
     },
     {
       "path": "js/core/store/estado-productos.js",
@@ -116,52 +131,62 @@
     {
       "path": "js/inicio-navegacion-publica.js",
       "oldHash": "dde32b07b09ccc78ce54116616598a367f863f066054c0871f1fffe8ba07791a",
-      "newHash": "f321253433af9d60b130f8e339fc9f4bd9da75d72c2d41f05954ebdc5053cbe0"
+      "newHash": "40bf29f6188d8b5a5a0efda15a55e3e65d78b428152d62c3adae4887f960f83f"
+    },
+    {
+      "path": "js/pages/collections/presentacion-colecciones.js",
+      "oldHash": "0e69a52af6a669438a2f17061b6e46c52b133731c6c602c2cccef54f9b2536b3",
+      "newHash": "58bbf1e82c9f89839f4c74507df7e3158e36a374e1931bd9e20f5996220f1688"
+    },
+    {
+      "path": "js/quality/calidad-interfaz.js",
+      "oldHash": "6c2ceaecae2f7ba4c713be9118dba057aee00787c77b8656cbcd93be266411c1",
+      "newHash": "24ecdf5437d345389ab6bc8dfc9fbe82419b72305600872ec73a30504db367da"
     },
     {
       "path": "login.html",
       "oldHash": "efb789d3b18bf77c43759b9296693f7220662fc8217e354e23366e3ac5f3e37f",
-      "newHash": "2b8f9103422ccc5e7a68ff62c6e2a78434058ccf29e7f4550a566a86cc0dab0e"
+      "newHash": "e117b982cee63cee56b1ade18fcead134725c181b577440e5b78d9783ffa6c2c"
     },
     {
       "path": "nosotros.html",
       "oldHash": "ba4ecb67f9327c82785a8ecf8dcca6dffe4385322ce68e0594a9e5c34ac190a5",
-      "newHash": "a66f9c041d2acbde580e013bff3f512f40eb295eac8ffb347aaff9e264f371af"
+      "newHash": "c5c7fa14694fa3a43e116567ff1ae2e639e107e97e61e3d8743c618eaf37ef6d"
     },
     {
       "path": "perfil.html",
       "oldHash": "924d050e6bbfab4b17280b6edc999afe90c166838bc81243eb3657ea7e9171b0",
-      "newHash": "8bbf8d8fabf494df1bab94417c48174a668729ed8bed81c35f87cfec4f049cd9"
+      "newHash": "d84c88553fac485d99f643c95be47c4cc44ecc1978722293cf37b6aed25819d0"
     },
     {
       "path": "preguntas-frecuentes.html",
       "oldHash": "e851fcffb515e5c7f94fa33fe20a000af6218e80ad5ebf2686668003b3d9a7cd",
-      "newHash": "9b6e073944a6af1f9620f1e4cf8d242fbfb44b31812bf998fb6d38964970b64f"
+      "newHash": "a6362050ddd0a1c7231b81ed1d46741480d0c5acd89f34648101a8e17f5ebb76"
     },
     {
       "path": "privacidad.html",
       "oldHash": "52c4a689179c0e0a36443a53eafac54e7870cae98120cd80fc0db910a02f2ac6",
-      "newHash": "cf1ca6d5d9de47618f71cea9395ebed5ba8b870e5fdf56b5e66004e8b85ca3c4"
+      "newHash": "a912afaf3fa1708a2003c9119355365a7b59497bba008d6126903622fc68ef11"
     },
     {
       "path": "product.html",
       "oldHash": "02d79e3b9eaa32804525bf489258f49400bab30757565df7bf1f51ea5f818262",
-      "newHash": "b6b9dd487a6f5709a7ffd7c1b046250c7e474d987cdbeaf35cb4d01a2c66c557"
+      "newHash": "9b9d0be22eb721cb4b00b864e8cbb869a35c575da092bacefcfc55339846c592"
     },
     {
       "path": "scripts/cache-version-baseline.json",
       "oldHash": "e2d37b147eaf4c5e4e4baf8fe6316368176f47296d713dfec36eef07aa14e7c7",
-      "newHash": "f8628e6b109fae6e446d676b4c214c42d8eea27344890202a0830e5cc4441690"
+      "newHash": "954cf1018a3cda96bd9fb559509ccb29887c615496f3dd84fe392fa8a1c80c80"
     },
     {
       "path": "scripts/sincronizar-inicio-navegacion-publica.js",
       "oldHash": "50785ed4994a10ca395636b6c800a900a7f2d5339274bb2bbc9d43adab549400",
-      "newHash": "349a82f18f0f9416a3702a513b4df65b38396fbe51051fadbae7f8ca06a0efe5"
+      "newHash": "559e0e0d7706297a778e7bb12aceb186ca3cd32fc904a3f53ba574d8a2ceb226"
     },
     {
       "path": "terminos.html",
       "oldHash": "71378b81ff02c40f1f81107e9ba41a02df31a6d0739d1ef9fd77bce457d360e1",
-      "newHash": "febc01d718e8aa049ba3f81ccd3c14ef26bfb9eafed148a84533230622ad05f7"
+      "newHash": "38ebc2aba4e251a8fd8ca621edd2e81859be139f234876a8979bf1e572efe41d"
     },
     {
       "path": "tests/sync/catalog-sheet-sync-queue.test.mjs",
@@ -175,6 +200,8 @@
     }
   ],
   "affectedRecords": [
+    "admin-guard",
+    "admin-guard__firestore-fuente-verdad__16",
     "apis-internas",
     "apis-internas__apps-script__22",
     "apis-internas__comentarios__39",
@@ -188,6 +215,7 @@
     "apps-script__google-sheets__24",
     "apps-script__sheets-products-webhook__26",
     "cf-functions__apis-internas__20",
+    "correos",
     "cuenta-bloqueada",
     "entrada-login",
     "entrada-login__google-btn__1",
@@ -200,6 +228,7 @@
     "google-sheets__apps-script__25",
     "login-codigo",
     "login-codigo__firebase-auth__4",
+    "pagina-perfil",
     "pagina-principal",
     "pedidos",
     "pedidos__inventario__33",
@@ -208,9 +237,12 @@
     "productos",
     "redirect-result",
     "redirect-result__sesion-estado__6",
+    "roles__pagina-perfil__18",
     "roles__pagina-principal__17",
     "roles__perfil__10",
     "roles__super-panel__14",
+    "sesion-estado",
+    "sesion-estado__firestore__7",
     "sheets-products-webhook",
     "sheets-products-webhook__firestore__27",
     "super-panel",

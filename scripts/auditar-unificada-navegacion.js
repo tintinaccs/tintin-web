@@ -129,9 +129,10 @@ check(
   'la visibilidad de Alertas no espera Auth y el registro exitoso de su superficie'
 );
 check(
-  sharedRuntime.includes('scheduleNonCritical(() => {') &&
-    sharedRuntime.includes('Promise.allSettled([loadCollectionsRuntime()]).then(reportRuntimeFailures);'),
-  'las páginas informativas no precargan la configuración canónica de colecciones'
+  sharedRuntime.includes('function attachCollectionsDemand()') &&
+    sharedRuntime.includes('observer.observe(footer)') &&
+    !sharedRuntime.includes('Promise.allSettled([loadCollectionsRuntime()]).then(reportRuntimeFailures);'),
+  'las colecciones deben cargar al abrir Tienda o llegar al footer'
 );
 check(
   collections.includes('function visibleCollections(collections)') &&

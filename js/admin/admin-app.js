@@ -1,5 +1,6 @@
 import {activityContextLabel,activityPresenceLabel} from '../analytics/contexto-actividad.mjs?v=tintin-20261117-activity-2';
 import {commercePeriodStart,commercePeriodWindow,commerceYear} from './statistics/periodos-comerciales.mjs?v=tintin-20261112-delivery-separate-1';
+import { readTrafficHistory } from './statistics/historial-trafico.mjs?v=tintin-20261209-demand-1';
 import {statisticsTodayStart} from './statistics/modelo-reinicios.mjs?v=tintin-20261112-delivery-separate-1';
 import {orderAmounts,sumOrderAmounts,deliveryAmountText} from '../orders/importes-pedido.mjs?v=tintin-20261112-delivery-separate-1';
 import {orderMoneyMarkup} from '../orders/presentacion-importes.mjs?v=tintin-20261112-delivery-separate-1';
@@ -145,6 +146,8 @@ let statisticsTrafficHistorySessions = [];
 let statisticsRangeDays = 7;
 let statisticsSelectedYear = null;
 let statisticsTrafficLoadToken = 0;
+let statisticsTrafficRequest = '';
+let statisticsTrafficCache = null;
 let dashboardSessionUnsubscribe = null;
 let dashboardPresenceUnsubscribe = null;
 let dashboardAggregateUnsubscribe = null;
@@ -797,13 +800,10 @@ function switchSection(target, navigation = 'replace') {
   if (target === 'usuarios') loadUsers();
   if (target === 'estadisticas') renderGeneralStatistics();
   if (target === 'pedidos') loadOrders();
-  if (target === 'productos') loadProductos();
-  if (target === 'colecciones') loadColecciones();
-  if (target === 'auditoria') loadAuditLog();
-  if (['correos', 'diagnostico', 'paginas', 'apariencia'].includes(target)) {
+  syncVisibleAdminReads();
+  if (['diagnostico', 'paginas', 'apariencia'].includes(target)) {
     void loadDeferredAdminSection(target).then(loaded => {
       if (!loaded || !sectionIsActive(target)) return;
-      if (target === 'correos') correosController?.loadCorreos();
       if (target === 'paginas') window.TintinPagesAdminRefresh?.();
     });
   }
@@ -1147,10 +1147,10 @@ function teardownAdminRealtimeOnSessionLoss() {
   stopAdminRealtimeData();
   stopAdminSettingsRealtime();
   stopDashboardActivityMetrics();
-  if (_productosUnsub) { try { _productosUnsub(); } catch {} _productosUnsub = null; }
-  if (_productInventoryUnsub) { try { _productInventoryUnsub(); } catch {} _productInventoryUnsub = null; }
-  if (_productosSlowTimer) { window.clearTimeout(_productosSlowTimer); _productosSlowTimer = null; }
-  adminRealtimeReady.products = false;
+  stopAdminCatalogReads();
+  statisticsTrafficCache = null;
+  statisticsTrafficHistorySessions = [];
+  statisticsTrafficSessions = [];
   document.documentElement.classList.remove('adm-auth-ready');
   adminGuardInitializedUid = '';
   adminGuardInitializingUid = '';
@@ -1341,12 +1341,11 @@ async function startAdminAuthGuard() {
       startAdminSettingsRealtime();
       adminRealtimeAuthRecoveryAttempted = false;
       startAdminRealtimeData();
-      loadDashboard();
-      loadProductos();
-      loadColecciones();
       applyInitialSectionFromUrl();
       document.documentElement.classList.add('adm-auth-ready');
       adminGuardInitializedUid = user.uid;
+      syncVisibleAdminReads();
+      loadDashboard();
       hideOverlay();
     } catch (error) {
       // Un fallo de Firestore, App Check, permisos dinámicos o UI NO significa
@@ -1708,12 +1707,14 @@ function renderGeneralStatistics() {
   statisticsSetText('statistics-data-status', `Última actualización ${updated}. No hace falta recargar la página.`);
 }
 
-async function listenStatisticsTraffic() {
-  statisticsTrafficSessions = [];
-  statisticsTrafficHistorySessions = [];
-  if (currentRole !== 'superadmin') return;
-  const loadToken = ++statisticsTrafficLoadToken;
+function stopStatisticsTraffic() {
+  statisticsTrafficLoadToken += 1;
+  statisticsTrafficRequest = '';
   adminRealtimeReady.traffic = false;
+}
+
+async function listenStatisticsTraffic() {
+  if (currentRole !== 'superadmin' || !currentUser || document.hidden || !sectionIsActive('estadisticas')) return;
   const dayKeys = [];
   for (let offset = Math.min(statisticsRangeDays || 30,30) - 1; offset >= 0; offset -= 1) {
     const date = statisticsTodayStart(new Date(Date.now()-offset*86400000));
@@ -1721,17 +1722,27 @@ async function listenStatisticsTraffic() {
       timeZone: 'America/Asuncion', year: 'numeric', month: '2-digit', day: '2-digit'
     }).format(date));
   }
+  const requestKey = currentUser.uid + ':' + dayKeys.join(',');
+  if (statisticsTrafficRequest === requestKey) return;
+  const loadToken = ++statisticsTrafficLoadToken;
+  const active = () => loadToken === statisticsTrafficLoadToken && !document.hidden && sectionIsActive('estadisticas');
+  statisticsTrafficRequest = requestKey;
+  adminRealtimeReady.traffic = false;
   try {
-    const historySnapshots = await Promise.all(dayKeys.slice(0, -1).map(dayKey =>
-      getDocsPaginated(collection(db, 'siteTraffic', dayKey, 'sessions'), {
-        pageSize: 500,
-        maxDocs: 5000
-      })
-    ));
-    if (loadToken !== statisticsTrafficLoadToken) return;
-    const historical = historySnapshots.flatMap(snapshot =>
-      snapshot.docs.map(item => ({ id: item.id, ...item.data() }))
-    );
+    let historical = statisticsTrafficCache?.key === requestKey && statisticsTrafficCache.until > Date.now()
+      ? statisticsTrafficCache.sessions : null;
+    if (!historical) {
+      historical = await readTrafficHistory(dayKeys.slice(0, -1), {
+        active,
+        readPage(day, cursor) {
+          return getDocs(query(collection(db, 'siteTraffic', day, 'sessions'),
+            orderBy('__name__'), ...(cursor ? [startAfter(cursor)] : []), limit(500)));
+        },
+      });
+      if (!historical || !active()) return;
+      statisticsTrafficCache = { key: requestKey, until: Date.now() + 120000, sessions: historical };
+    }
+    if (!active()) return;
     statisticsTrafficHistorySessions = historical;
     statisticsTrafficSessions = historical.concat(dashboardActivityState.sessions);
     adminRealtimeReady.traffic = true;
@@ -1744,12 +1755,52 @@ async function listenStatisticsTraffic() {
     // Que los indicadores de visitantes/sesiones muestren "—" (no "0") al fallar.
     renderGeneralStatistics();
     console.warn('Historial de actividad no disponible:', error);
+  } finally {
+    if (loadToken === statisticsTrafficLoadToken) statisticsTrafficRequest = '';
   }
 }
 
 function sectionIsActive(name) {
   return document.getElementById(`section-${name}`)?.classList.contains('active') === true;
 }
+
+function syncVisibleAdminReads() {
+  if (!adminGuardInitializedUid) return;
+  const visible = Boolean(currentUser) && !document.hidden;
+  const statistics = visible && sectionIsActive('estadisticas');
+  if (visible && (sectionIsActive('dashboard') || statistics)) startDashboardActivityMetrics();
+  else stopDashboardActivityMetrics();
+
+  if (statistics) void listenStatisticsTraffic();
+  else stopStatisticsTraffic();
+
+  if (visible && (statistics || sectionIsActive('productos') || sectionIsActive('colecciones'))) {
+    loadProductos();
+    loadColecciones();
+  } else stopAdminCatalogReads();
+
+  if (visible && sectionIsActive('auditoria')) loadAuditLog();
+  else if (_auditUnsubscribe) {
+    _auditUnsubscribe();
+    _auditUnsubscribe = null;
+    clearTimeout(_auditSlowTimer);
+  }
+
+  if (visible && sectionIsActive('correos')) {
+    void loadDeferredAdminSection('correos').then(loaded => {
+      if (loaded && currentUser && !document.hidden && sectionIsActive('correos')) correosController?.loadCorreos();
+    });
+  } else stopCorreosRealtimeListeners();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (adminGuardInitializedUid) syncVisibleAdminReads();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted && adminGuardInitializedUid) {
+    startAdminRealtimeData();
+  }
+});
 
 function refreshRealtimeConsumers() {
   projectAdminUserStats();
@@ -1797,7 +1848,7 @@ function stopAdminRealtimeData() {
   if (adminUsersUnsubscribe) adminUsersUnsubscribe();
   if (_auditUnsubscribe) _auditUnsubscribe();
   stopCorreosRealtimeListeners();
-  statisticsTrafficLoadToken += 1;
+  stopStatisticsTraffic();
   adminOrdersUnsubscribe = null;
   adminUsersUnsubscribe = null;
   _auditUnsubscribe = null;
@@ -1998,8 +2049,8 @@ function startAdminRealtimeData() {
       },
     });
     adminUsersUnsubscribe = usersSource.stop;
-    listenStatisticsTraffic();
   }
+  syncVisibleAdminReads();
 }
 
 const statisticsRangeSelect = document.getElementById('statistics-range');
@@ -2127,6 +2178,7 @@ function renderDashboardActivityMetrics() {
 }
 
 function stopDashboardActivityMetrics() {
+  if (!dashboardActivityClock) return;
   if (dashboardSessionUnsubscribe) dashboardSessionUnsubscribe();
   if (dashboardPresenceUnsubscribe) dashboardPresenceUnsubscribe();
   if (dashboardAggregateUnsubscribe) dashboardAggregateUnsubscribe();
@@ -2141,6 +2193,7 @@ function stopDashboardActivityMetrics() {
   dashboardPresenceRestart = 0;
   dashboardActivityDay = '';
   dashboardActivityState = { sessions: [], presence: [], totalVisits: null };
+  adminRealtimeReady.presence = false;
 }
 
 // Total real de visitas del día (siteAggregate) — a diferencia de
@@ -2205,7 +2258,7 @@ function listenDashboardPresence() {
 }
 
 function startDashboardActivityMetrics() {
-  stopDashboardActivityMetrics();
+  if (dashboardActivityClock) return;
   const card = document.getElementById('dashboard-visitor-geo');
   const sessionsEl = document.getElementById('stat-visits-today');
   const onlineEl = document.getElementById('stat-online-now');
@@ -2225,7 +2278,8 @@ function startDashboardActivityMetrics() {
   dashboardActivityClock = window.setInterval(() => {
     if (paraguayDayKeyAdmin() !== dashboardActivityDay) {
       listenDashboardSessions();
-      listenStatisticsTraffic();
+      listenDashboardAggregate();
+      void listenStatisticsTraffic();
     }
     renderDashboardActivityMetrics();
   }, 15000);
@@ -2335,7 +2389,6 @@ function renderDashboardData() {
 }
 
 function loadDashboard() {
-  startDashboardActivityMetrics();
   renderDashboardData();
   renderGeneralStatistics();
 }
@@ -3632,7 +3685,7 @@ const loadDeferredAdminSection = createAdminSectionLoader({
   document,
   canLoad: () => currentRole === 'superadmin' && String(currentUser?.email || '').toLowerCase() === SUPER_ADMIN.toLowerCase(),
   sections: {
-    correos: { load: () => import('./correos/correos-admin.js?v=tintin-20261117-editorial-1'), init: initDeferredCorreos },
+    correos: { load: () => import('./correos/correos-admin.js?v=tintin-20261209-demand-1'), init: initDeferredCorreos },
     diagnostico: { load: () => import('./diagnostics/diagnostico-sitio-admin.js?v=tintin-suitcase-20261104-1'), init: ({ initSiteDiagnostics }) => { const role = currentRole; initSiteDiagnostics({ role }); } },
     paginas: { load: () => import('./pages/paginas-admin.js?v=tintin-20261108-appcheck-fallo-1') },
     apariencia: { load: async () => {
@@ -4078,7 +4131,20 @@ function syncSpecDatalists(products) {
 // Live listener: any create/edit/delete/activate/deactivate — from this session
 // or another admin's — updates the table immediately, no manual refresh needed.
 let _productosSlowTimer = null;
+function stopAdminCatalogReads() {
+  if (_productosUnsub) { _productosUnsub(); _productosUnsub = null; }
+  if (_productInventoryUnsub) { _productInventoryUnsub(); _productInventoryUnsub = null; }
+  if (_collectionsUnsub) { _collectionsUnsub(); _collectionsUnsub = null; }
+  clearTimeout(_productosSlowTimer);
+  clearTimeout(_collectionsSlowTimer);
+  adminRealtimeReady.products = false;
+  _collectionsReady = false;
+}
+
+window.addEventListener('pagehide', stopAdminCatalogReads);
+
 function loadProductos() {
+  if (_productosUnsub) return;
   document.getElementById('prod-loading').style.display = '';
   document.getElementById('prod-loading').innerHTML = 'Cargando productos…';
   document.getElementById('prod-table-wrap').style.display = 'none';
@@ -4089,7 +4155,6 @@ function loadProductos() {
       snap.docs.forEach(item => _productInventoryById.set(item.id, item.data()));
     }, error => console.error('[Tintin Inventory] No se pudo cargar el inventario interno.', error));
   }
-  if (_productosUnsub) return; // listener already active, just re-show current data
   // Con conexión lenta o inestable (típico en tablet/mobile con wifi débil)
   // onSnapshot puede tardar mucho en resolver, o nunca resolver, sin avisar —
   // el spinner giraba indefinidamente sin ninguna pista de qué pasaba. A los
@@ -4118,6 +4183,7 @@ function loadProductos() {
       adminRealtimeReady.products = true;
       syncSpecDatalists(_allProducts);
       applyProductFilters();
+      if (sectionIsActive('colecciones') && _collectionsReady) renderColeccionesGrid(applyCollFilter(_allCollections));
       renderGeneralStatistics();
     },
     e => {
@@ -5283,11 +5349,11 @@ function collSlugify(s) {
 let _collectionsSlowTimer = null;
 let _collectionsReady = false;
 function loadColecciones() {
+  if (_collectionsUnsub) return;
   document.getElementById('coll-loading').style.display = '';
   document.getElementById('coll-loading').innerHTML = 'Cargando colecciones…';
   document.getElementById('coll-grid-wrap').style.display = 'none';
   document.getElementById('coll-empty').style.display = 'none';
-  if (_collectionsUnsub) { renderColeccionesGrid(applyCollFilter(_allCollections)); return; }
   _collectionsReady = false;
   clearTimeout(_collectionsSlowTimer);
   _collectionsSlowTimer = setTimeout(() => {
@@ -5418,6 +5484,10 @@ window.bulkDeleteCollections = async function() {
   if (!_selectedCollections.size) return;
   if (rejectOversizedAdminBulkSelection(_selectedCollections, 'colecciones')) return;
   if (!can(currentRole, 'deleteCollections') || !roleCanDo('colecciones', 'eliminar')) { toast('No tenés permiso para eliminar colecciones'); return; }
+  if (!_collectionsReady || !adminRealtimeReady.products) {
+    toast('Esperá a que terminen de sincronizarse las colecciones y los productos.');
+    return;
+  }
   const slugs = [..._selectedCollections];
   const empty = [], withProducts = [];
   slugs.forEach(slug => {
@@ -5947,8 +6017,14 @@ window.collGuardar = async function() {
   }
 };
 
-window.collEliminar = async function(slug, count) {
+window.collEliminar = async function(slug) {
   if (!can(currentRole, 'deleteCollections') || !roleCanDo('colecciones', 'eliminar')) { toast('No tenés permiso para eliminar colecciones'); return; }
+  if (!_collectionsReady || !adminRealtimeReady.products) {
+    toast('Esperá a que terminen de sincronizarse las colecciones y los productos.');
+    return;
+  }
+  const count = _allProducts.filter(product =>
+    wristCategory(product.category || '') === wristCategory(slug)).length;
   const c = _allCollections.find(x => x.slug === slug);
   const label = c?.name || slug;
 
