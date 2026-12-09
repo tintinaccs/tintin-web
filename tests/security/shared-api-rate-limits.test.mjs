@@ -188,3 +188,25 @@ test('políticas agrupan rutas sensibles sin depender de IDs enviados por el nav
   }), { status: 429 });
   assert.deepEqual(calls, ['verify', 'limit'], 'se comprueba el token y la cuota antes de leer el perfil');
 });
+
+test('un 429 de Firestore o un fallo de commit deniega con 503 y se recupera en la misma ventana', async () => {
+  const store = sharedStore();
+  const policy = { id: 'provider-recovery', identity: randomUUID(), limit: 1 };
+  const failure = { status: 503, code: 'rate_limit_unavailable' };
+  await assert.rejects(() => reserveSharedRateLimit({}, policy, {
+    ...store.deps,
+    get: async () => { throw Object.assign(new Error('Cuota del proveedor'), { status: 429 }); },
+  }), failure);
+  await assert.rejects(() => reserveSharedRateLimit({}, policy, {
+    ...store.deps,
+    commit: async () => { throw new Error('Escritura no disponible'); },
+  }), failure);
+  assert.equal(store.writes(), 0);
+
+  const result = await reserveSharedRateLimit({}, policy, store.deps);
+  assert.equal(result.allowed, true);
+  assert.equal(store.writes(), 1);
+  await assert.rejects(() => reserveSharedRateLimit({}, policy, store.deps), {
+    status: 429, code: 'rate_limited',
+  });
+});
