@@ -15,6 +15,7 @@ test('el deadline aborta OAuth, GET y commit REST reales; una cancelación OAuth
   let reached;
   let oauthCalls = 0;
   const abortedStages = [];
+  const failures = [];
   const stall = (stage, signal) => new Promise((_resolve, reject) => {
     assert.ok(signal instanceof AbortSignal);
     reached();
@@ -41,7 +42,7 @@ test('el deadline aborta OAuth, GET y commit REST reales; una cancelación OAuth
       const entered = new Promise(resolve => { reached = resolve; });
       const attempt = reserveSharedRateLimit(env, {
         id: 'network-deadline', identity: randomUUID(), limit: 1,
-      }, { timeoutMs: 50 });
+      }, { timeoutMs: 50, report: (...details) => failures.push(details) });
       const rejected = assert.rejects(attempt, { status: 503, code: 'rate_limit_unavailable' });
       // Medir el deadline de red con reloj controlado, sin depender del
       // tiempo de firma RSA ni de la carga de otros tests en el runner.
@@ -52,6 +53,8 @@ test('el deadline aborta OAuth, GET y commit REST reales; una cancelación OAuth
       await rejected;
     }
     assert.deepEqual(abortedStages, ['oauth', 'get', 'commit']);
+    assert.deepEqual(failures, ['oauth', 'firestore_read', 'firestore_commit'].map(stage =>
+      [stage, 'timeout', undefined, undefined]));
     assert.equal(oauthCalls, 2, 'OAuth cancelado se pide de nuevo; sólo el token completado se reutiliza');
   } finally {
     globalThis.fetch = originalFetch;

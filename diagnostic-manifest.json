@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "6b96dd577533853e1aeb2328c94bb70b4d166850e572f8591cd89c111524bf7c",
+  "sourceFingerprint": "e8a6943c8fe4df749d248771221f7574cf95a1052087be5f52b77b4bdf857aec",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1884,
     "textFiles": 1731,
-    "totalBytes": 63419331,
+    "totalBytes": 63423794,
     "pages": 19,
     "modules": 1240
   },
@@ -25925,8 +25925,8 @@
     },
     {
       "path": "cloudflare/firebase-admin-ligero.js",
-      "bytes": 40380,
-      "sha256": "f2f5026f50849d0a312c215288171cc57bc4576b94d060b74575cbf409c439ea",
+      "bytes": 41065,
+      "sha256": "54a3df18f8584393d38903fb737267749512d9f0ce2b1a6ce0b0b1c62a392f93",
       "syntax": {
         "ok": true,
         "error": ""
@@ -25935,39 +25935,39 @@
       "endpoints": [
         {
           "url": "https://oauth2.googleapis.com/token",
-          "line": 94
+          "line": 96
         },
         {
           "url": "https://identitytoolkit.googleapis.com/google.identity.identitytoolkit.v1.IdentityToolkit",
-          "line": 136
+          "line": 141
         },
         {
           "url": "https://www.googleapis.com/auth/identitytoolkit",
-          "line": 148
+          "line": 153
         },
         {
           "url": "https://identitytoolkit.googleapis.com/v1/accounts:lookup",
-          "line": 149
+          "line": 154
         },
         {
           "url": "https://identitytoolkit.googleapis.com/v1/accounts:update",
-          "line": 216
+          "line": 221
         },
         {
           "url": "https://identitytoolkit.googleapis.com/v1/accounts:signUp",
-          "line": 236
+          "line": 241
         },
         {
           "url": "https://identitytoolkit.googleapis.com/v1/accounts:delete",
-          "line": 259
+          "line": 264
         },
         {
           "url": "https://www.googleapis.com/auth/datastore",
-          "line": 333
+          "line": 338
         },
         {
           "url": "https://firestore.googleapis.com/v1/projects/$%7Bsa.project_id%7D/databases/(default",
-          "line": 336
+          "line": 341
         }
       ]
     },
@@ -26760,8 +26760,8 @@
     },
     {
       "path": "cloudflare/rate-limit-compartido.js",
-      "bytes": 6115,
-      "sha256": "78a7dc53e77eb9162f9d8f71467a09ca7e556a57a5082f9e46ae91661b1cf599",
+      "bytes": 8228,
+      "sha256": "fe7f0ba7121459ff05a941bf361c177f7514a23965fd3613665f949e94c26224",
       "syntax": {
         "ok": true,
         "error": ""
@@ -59792,8 +59792,8 @@
     },
     {
       "path": "tests/security/api-rate-limit-network-deadline.test.mjs",
-      "bytes": 2706,
-      "sha256": "b7b20072f099b65dec5d77f5006473d65173fe36d1a8d2e52800676e9b5f32d8",
+      "bytes": 2919,
+      "sha256": "7312ba5aab9a9a512535fcf5adb1038fa4bd8d0822effbc7dc654a523b84bcc3",
       "syntax": {
         "ok": true,
         "error": ""
@@ -59827,11 +59827,11 @@
       "endpoints": [
         {
           "url": "https://oauth2.googleapis.com/",
-          "line": 29
+          "line": 30
         },
         {
           "url": "https://firestore.googleapis.com/",
-          "line": 34
+          "line": 35
         }
       ]
     },
@@ -60132,8 +60132,8 @@
     },
     {
       "path": "tests/security/shared-api-rate-limits.test.mjs",
-      "bytes": 9466,
-      "sha256": "5dc57fd8709d76d6cfabf244f7b2b6fa7ce2ab948c943d5371fc33be876a5353",
+      "bytes": 11038,
+      "sha256": "589b20907686096376017f7e4a6753e09f8212651bf4efb02dd9de0b9a01c001",
       "syntax": {
         "ok": true,
         "error": ""
@@ -60201,15 +60201,15 @@
         },
         {
           "url": "https://example.com/api/paypal-create-order",
-          "line": 172
+          "line": 199
         },
         {
           "url": "https://example.com/api/test-email",
-          "line": 175
+          "line": 202
         },
         {
           "url": "https://example.com/api/profile-avatar-upload",
-          "line": 177
+          "line": 204
         }
       ]
     },
@@ -66291,8 +66291,8 @@
     {
       "path": "cloudflare/firebase-admin-ligero.js",
       "extension": ".js",
-      "bytes": 40380,
-      "sha256": "f2f5026f50849d0a312c215288171cc57bc4576b94d060b74575cbf409c439ea"
+      "bytes": 41065,
+      "sha256": "54a3df18f8584393d38903fb737267749512d9f0ce2b1a6ce0b0b1c62a392f93"
     },
     {
       "path": "cloudflare/firebase-id-token.js",
@@ -66435,8 +66435,8 @@
     {
       "path": "cloudflare/rate-limit-compartido.js",
       "extension": ".js",
-      "bytes": 6115,
-      "sha256": "78a7dc53e77eb9162f9d8f71467a09ca7e556a57a5082f9e46ae91661b1cf599"
+      "bytes": 8228,
+      "sha256": "fe7f0ba7121459ff05a941bf361c177f7514a23965fd3613665f949e94c26224"
     },
     {
       "path": "cloudflare/recibo-correo-pedido.js",
@@ -66573,8 +66573,8 @@
     {
       "path": "config/mantenimiento-flujos-plan.json",
       "extension": ".json",
-      "bytes": 1580,
-      "sha256": "19d5770b8eb88d3499bc1b56721c194fe490649449591b4f02ca3fcc83400dcc"
+      "bytes": 1460,
+      "sha256": "97f53ccd01ad0f87fe9f59ff441229b0a17e782c5161e8e162669d81bdc75d2b"
     },
     {
       "path": "config/mantenimiento-flujos.json",
@@ -66586,7 +66586,7 @@
       "path": "config/proteccion-flujos.json",
       "extension": ".json",
       "bytes": 155100,
-      "sha256": "dde1e2ebcae11e127242175a8c6dfaa2e816c4ae05cba60e1f467e92315e76d5"
+      "sha256": "8e22474b1804dd9fe991b5dc45768da4da91ca103bd51b4b9cc54911eb0d4666"
     },
     {
       "path": "config/public-site.json",
@@ -75483,8 +75483,8 @@
     {
       "path": "tests/security/api-rate-limit-network-deadline.test.mjs",
       "extension": ".mjs",
-      "bytes": 2706,
-      "sha256": "b7b20072f099b65dec5d77f5006473d65173fe36d1a8d2e52800676e9b5f32d8"
+      "bytes": 2919,
+      "sha256": "7312ba5aab9a9a512535fcf5adb1038fa4bd8d0822effbc7dc654a523b84bcc3"
     },
     {
       "path": "tests/security/api-rate-limits.test.mjs",
@@ -75525,8 +75525,8 @@
     {
       "path": "tests/security/shared-api-rate-limits.test.mjs",
       "extension": ".mjs",
-      "bytes": 9466,
-      "sha256": "5dc57fd8709d76d6cfabf244f7b2b6fa7ce2ab948c943d5371fc33be876a5353"
+      "bytes": 11038,
+      "sha256": "589b20907686096376017f7e4a6753e09f8212651bf4efb02dd9de0b9a01c001"
     },
     {
       "path": "tests/security/telemetry-body-limit.test.mjs",
