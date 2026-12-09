@@ -123,6 +123,33 @@ test('una reserva que agotó conflictos no se concede', async () => {
   assert.equal(commits, 5);
 });
 
+test('el diagnóstico registra sólo etapa, estado y códigos permitidos sin cambiar el 503', async context => {
+  const { reserveSharedRateLimit: reserve } = await import(`../../cloudflare/rate-limit-compartido.js?diagnostic=${randomUUID()}`);
+  const warn = context.mock.method(console, 'warn', () => {});
+  const policy = { id: 'diagnostics-test', identity: 'private-identity', limit: 10 };
+  const cases = [
+    [undefined, ['configuration', 'invalid_configuration']],
+    [['oauth', 400, 'invalid_grant'], ['oauth', 'upstream_http', 400, 'invalid_grant']],
+    [['firestore_read', 403, 'private-provider-detail'], ['firestore_read', 'upstream_http', 403]],
+    [['firestore_commit', 429, 'RESOURCE_EXHAUSTED'], ['firestore_commit', 'upstream_http', 429, 'RESOURCE_EXHAUSTED']],
+  ];
+  for (const [failure, expected] of cases) {
+    const reject = async (_env, _value, { observe }) => {
+      observe(...failure);
+      throw new Error('private-provider-message');
+    };
+    const deps = !failure ? {} : failure[0] === 'firestore_commit'
+      ? { get: async () => null, commit: reject }
+      : { get: reject };
+    await assert.rejects(() => reserve({}, policy, deps), { status: 503, code: 'rate_limit_unavailable' });
+    const [stage, code, status, providerCode] = expected;
+    assert.deepEqual(warn.mock.calls.at(-1).arguments, ['[shared-rate-limit]', {
+      stage, code, ...(status ? { status } : {}), ...(providerCode ? { providerCode } : {}),
+    }]);
+  }
+  assert.doesNotMatch(JSON.stringify(warn.mock.calls.map(call => call.arguments)), /private-/);
+});
+
 test('una lectura o commit colgado se aborta y responde 503 dentro del plazo', async () => {
   for (const hanging of ['get', 'commit']) {
     const signals = [];
