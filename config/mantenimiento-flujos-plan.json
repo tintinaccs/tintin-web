@@ -1,45 +1,13 @@
 {
   "schemaVersion": 1,
-  "baseCommit": "4b959848b19bdaf92990ea0ffde00160cd87131d",
-  "reason": "Registrar la etapa del límite compartido y los códigos del proveedor sin datos sensibles.",
+  "baseCommit": "5617a53080baccc346223b4727f7d0e261a75474",
+  "reason": "Reducir lecturas repetidas de Firestore al reutilizar el catálogo completo en caché.",
   "files": [
     {
-      "path": "cloudflare/firebase-admin-ligero.js",
-      "oldHash": "f2f5026f50849d0a312c215288171cc57bc4576b94d060b74575cbf409c439ea",
-      "newHash": "54a3df18f8584393d38903fb737267749512d9f0ce2b1a6ce0b0b1c62a392f93"
+      "path": "functions/api/public-catalog.js",
+      "oldHash": "a884aa303c6fa052bf445121f34742fca57a29358ae65c041f5b440cd43d5bbd",
+      "newHash": "72b3185670ef9eb99304dc015e90bc40f0d56e4b5c78d945ffa473ad71a84da0"
     }
   ],
-  "affectedRecords": [
-    "admin-guard__firestore-fuente-verdad__16",
-    "apis-internas",
-    "apis-internas__apps-script__22",
-    "apis-internas__comentarios__39",
-    "apis-internas__correos__41",
-    "apis-internas__favoritos__37",
-    "apis-internas__firestore__21",
-    "apis-internas__likes__38",
-    "apis-internas__notificaciones__40",
-    "apis-internas__pedidos__32",
-    "apps-script",
-    "apps-script__google-sheets__24",
-    "apps-script__sheets-products-webhook__26",
-    "cf-functions__apis-internas__20",
-    "comentarios",
-    "cuenta-bloqueada",
-    "entrada-login__login-codigo__2",
-    "favoritos",
-    "firestore-fuente-verdad",
-    "firestore__apps-script__23",
-    "google-sheets",
-    "google-sheets__apps-script__25",
-    "likes",
-    "login-codigo",
-    "login-codigo__firebase-auth__4",
-    "pedidos",
-    "pedidos__inventario__33",
-    "sheets-products-webhook",
-    "sheets-products-webhook__firestore__27",
-    "super-panel__pedidos__35",
-    "users-uid__cuenta-bloqueada__12"
-  ]
+  "affectedRecords": []
 }

@@ -19,6 +19,8 @@ const PRODUCT_FIELDS = new Set([
   'Variant Inventory Qty', 'Product Category', 'Category', 'Title', 'Handle', 'Body (HTML)'
 ]);
 const COLLECTION_FIELDS = new Set(['name', 'title', 'description', 'image', 'imageUrl', 'order', 'visible']);
+const PRODUCT_SNAPSHOT_EDGE_CACHE = 'public, max-age=5, s-maxage=60';
+const PUBLIC_CATALOG_CACHE = 'public, max-age=5, s-maxage=10';
 function allowRequest(request) {
   return rateLimit(request, { id: 'public-catalog', limit: 60, windowMs: 10_000 });
 }
@@ -178,9 +180,16 @@ export async function onRequest({ request, env, waitUntil }) {
   if (resource === 'collections') cacheUrl.searchParams.set('schema', 'unified-v2');
   const cacheKey = new Request(cacheUrl.toString(), { method: 'GET' });
   const cache = caches.default;
+  // El listado completo recorre la colección en cada miss. Compártelo con
+  // Inicio durante la ventana edge permitida por el presupuesto de lecturas.
+  // Las fichas, los lotes de stock y storeGate mantienen su ventana corta.
+  const edgeCache = resource === 'products' && !productId && !productIds.length
+    ? PRODUCT_SNAPSHOT_EDGE_CACHE
+    : PUBLIC_CATALOG_CACHE;
   const cached = await cache.match(cacheKey);
   if (cached) {
     const headers = new Headers(cached.headers);
+    headers.set('cache-control', PUBLIC_CATALOG_CACHE);
     headers.set('x-tintin-cache', 'hit');
     return new Response(cached.body, { status: cached.status, headers });
   }
@@ -194,7 +203,7 @@ export async function onRequest({ request, env, waitUntil }) {
     const base = homeIndex ? await cache.match(fullKey) : null;
     const payload = base ? await base.json() : await buildPayload(env, resource, productId, productIds);
     if (homeIndex && !base) {
-      const task = cache.put(fullKey, Response.json(payload,{headers:{'cache-control':'public, max-age=5, s-maxage=10','x-content-type-options':'nosniff'}}));
+      const task = cache.put(fullKey, Response.json(payload,{headers:{'cache-control':PRODUCT_SNAPSHOT_EDGE_CACHE,'x-content-type-options':'nosniff'}}));
       if(typeof waitUntil==='function')waitUntil(task);else await task;
     }
     if (homeIndex) {
@@ -203,12 +212,15 @@ export async function onRequest({ request, env, waitUntil }) {
     }
     const response = Response.json(payload, {
       headers: {
-        'cache-control': 'public, max-age=5, s-maxage=10',
+        'cache-control': PUBLIC_CATALOG_CACHE,
         'x-content-type-options': 'nosniff',
         'x-tintin-cache': 'miss'
       }
     });
-    const task = cache.put(cacheKey, response.clone());
+    const cachedResponse = response.clone();
+    const edgeHeaders = new Headers(cachedResponse.headers);
+    edgeHeaders.set('cache-control', edgeCache);
+    const task = cache.put(cacheKey, new Response(cachedResponse.body, { status: cachedResponse.status, headers: edgeHeaders }));
     if (typeof waitUntil === 'function') waitUntil(task);
     else await task;
     return response;
