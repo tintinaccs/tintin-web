@@ -11,8 +11,9 @@ async function mount(page,{deferAuth=false}={}) {
   const url=new URL(route.request().url());
   if(url.hostname!=='activity.test')return route.abort();
   if(url.pathname==='/api/site-activity'){
-   const body=route.request().postData();calls.push(JSON.parse(body));deps.now=()=>new Date(serverNow);const serverNow=await page.evaluate(()=>Date.now());
-   const response=await handleSiteActivity({request:new Request(url,{method:'POST',headers:{origin:url.origin,authorization:'Bearer fixture'},body}),env:{}},deps);
+   // El reloj del fixture pertenece a cada solicitud concurrente; no se comparte una clausura pendiente.
+   const body=route.request().postData();calls.push(JSON.parse(body));const serverNow=await page.evaluate(()=>Date.now());
+   const response=await handleSiteActivity({request:new Request(url,{method:'POST',headers:{origin:url.origin,authorization:'Bearer fixture'},body}),env:{}},{...deps,now:()=>new Date(serverNow)});
    return route.fulfill({status:response.status,contentType:'application/json',body:await response.text()});
   }
   if(url.pathname==='/js/core/auth/coordinador-sesion.js')return route.fulfill({contentType:'text/javascript',body:`import {auth} from '../firebase/firebase.js';export const getSessionUser=()=>auth.currentUser;export const getSessionSnapshot=()=>({status:auth.currentUser?'authenticated':'unauthenticated'});export const subscribeSession=()=>()=>{};export const waitForSession=()=>${deferAuth ? 'new Promise(resolve=>window.qaResolveAuth=()=>{auth.currentUser={uid:"account_one",getIdToken:async()=>"fixture"};resolve({status:"authenticated",user:auth.currentUser});})' : 'Promise.resolve(getSessionSnapshot())'};`});
@@ -25,6 +26,7 @@ async function mount(page,{deferAuth=false}={}) {
  await page.goto('https://activity.test/checkout',{waitUntil:'domcontentloaded'});
  if(deferAuth){await page.waitForFunction(()=>window.qaResolveAuth);expect(calls.length).toBe(0);expect(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('tt_activity_pending_v1')).sessionId)).toBe('session_saved_fixture');await page.evaluate(()=>window.qaResolveAuth());}
  await page.waitForFunction(()=>window.qaReady);
+ await page.waitForFunction(()=>window.__TINTIN_SITE_ACTIVITY_DIAGNOSTICS__?.some(event=>event.code==='HEARTBEAT_WRITE_SUCCESS'));
  await expect.poll(()=>calls.filter(c=>c.kind==='presence').length).toBeGreaterThan(0);
  return {calls,documents,decodeFirestoreFields};
 }

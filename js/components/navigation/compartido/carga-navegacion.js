@@ -15,8 +15,8 @@ const IS_VISUAL_PREVIEW_FRAME = new URLSearchParams(window.location.search).get(
   && window.parent !== window;
 // Debe compartir identidad con los imports estáticos de catálogo/checkout.
 const CART_RUNTIME_URL = '../../../components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2';
-const COLLECTIONS_RUNTIME_URL = './carga-colecciones.js?v=tintin-20261117-editorial-1';
-const PRODUCTS_RUNTIME_URL = '../../../core/store/estado-productos.js?v=tintin-20261117-activity-2';
+const COLLECTIONS_RUNTIME_URL = './carga-colecciones.js?v=tintin-20261210-demand-2';
+const PRODUCTS_RUNTIME_URL = '../../../core/store/estado-productos.js?v=tintin-20261209-firestore-budget-1';
 // Mismo ?v= que el import de estado-productos.js: una sola instancia por página.
 const PAGE_MAINTENANCE_URL = '../../../cargador-mantenimiento-pagina.js?v=tintin-20261117-activity-2';
 
@@ -157,25 +157,20 @@ function loadNotificationsRuntime() {
   return notificationsRuntimePromise;
 }
 
-function loadCollectionsRuntime({ withProducts = false } = {}) {
+function loadCollectionsRuntime() {
   if (!collectionsRuntimePromise) {
     collectionsRuntimePromise = import(COLLECTIONS_RUNTIME_URL)
       .then(async module => { await module.initNavCollections?.(); return module; })
       .catch(error => { collectionsRuntimePromise = null; throw error; });
   }
-  return collectionsRuntimePromise.then(async module => {
-    // El respaldo por producto sólo hace falta al abrir el menú. La carga
-    // inicial de una página informativa usa las imágenes locales canónicas.
-    if (withProducts) await loadProductsRuntime({ forSearch: true });
-    return module;
-  });
+  return collectionsRuntimePromise;
 }
 
 // En páginas informativas, la búsqueda se inicia al usarla. Conserva la
 // consulta escrita mientras termina de cargar el controlador compartido.
 function loadSearchRuntime() {
   if (!searchControllerPromise) {
-    searchControllerPromise = import('./control-busqueda.js?v=tintin-20261205-search-recovery-1')
+    searchControllerPromise = import('./control-busqueda.js?v=tintin-20261209-firestore-budget-1')
       .then(module => {
         module.initSearchController();
         window.TintinSearchController?.renderCurrentQuery();
@@ -208,26 +203,8 @@ function attachProductsDemand() {
     }
   });
   document.querySelectorAll('[data-nav-action="search"],#tabbar-search,#search-input').forEach(control => {
-    control.addEventListener('pointerenter', load, { once: true, passive: true });
-    control.addEventListener('focus', load, { once: true });
     control.addEventListener('click', load, { once: true });
   });
-}
-
-function attachFooterCollectionsDemand() {
-  const footer = document.querySelector('[data-collections-nav="footer"]');
-  if (!footer) return;
-  // Al llegar al footer basta la metadata compartida; no se necesitan productos.
-  const load = () => import(COLLECTIONS_RUNTIME_URL)
-    .then(module => module.initNavCollections())
-    .catch(error => console.warn('[PublicShell] No se pudieron actualizar las colecciones del footer.', error));
-  if (!('IntersectionObserver' in window)) { void load(); return; }
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    void load();
-  }, { rootMargin: '200px' });
-  observer.observe(footer);
 }
 
 function attachLightweightCommerceDemand() {
@@ -241,14 +218,29 @@ function attachLightweightCommerceDemand() {
   );
 }
 
-function attachCollectionsProductsDemand() {
-  bindDemand(
-    '#btn-tienda,#btn-tablet-tienda,#tabbar-tienda,[data-collections-nav],#collections-sheet',
-    () => loadCollectionsRuntime({ withProducts: true }),
-    // El catálogo de Inicio es parcial. El menú pide su respaldo completo
-    // sólo al usarse, en cualquier ruta; pasar el puntero no consulta datos.
-    { prefetchOnPointer: false }
-  );
+function attachCollectionsDemand() {
+  const load = (includeImages = false) => void loadCollectionsRuntime()
+    .then(module => {
+      if (includeImages && module.needsProductImages?.()) {
+        // Sólo el menú visible necesita fotos de respaldo. El pie nunca
+        // activa esta lectura; Buscar y Catálogo reutilizan la misma carga.
+        return loadProductsRuntime({ forSearch: true });
+      }
+    })
+    .catch(error => console.warn('[PublicShell] No se pudieron cargar las colecciones del menú.', error));
+  window.addEventListener('tintin:surface-change', event => {
+    if (event.detail?.state === 'opening' && ['desktop-shop', 'mobile-shop'].includes(event.detail.surface)) load(true);
+  });
+  document.getElementById('btn-tablet-tienda')?.addEventListener('click', () => load(true));
+
+  const footer = document.querySelector('[data-collections-nav="footer"]');
+  if (!footer || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    load();
+  });
+  observer.observe(footer);
 }
 
 let activeSurface = null;
@@ -344,8 +336,7 @@ export function loadSharedRuntime() {
   if (IS_VISUAL_PREVIEW_FRAME) return;
 
   attachNotificationsDemand();
-  attachFooterCollectionsDemand();
-  attachCollectionsProductsDemand();
+  attachCollectionsDemand();
 
   // Las páginas informativas resuelven Auth globalmente para que el header
   // conozca la sesión en cualquier ruta. El menú ya tiene el mismo respaldo
@@ -364,7 +355,6 @@ export function loadSharedRuntime() {
   Promise.allSettled(critical).then(reportRuntimeFailures);
 
   scheduleNonCritical(() => {
-    Promise.allSettled([loadCollectionsRuntime()]).then(reportRuntimeFailures);
     // Checkout, Login y Perfil no cargan el catálogo al entrar, que era la
     // única vía que importaba su mantenimiento (pasos navegables, controles
     // de avance del checkout, semántica de formularios). Se carga directo.

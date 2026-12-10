@@ -5,6 +5,7 @@ import {
   firestoreAdminBatchGet,
   firestoreAdminGet,
   firestoreAdminListAll,
+  firestoreAdminQueryByField,
   firestoreAdminMerge,
   fsInteger,
   fsString,
@@ -65,6 +66,7 @@ const REAL_QUEUE_DEPS = {
   firestoreAdminBatchGet,
   firestoreAdminCommit,
   firestoreAdminListAll,
+  firestoreAdminQueryByField,
   firestoreAdminMerge,
   notifyAdminIfAbsent,
   fetchImpl: fetchAppsScript,
@@ -438,7 +440,7 @@ export async function syncProductsPayloadWithRetry(env, productIds, { attempts =
  */
 export async function drainCatalogSheetSyncQueueScheduled(env, { limit = 1, deps = REAL_QUEUE_DEPS } = {}) {
   const now = Date.now();
-  const documents = await deps.firestoreAdminListAll(env, QUEUE_COLLECTION, MAX_PENDING);
+  const documents = await deps.firestoreAdminQueryByField(env, QUEUE_COLLECTION, 'status', 'pending', MAX_PENDING);
   const eligible = documents.filter(document => {
     const item = decoded(document);
     if (!item || item.status !== 'pending' || !Array.isArray(item.productIds) || !item.productIds.length) return false;

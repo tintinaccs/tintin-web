@@ -4,6 +4,10 @@ import { decodeFirestoreFields, encodeFirestoreFields, firestoreAdminGet, firest
 import { limitByIp, reserveSharedRateLimit } from '../../cloudflare/rate-limit-compartido.js';
 import { verifyFirebaseIdToken } from '../../cloudflare/firebase-id-token.js';
 
+// La actividad es opcional. Cada evento aceptado puede reservar tres
+// contadores compartidos (middleware, IP y presupuesto global) y escribir dos
+// documentos. Un tope de 20.000 eventos superaba por sí solo el cupo Spark.
+const ACTIVITY_EVENT_LIMIT = 1_000;
 const KINDS = new Set(['session', 'presence', 'aggregate', 'authFailure']);
 const FAILURE_REASONS = new Set(['handoff-recovery-timeout', 'handoff-restore-error', 'auth-restore-fallback']);
 const clean = (value, max) => typeof value === 'string' ? value.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '';
@@ -59,7 +63,7 @@ export async function handleSiteActivity({ request, env }, {
     // Cuotas compartidas: cambiar los IDs del navegador o reiniciar un isolate
     // no reinicia el límite por IP ni el presupuesto global de eventos.
     await ipLimit(request, env, { id: 'site-activity', limit: 60, windowMs: 60_000 });
-    await reserve(env, { id: 'site-activity-budget', identity: 'all-visitors', limit: 20_000, windowMs: 86_400_000 });
+    await reserve(env, { id: 'site-activity-budget', identity: 'all-visitors', limit: ACTIVITY_EVENT_LIMIT, windowMs: 86_400_000 });
     if (kind === 'authFailure') {
       await ipLimit(request, env, { id: 'auth-diagnostic', limit: 6, windowMs: 3_600_000 });
       await commit(env, [{ path: `authDiagnosticFailures/${crypto.randomUUID()}`, fields: encodeFirestoreFields({
