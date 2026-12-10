@@ -42,11 +42,35 @@ test('public collections deduplicate canonical URLs while preserving empty publi
  assert.deepEqual(Array.from(rows,x=>x.slug),['bolsos','earcuff']);assert.equal(rows.find(item => item.slug === 'earcuff').name,'Empty');
 });
 
-test('catalog load error stays an error through the maintenance guard', () => {
- const node={dataset:{},textContent:''},grid={children:[{}],textContent:'No pudimos actualizar',querySelector:s=>s.includes('data-state=')?{}:null,setAttribute(){}};
- const c={grid,body:{classList:{add(){}}},loadingTimer:0,gridObserver:null,lastGridSignature:'',navigator:{onLine:true},document:{getElementById:()=>node},window:{ttPageReady(){},TintinLoader:{hide(){}}},clearTimeout,requestAnimationFrame:fn=>fn()};
- vm.createContext(c);vm.runInContext(block(read('js/pages/catalog/mantenimiento-catalogo.js'),'  function setReady()','  function normalizeUrlState()'),c);vm.runInContext('guardCatalogSurface()',c);
- assert.equal(node.dataset.state,'error');assert(!node.textContent.includes('Catálogo actualizado'));
+test('catalog sibling error takes precedence over loading and recovers with data', () => {
+ const node = { dataset: {}, textContent: '' };
+ let sibling = null, tile = null, loading = { remove(){ loading = null; } }, busy = 'true';
+ const grid = {
+   get children(){ return [loading, tile].filter(Boolean); }, textContent: '',
+   querySelector(selector){
+     if (selector.startsWith(':scope')) return loading;
+     if (selector.includes('data-product-id')) return tile;
+     return null;
+   },
+   setAttribute(name, value){ if (name === 'aria-busy') busy = value; },
+ };
+ const document = { getElementById: id => id === 'cat-snapshot-error' ? sibling : node };
+ const c = { grid, body:{classList:{add(){}}}, loadingTimer:0, gridObserver:null, lastGridSignature:'',
+   navigator:{onLine:true}, document, window:{ttPageReady(){},TintinLoader:{hide(){}}}, clearTimeout,requestAnimationFrame:fn=>fn() };
+ vm.createContext(c);
+ vm.runInContext(block(read('js/pages/catalog/mantenimiento-catalogo.js'),'  function setReady()','  function normalizeUrlState()'),c);
+ sibling = {};
+ vm.runInContext("guardCatalogSurface(); setSync('loading')",c);
+ assert.equal(node.dataset.state,'error');
+ assert.equal(node.hidden,true);
+ assert.equal(busy,'false');
+ assert.equal(loading,null);
+ sibling = null;
+ tile = {};
+ vm.runInContext('guardCatalogSurface()',c);
+ assert.equal(node.dataset.state,'synced');
+ assert.equal(node.hidden,false);
+ assert.deepEqual(grid.children,[tile]);
 });
 
 test('una revisión de datos renueva el catálogo sin TTL y conserva la suscripción de la ficha', async () => {

@@ -15,8 +15,6 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
   const filterToggle = document.getElementById('filter-toggle');
   let loadingTimer = 0;
   let recoveryTimer = 0;
-  let lastGridSignature = '';
-  let gridObserver = null;
 
   function appendStylesheet() {
     if (document.querySelector('link[data-tt-catalog-maintenance]')) return;
@@ -49,62 +47,54 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
     return node;
   }
 
+  function catalogHasError() {
+    return Boolean(document.getElementById('cat-snapshot-error') || grid?.querySelector('[data-state="error"]'));
+  }
+
   function setSync(state, text) {
+    if (state !== 'error' && catalogHasError()) return;
     const node = ensureSyncNode();
     if (!node) return;
     const labels = {
       loading: 'Actualizando catálogo…',
       synced: 'Catálogo actualizado',
       offline: 'Sin conexión · mostrando datos guardados',
-      error: 'No se pudo actualizar · reintentaremos automáticamente',
     };
+    node.hidden = state === 'error';
     node.dataset.state = state;
-    node.textContent = text || labels[state] || labels.synced;
-  }
-
-  function currentSignature() {
-    if (!grid) return '';
-    return `${grid.children.length}|${grid.textContent.trim().slice(0, 180)}`;
+    const label = state === 'error' ? '' : text || labels[state] || labels.synced;
+    if (node.textContent !== label) node.textContent = label;
   }
 
   function hasRealCards() {
     return !!grid?.querySelector('.tt-card:not([aria-hidden="true"]), [data-product-id], .cat-empty:not([data-state="error"])');
   }
 
-  function renderState(state, title, message) {
+  function renderLoading(title, message) {
     if (!grid) return;
-    grid.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
-    grid.innerHTML = `<div class="tt-catalog-runtime-state" data-state="${state}">
-      <div><strong>${title}</strong><span>${message}</span>${state === 'error' ? '<button type="button" id="tt-catalog-retry">Reintentar</button>' : ''}</div>
+    grid.setAttribute('aria-busy', 'true');
+    grid.innerHTML = `<div class="tt-catalog-runtime-state" data-state="loading">
+      <div><strong>${title}</strong><span>${message}</span></div>
     </div>`;
-    document.getElementById('tt-catalog-retry')?.addEventListener('click', () => {
-      setSync('loading');
-      location.reload();
-    });
   }
 
   function guardCatalogSurface() {
     if (!grid) return;
-    const signature = currentSignature();
-    if (grid.querySelector('[data-state="error"]')) {
+    if (catalogHasError()) {
       clearTimeout(loadingTimer);
+      grid.querySelector(':scope > .tt-catalog-runtime-state[data-state="loading"]')?.remove();
       setSync('error');
       setReady();
       return;
     }
     if (hasRealCards()) {
       clearTimeout(loadingTimer);
-      gridObserver?.disconnect();
-      gridObserver = null;
       setSync(navigator.onLine === false ? 'offline' : 'synced');
       setReady();
     }
-    if (signature && signature !== lastGridSignature) {
-      lastGridSignature = signature;
-    }
 
     if (!grid.children.length) {
-      renderState('loading', 'Preparando catálogo', 'Estamos organizando los productos y filtros.');
+      renderLoading('Preparando catálogo', 'Estamos organizando los productos y filtros.');
     }
   }
 
@@ -194,19 +184,15 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
   function installObservers() {
     window.addEventListener('tintin:catalog-filter-change', normalizeMetadata);
     if (grid) {
-      gridObserver = new MutationObserver(guardCatalogSurface);
+      const gridObserver = new MutationObserver(guardCatalogSurface);
       gridObserver.observe(grid, { childList: true, subtree: true, characterData: true });
+      // The primary loader inserts and removes its error as a sibling of the grid.
+      if (grid.parentElement) gridObserver.observe(grid.parentElement, { childList: true });
     }
     ['tintin:products-loaded', 'tintin:collections-updated', 'tt_cart_updated', 'tintin:cart-sync-status', 'tintin:color-scheme-applied'].forEach(name => {
-      window.addEventListener(name, () => {
-        setSync('loading');
-        setTimeout(guardCatalogSurface, 0);
-      });
+      window.addEventListener(name, guardCatalogSurface);
     });
-    window.addEventListener('online', () => {
-      setSync('loading', 'Conexión recuperada · actualizando catálogo…');
-      setTimeout(guardCatalogSurface, 250);
-    });
+    window.addEventListener('online', guardCatalogSurface);
     window.addEventListener('offline', () => setSync('offline'));
     window.addEventListener('popstate', replayUrlState);
     window.addEventListener('pageshow', event => {
@@ -214,10 +200,7 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
       guardCatalogSurface();
     });
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        setSync(navigator.onLine === false ? 'offline' : 'loading');
-        setTimeout(guardCatalogSurface, 150);
-      }
+      if (!document.hidden) guardCatalogSurface();
     });
   }
 
@@ -232,16 +215,16 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
     guardCatalogSurface();
 
     loadingTimer = setTimeout(() => {
-      if (grid?.querySelector('[data-state="error"]')) return;
+      if (catalogHasError()) return;
       if (!hasRealCards()) {
         if (navigator.onLine === false) {
-          renderState('loading', 'Actualizando catálogo', 'Mostramos el catálogo apenas se recupere la conexión.');
+          renderLoading('Actualizando catálogo', 'Mostramos el catálogo apenas se recupere la conexión.');
           setSync('offline');
         } else {
           // Las fuentes públicas pueden responder después de App Check o del
           // primer fallback. Nunca reemplazar la carga por un error visual
           // durante una espera normal; el runtime seguirá reintentando.
-          renderState('loading', 'Actualizando catálogo', 'Estamos preparando los productos disponibles.');
+          renderLoading('Actualizando catálogo', 'Estamos preparando los productos disponibles.');
           setSync('loading');
         }
         grid?.setAttribute('aria-busy', 'true');
@@ -249,7 +232,7 @@ if (CATALOG_PATH_RE.test(location.pathname || '') && !window.TintinCatalogMainte
     }, 20000);
 
     const recoverUntilReady = () => {
-      if (document.hidden || hasRealCards()) { recoveryTimer = 0; return; }
+      if (document.hidden || catalogHasError() || hasRealCards()) { recoveryTimer = 0; return; }
       guardCatalogSurface();
       recoveryTimer = window.setTimeout(recoverUntilReady, 1200);
     };
