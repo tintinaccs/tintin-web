@@ -256,6 +256,14 @@ function renderAll(collections) {
   document.querySelectorAll('[data-collections-nav="sheet"]').forEach(container => renderInto(container, visible, buildSheetItem));
 }
 
+export function needsProductImages() {
+  return Boolean(lastCollections?.some(collection =>
+    !safeUrl(collection.image) && !firstProductImage(collection.slug)
+  ));
+}
+
+let loading = null;
+
 export function initNavCollections(force = false) {
   // El shell público se desmonta y vuelve a montar al navegar sin recargar la
   // página. Este módulo permanece cacheado, por lo que `started` puede seguir
@@ -264,13 +272,13 @@ export function initNavCollections(force = false) {
   // Nosotros, Contacto, Producto o cualquier otra ruta.
   if (started && !force) {
     if (lastCollections) renderAll(lastCollections);
-    return Promise.resolve();
+    return loading || Promise.resolve();
   }
   started = true;
   renderLoading();
 
   // Metadata pública canónica: el menú no espera Firebase/Auth para responder.
-  return import('../../../pages/collections/datos-publicos-colecciones.js?v=tintin-20261116-discovery-2')
+  loading = import('../../../pages/collections/datos-publicos-colecciones.js?v=tintin-20261116-discovery-2')
     .then(({ loadCollections }) => loadCollections({
       force,
       onData(collections) {
@@ -282,7 +290,8 @@ export function initNavCollections(force = false) {
       started = false;
       console.error('[nav-collections] No se pudo iniciar la carga:', error);
       renderError();
-    });
+    }).finally(() => { loading = null; });
+  return loading;
 }
 
 window.addEventListener('tintin:products-loaded', event => {

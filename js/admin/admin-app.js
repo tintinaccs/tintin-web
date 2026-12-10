@@ -1,6 +1,6 @@
 import {activityContextLabel,activityPresenceLabel} from '../analytics/contexto-actividad.mjs?v=tintin-20261117-activity-2';
 import {commercePeriodStart,commercePeriodWindow,commerceYear} from './statistics/periodos-comerciales.mjs?v=tintin-20261112-delivery-separate-1';
-import { readTrafficHistory } from './statistics/historial-trafico.mjs?v=tintin-20261209-demand-1';
+import { readTrafficHistory } from './statistics/historial-trafico.mjs?v=tintin-20261210-demand-2';
 import {statisticsTodayStart} from './statistics/modelo-reinicios.mjs?v=tintin-20261112-delivery-separate-1';
 import {orderAmounts,sumOrderAmounts,deliveryAmountText} from '../orders/importes-pedido.mjs?v=tintin-20261112-delivery-separate-1';
 import {orderMoneyMarkup} from '../orders/presentacion-importes.mjs?v=tintin-20261112-delivery-separate-1';
@@ -1734,9 +1734,9 @@ async function listenStatisticsTraffic() {
     if (!historical) {
       historical = await readTrafficHistory(dayKeys.slice(0, -1), {
         active,
-        readPage(day, cursor) {
+        readPage(day, cursor, pageSize) {
           return getDocs(query(collection(db, 'siteTraffic', day, 'sessions'),
-            orderBy('__name__'), ...(cursor ? [startAfter(cursor)] : []), limit(500)));
+            orderBy('__name__'), ...(cursor ? [startAfter(cursor)] : []), limit(pageSize)));
         },
       });
       if (!historical || !active()) return;

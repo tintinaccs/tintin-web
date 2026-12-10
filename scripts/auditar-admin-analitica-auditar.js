@@ -45,6 +45,7 @@ const activityApi = read('functions/api/site-activity.js');
 const geoFn    = read('functions/api/visitor-geo.js');
 const orderStats = read('js/core/store/estadisticas-pedidos.js');
 const rules    = read('firestore.rules');
+const trafficHistory = read('js/admin/statistics/historial-trafico.mjs');
 
 // ===========================================================================
 // 1. NO MOSTRAR "0" CUANDO LA CONSULTA FALLÓ / ESTÁ CARGANDO
@@ -264,8 +265,13 @@ check(
 // ===========================================================================
 check(
   'El historial de tráfico se lee paginado y con tope de seguridad',
-  admin.includes('getDocsPaginated(collection(db, ') &&
-    admin.includes('maxDocs: 5000'),
+  admin.includes('await readTrafficHistory(') &&
+    admin.includes("orderBy('__name__'), ...(cursor ? [startAfter(cursor)] : []), limit(pageSize)") &&
+    trafficHistory.includes('TRAFFIC_HISTORY_PAGE_SIZE = 500') &&
+    trafficHistory.includes('TRAFFIC_HISTORY_MAX_DOCS = 5000') &&
+    trafficHistory.includes('Math.min(TRAFFIC_HISTORY_PAGE_SIZE, TRAFFIC_HISTORY_MAX_DOCS - sessions.length)') &&
+    trafficHistory.includes('await readPage(day, cursor, pageSize)') &&
+    trafficHistory.includes('cursor = documents.at(-1)'),
   'Una lectura sin tope podría traer un volumen peligroso de documentos.'
 );
 check(

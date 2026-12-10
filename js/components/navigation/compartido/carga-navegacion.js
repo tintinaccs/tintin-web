@@ -15,7 +15,7 @@ const IS_VISUAL_PREVIEW_FRAME = new URLSearchParams(window.location.search).get(
   && window.parent !== window;
 // Debe compartir identidad con los imports estáticos de catálogo/checkout.
 const CART_RUNTIME_URL = '../../../components/cart/sincronizacion-carrito.js?v=tintin-20261117-activity-2';
-const COLLECTIONS_RUNTIME_URL = './carga-colecciones.js?v=tintin-20261209-demand-1';
+const COLLECTIONS_RUNTIME_URL = './carga-colecciones.js?v=tintin-20261210-demand-2';
 const PRODUCTS_RUNTIME_URL = '../../../core/store/estado-productos.js?v=tintin-20261209-firestore-budget-1';
 // Mismo ?v= que el import de estado-productos.js: una sola instancia por página.
 const PAGE_MAINTENANCE_URL = '../../../cargador-mantenimiento-pagina.js?v=tintin-20261117-activity-2';
@@ -219,12 +219,19 @@ function attachLightweightCommerceDemand() {
 }
 
 function attachCollectionsDemand() {
-  const load = () => void loadCollectionsRuntime()
+  const load = (includeImages = false) => void loadCollectionsRuntime()
+    .then(module => {
+      if (includeImages && module.needsProductImages?.()) {
+        // Sólo el menú visible necesita fotos de respaldo. El pie nunca
+        // activa esta lectura; Buscar y Catálogo reutilizan la misma carga.
+        return loadProductsRuntime({ forSearch: true });
+      }
+    })
     .catch(error => console.warn('[PublicShell] No se pudieron cargar las colecciones del menú.', error));
   window.addEventListener('tintin:surface-change', event => {
-    if (event.detail?.state === 'opening' && ['desktop-shop', 'mobile-shop'].includes(event.detail.surface)) load();
+    if (event.detail?.state === 'opening' && ['desktop-shop', 'mobile-shop'].includes(event.detail.surface)) load(true);
   });
-  document.getElementById('btn-tablet-tienda')?.addEventListener('click', load);
+  document.getElementById('btn-tablet-tienda')?.addEventListener('click', () => load(true));
 
   const footer = document.querySelector('[data-collections-nav="footer"]');
   if (!footer || !('IntersectionObserver' in window)) return;

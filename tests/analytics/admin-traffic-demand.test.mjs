@@ -32,3 +32,18 @@ test('el histórico visible conserva orden y cursor de los documentos', async ()
   assert.deepEqual(queries, [['ayer', undefined], ['ayer', '499'], ['hoy', undefined]]);
   assert.deepEqual(sessions.at(-1), { id: 'hoy', value: 'hoy' });
 });
+
+test('el presupuesto de lectura cubre el rango entero y no publica cifras parciales', async () => {
+  const queries = [];
+  await assert.rejects(readTrafficHistory(['ayer', 'hoy'], {
+    active: () => true,
+    async readPage(day, cursor, pageSize) {
+      queries.push([day, cursor?.id, pageSize]);
+      const length = day === 'ayer' ? 499 : pageSize;
+      return { docs: Array.from({ length }, (_, i) => document(String(i))) };
+    },
+  }), /límite seguro/);
+  assert.equal(queries.length, 11);
+  assert.equal(queries.reduce((count, [day, , size]) => count + (day === 'ayer' ? 499 : size), 0), 5000);
+  assert.deepEqual(queries.at(-1), ['hoy', '499', 1]);
+});
