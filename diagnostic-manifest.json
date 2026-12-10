@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2000-01-01T00:00:00.000Z",
-  "sourceFingerprint": "004119319a461bb717a28907c04f0ab991c20f694932233b940c94e4e5eaf37e",
+  "sourceFingerprint": "d761503c206804dd1a0a07512c90da1a2ae6adf16e616491239c216bf766d708",
   "safety": {
     "mode": "read-only",
     "runtimeScriptsExecuted": false,
@@ -11,7 +11,7 @@
   "platform": {
     "files": 1886,
     "textFiles": 1733,
-    "totalBytes": 63455880,
+    "totalBytes": 63456282,
     "pages": 19,
     "modules": 1242
   },
@@ -46935,8 +46935,8 @@
     },
     {
       "path": "tests/analytics/activity-browser.spec.js",
-      "bytes": 10507,
-      "sha256": "80458012cb65be4c37220a213ab832a07c79141e74867e3a88783a08b35286ad",
+      "bytes": 10744,
+      "sha256": "4a458f24882356477336c262b91fe521945eca14d734ced5f3fa23023e0c46b0",
       "syntax": {
         "ok": true,
         "error": ""
@@ -46958,13 +46958,13 @@
           "raw": "../../js/admin/users/historial-actividad.mjs",
           "target": "js/admin/users/historial-actividad.mjs",
           "dynamic": true,
-          "line": 60
+          "line": 62
         }
       ],
       "endpoints": [
         {
           "url": "https://activity.test/checkout",
-          "line": 25
+          "line": 26
         }
       ]
     },
@@ -54958,14 +54958,19 @@
     },
     {
       "path": "tests/navigation/footer-collections.spec.js",
-      "bytes": 6511,
-      "sha256": "8bab1cb7fff251cd1cf007542a8fd02675edb9437191c59414ba5aa5fc2ef966",
+      "bytes": 6676,
+      "sha256": "1e68cb87ec64070d90ad2c48e02316a0dd332b7a5623a6d68f7f86910e3752b5",
       "syntax": {
         "ok": true,
         "error": ""
       },
       "imports": [],
-      "endpoints": []
+      "endpoints": [
+        {
+          "url": "http://www.w3.org/2000/svg",
+          "line": 91
+        }
+      ]
     },
     {
       "path": "tests/navigation/footer-image-density.spec.js",
@@ -73529,8 +73534,8 @@
     {
       "path": "tests/analytics/activity-browser.spec.js",
       "extension": ".js",
-      "bytes": 10507,
-      "sha256": "80458012cb65be4c37220a213ab832a07c79141e74867e3a88783a08b35286ad"
+      "bytes": 10744,
+      "sha256": "4a458f24882356477336c262b91fe521945eca14d734ced5f3fa23023e0c46b0"
     },
     {
       "path": "tests/analytics/activity-context.test.mjs",
@@ -74723,8 +74728,8 @@
     {
       "path": "tests/navigation/footer-collections.spec.js",
       "extension": ".js",
-      "bytes": 6511,
-      "sha256": "8bab1cb7fff251cd1cf007542a8fd02675edb9437191c59414ba5aa5fc2ef966"
+      "bytes": 6676,
+      "sha256": "1e68cb87ec64070d90ad2c48e02316a0dd332b7a5623a6d68f7f86910e3752b5"
     },
     {
       "path": "tests/navigation/footer-image-density.spec.js",
