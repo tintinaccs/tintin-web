@@ -78,9 +78,9 @@ check(
   'Menú Tienda carga colecciones por demanda',
   navCollectionsAdapter.includes('components/navigation/compartido/carga-colecciones.js') &&
     navCollectionsRuntime.includes('function attachDemandLoading()') &&
-    navCollectionsRuntime.includes("['btn-tienda', 'btn-tablet-tienda', 'tabbar-tienda', 'btn-menu-tablet']") &&
-    navCollectionsRuntime.includes("control.addEventListener('pointerenter'") &&
-    navCollectionsRuntime.includes("control.addEventListener('focus'") &&
+    navCollectionsRuntime.includes("['btn-tienda', 'btn-tablet-tienda', 'tabbar-tienda']") &&
+    !navCollectionsRuntime.includes("control.addEventListener('pointerenter'") &&
+    !navCollectionsRuntime.includes("control.addEventListener('focus'") &&
     navCollectionsRuntime.includes("control.addEventListener('click'") &&
     navCollectionsRuntime.includes('if (isCollectionPage()) initNavCollections();') &&
     navCollectionsRuntime.includes('else attachDemandLoading();'),

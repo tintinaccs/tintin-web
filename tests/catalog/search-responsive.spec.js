@@ -43,9 +43,18 @@ for(const [width,height,path] of [[390,844,'envios'],[844,390,'preguntas-frecuen
  });
  const decorativeRequests=[];
  page.on('request',request=>{if(request.url().includes('extension-revelado-marca.js'))decorativeRequests.push(request.url());});
+ const productReads = [];
+ page.on('request', request => {
+  const url = new URL(request.url());
+  if (url.pathname === '/api/public-catalog' && url.searchParams.get('resource') === 'products') productReads.push(url);
+ });
  await page.goto('/'+path,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.TintinAccountMobileFixBooted);
+ const searchTrigger = page.locator('[aria-controls="search-panel"]:visible').first();
+ await searchTrigger.hover();
+ await searchTrigger.focus();
  await page.waitForTimeout(1000);
+ expect(productReads).toHaveLength(0);
  expect(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/control-busqueda|busqueda-productos|extension-revelado-marca/.test(r.name)))).toBe(false);
  if(width===1366)expect(await page.evaluate(()=>new Set(performance.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin)).map(r=>r.name)).size)).toBeLessThanOrEqual(120);
  await page.route('**/control-busqueda.js?**',async route=>{await new Promise(resolve=>setTimeout(resolve,350));await route.continue();});

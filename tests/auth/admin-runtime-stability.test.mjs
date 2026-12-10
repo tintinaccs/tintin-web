@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 
 const read = relative => fs.readFileSync(new URL('../../' + relative, import.meta.url), 'utf8');
 
@@ -43,11 +44,40 @@ test('App Check lento o caído no se interpreta como logout', () => {
   assert.match(admin, /showAdminAppCheckUnavailable\(\)/);
 });
 
-test('pérdida real de sesión desmonta también catálogo e inventario', () => {
-  const teardown = admin.match(/function teardownAdminRealtimeOnSessionLoss\(\) \{[\s\S]*?\n\}/)?.[0] || '';
-  assert.match(teardown, /_productosUnsub/);
-  assert.match(teardown, /_productInventoryUnsub/);
-  assert.match(teardown, /_productosSlowTimer/);
+test('pérdida real de sesión desmonta catálogo, inventario y colecciones', () => {
+  const functions = ['teardownAdminRealtimeOnSessionLoss', 'stopAdminCatalogReads'].map(name => {
+    const start = admin.indexOf('function ' + name + '() {');
+    assert.notEqual(start, -1, name);
+    return admin.slice(start, admin.indexOf('\n}', start) + 2);
+  });
+  const closed = [];
+  const cleared = [];
+  const noop = () => {};
+  const context = {
+    stopAdminRealtimeData: noop,
+    stopAdminSettingsRealtime: noop,
+    stopDashboardActivityMetrics: noop,
+    publishAdminOrders: noop,
+    document: { documentElement: { classList: { remove: noop } } },
+    clearTimeout: timer => cleared.push(timer),
+    _productosUnsub: () => closed.push('products'),
+    _productInventoryUnsub: () => closed.push('inventory'),
+    _collectionsUnsub: () => closed.push('collections'),
+    _productosSlowTimer: 1,
+    _collectionsSlowTimer: 2,
+    adminRealtimeReady: { products: true },
+    _collectionsReady: true,
+    currentUser: { uid: 'fixture' },
+  };
+  vm.runInNewContext(functions.join('\n') + '\nteardownAdminRealtimeOnSessionLoss();', context);
+  assert.deepEqual(closed, ['products', 'inventory', 'collections']);
+  assert.deepEqual(cleared, [1, 2]);
+  assert.equal(context._productosUnsub, null);
+  assert.equal(context._productInventoryUnsub, null);
+  assert.equal(context._collectionsUnsub, null);
+  assert.equal(context.adminRealtimeReady.products, false);
+  assert.equal(context._collectionsReady, false);
+  assert.equal(context.currentUser, null);
 });
 
 test('listeners de participación manejan errores en vez de dejarlos sin callback', () => {

@@ -39,7 +39,7 @@ test('GET and HEAD share definitive index policy; transient failures remain retr
 });
 test('legacy fallback aliases refresh after TTL, coalescing concurrent lookups', async () => {
  let now=0,calls=0;
- const c={Date:{now:()=>now},console,firestoreAdminListAll:async()=>{calls++;return[{name:'products/p',fields:{name:calls===1?'Old Product':'New Product'}}]},decodeFirestoreFields:x=>x};
+ const c={Date:{now:()=>now},console,firestoreAdminGet:async()=>null,firestoreAdminFindFirstByFields:async()=>null,firestoreAdminListAll:async()=>{calls++;return[{name:'products/p',fields:{name:calls===1?'Old Product':'New Product'}}]},decodeFirestoreFields:x=>x};
  vm.createContext(c);vm.runInContext(strip(read('functions/products/[handle].js')),c);
  await Promise.all([vm.runInContext('legacyFallbackMap({})',c),vm.runInContext('legacyFallbackMap({})',c)]);assert.equal(calls,1);
  now=300001;

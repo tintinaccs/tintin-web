@@ -1,5 +1,7 @@
 import { compactAdminRuntimeChecks, runAdminRuntimeChecks } from '../../cloudflare/admin-runtime-health.js';
 
+const HEALTH_CACHE_NAMESPACE = 'tintin-public-health-v1';
+const HEALTH_CACHE_SECONDS = 30;
 const REQUIRED_CONFIG = [
   'FIREBASE_SERVICE_ACCOUNT_KEY',
   'RESEND_API_KEY',
@@ -20,17 +22,37 @@ function json(body, status = 200) {
   });
 }
 
-export async function onRequest({ request, env }) {
+function healthResponse(request, payload) {
+  const response = json(payload, payload.ok ? 200 : 503);
+  return request.method === 'HEAD' ? new Response(null, response) : response;
+}
+
+export async function handlePublicHealth({ request, env, waitUntil }, {
+  readChecks = runAdminRuntimeChecks,
+  cacheStorage = globalThis.caches,
+} = {}) {
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
   }
 
   const missingConfig = REQUIRED_CONFIG.filter(name => !String(env?.[name] || '').trim());
-  let runtimeReport = null;
+  let cache;
+  const key = new Request(new URL('/_internal/public-health', request.url));
+  if (!missingConfig.length) {
+    try {
+      cache = await cacheStorage?.open(HEALTH_CACHE_NAMESPACE);
+      const cached = await cache?.match(key);
+      const snapshot = cached && await cached.json();
+      if (snapshot?.ok === true) return healthResponse(request, snapshot);
+    } catch {
+      // El monitor debe poder probar Firestore si falla la caché.
+    }
+  }
 
+  let runtimeReport = null;
   if (!missingConfig.includes('FIREBASE_SERVICE_ACCOUNT_KEY')) {
     try {
-      runtimeReport = await runAdminRuntimeChecks(env);
+      runtimeReport = await readChecks(env);
     } catch (error) {
       console.error('[health] Admin runtime no disponible:', error?.message || error);
     }
@@ -55,16 +77,16 @@ export async function onRequest({ request, env }) {
     checkedAt: new Date().toISOString()
   };
 
-  if (request.method === 'HEAD') {
-    return new Response(null, {
-      status: ok ? 200 : 503,
-      headers: {
-        'cache-control': 'no-store, max-age=0',
-        'x-content-type-options': 'nosniff',
-        'referrer-policy': 'no-referrer'
-      }
-    });
+  if (cache && ok) {
+    const write = cache.put(key, Response.json(payload, {
+      headers: { 'cache-control': `public, max-age=${HEALTH_CACHE_SECONDS}` },
+    })).catch(() => {});
+    if (typeof waitUntil === 'function') waitUntil(write);
+    else await write;
   }
+  return healthResponse(request, payload);
+}
 
-  return json(payload, ok ? 200 : 503);
+export function onRequest(context) {
+  return handlePublicHealth(context);
 }

@@ -48,6 +48,16 @@ function makeFakeFirestore() {
       .map(([path, doc]) => ({ name: path, fields: doc.fields, updateTime: doc.updateTime }));
   }
 
+  async function firestoreAdminQueryByField(env, collectionPath, field, value, limit) {
+    assert.equal(collectionPath, QUEUE_COLLECTION);
+    assert.equal(field, 'status');
+    assert.equal(value, 'pending');
+    assert.equal(limit, 200);
+    return (await firestoreAdminListAll(env, collectionPath))
+      .filter(document => decodeFirestoreFields(document.fields)[field] === value)
+      .slice(0, limit);
+  }
+
   async function firestoreAdminCommit(env, writes) {
     for (const write of writes) {
       if (write.currentDocument && 'updateTime' in write.currentDocument) {
@@ -90,7 +100,7 @@ function makeFakeFirestore() {
   return {
     store, put, readDecoded, firestoreAdminGet, firestoreAdminBatchGet,
     batchGetCallCount: () => batchGetCalls,
-    firestoreAdminListAll, firestoreAdminCommit, firestoreAdminMerge,
+    firestoreAdminListAll, firestoreAdminQueryByField, firestoreAdminCommit, firestoreAdminMerge,
   };
 }
 
@@ -145,6 +155,7 @@ function buildDeps(fs, fetchImpl, notify) {
     firestoreAdminBatchGet: fs.firestoreAdminBatchGet,
     firestoreAdminCommit: fs.firestoreAdminCommit,
     firestoreAdminListAll: fs.firestoreAdminListAll,
+    firestoreAdminQueryByField: fs.firestoreAdminQueryByField,
     firestoreAdminMerge: fs.firestoreAdminMerge,
     notifyAdminIfAbsent: notify.notifyAdminIfAbsent,
     fetchImpl,

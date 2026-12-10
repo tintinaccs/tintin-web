@@ -50,7 +50,7 @@ async function mountNavigation(page){
   const currentRole='superadmin',currentUser={email:SUPER_ADMIN},can=()=>true,canDo=()=>true,toast=()=>{},closeMobileMore=()=>{};
   const mobileMoreGrid=null,mobileMoreToggle=null,topbarTitle=document.querySelector('.adm-topbar-title');
   const navItems=document.querySelectorAll('.adm-nav-item,.adm-mobile-tab');
-  const loadUsers=()=>{},renderGeneralStatistics=()=>{},loadOrders=()=>{},loadProductos=()=>{},loadColecciones=()=>{},loadAuditLog=()=>{},loadCorreos=()=>{},loadConfig=()=>{},loadImportar=()=>{},loadPermisosSection=()=>{},loadApariencia=()=>{};
+  const syncVisibleAdminReads=()=>{},loadUsers=()=>{},renderGeneralStatistics=()=>{},loadOrders=()=>{},loadProductos=()=>{},loadColecciones=()=>{},loadAuditLog=()=>{},loadCorreos=()=>{},loadConfig=()=>{},loadImportar=()=>{},loadPermisosSection=()=>{},loadApariencia=()=>{};
   const consumeAdminDestination=()=>{},adminReturnStorage=()=>({});
   window.allowNavigation=true;window.AdminUnsaved={requestNavigation:async go=>{if(!window.allowNavigation)return false;go();return true;}};
   `+source;document.head.append(script);

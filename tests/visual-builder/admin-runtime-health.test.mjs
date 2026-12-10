@@ -7,6 +7,7 @@ import {
   compactAdminRuntimeChecks,
   runAdminRuntimeChecks,
 } from '../../cloudflare/admin-runtime-health.js';
+import { handlePublicHealth } from '../../functions/api/health.js';
 import { onRequest as adminRuntimeHealthRequest } from '../../functions/api/admin-runtime-health.js';
 import { onRequest as systemHealthRequest } from '../../functions/api/system-health.js';
 
@@ -125,4 +126,44 @@ test('el flujo de conexiones envía Bearer Firebase a sus probes protegidos', ()
   assert.match(source, /user\.getIdToken\(\)/);
   assert.match(source, /authorization: `Bearer \$\{idToken\}`/);
   assert.match(source, /credentials: 'same-origin'/);
+});
+
+
+test('salud pública reutiliza sólo resultados positivos y conserva el HEAD y no-store', async () => {
+  let snapshot;
+  let runs = 0;
+  let healthy = true;
+  const env = Object.fromEntries([
+    'FIREBASE_SERVICE_ACCOUNT_KEY', 'RESEND_API_KEY', 'CLOUDINARY_CLOUD_NAME',
+    'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET',
+  ].map(key => [key, 'test']));
+  const opts = {
+    cacheStorage: { open: async () => ({
+      match: async () => snapshot?.clone(),
+      put: async (_key, response) => { snapshot = response.clone(); },
+    }) },
+    readChecks: async () => {
+      runs++;
+      return { ok: healthy, checks: Object.fromEntries(ADMIN_RUNTIME_CHECK_IDS.map(id => [id, { ok: healthy }])) };
+    },
+  };
+  const send = (method = 'GET') => handlePublicHealth({
+    request: new Request('https://shop.test/api/health', { method }), env,
+  }, opts);
+  const first = await send();
+  assert.equal(first.status, 200);
+  assert.match(first.headers.get('cache-control'), /no-store/);
+  assert.match(snapshot.headers.get('cache-control'), /max-age=30/);
+  const head = await send('HEAD');
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  assert.equal(runs, 1);
+
+  snapshot = undefined;
+  healthy = false;
+  assert.equal((await send()).status, 503);
+  assert.equal(snapshot, undefined);
+  healthy = true;
+  assert.equal((await send()).status, 200);
+  assert.equal(runs, 3);
 });
